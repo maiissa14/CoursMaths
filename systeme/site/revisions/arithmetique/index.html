@@ -62,7 +62,7 @@ a.rf{color:var(--red);font-weight:600;cursor:pointer;text-decoration:underline;p
 html:has(#fiche[open]:not(.ferme)){overflow:hidden}
 #clavier{background:none;border:1px solid #fff6;color:#fff;min-height:36px;padding:3px 13px;font-size:0.9375rem}@media(hover:none){body:not(.clav) #clavier,body:not(.clav) #touches{display:none}}#touches{position:fixed;right:14px;bottom:10px;z-index:2;margin:0;padding:5px 12px;border-radius:99px;background:var(--bg);color:var(--mut);border:1px solid var(--line);font-size:0.875rem;pointer-events:none}#touches kbd{font:600 0.8125rem "Source Sans 3",sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-left:6px}#touches kbd:first-child{margin-left:0}body:has(.lect) #touches{display:none}
 .petit{border:0;border-radius:16px;padding:22px 26px;max-width:min(520px,94vw);max-height:88dvh;background:var(--bg);color:var(--ink)}.petit[open]{animation:pop .3s both}.petit::backdrop{background:#0008}#aide h3{margin:16px 0 4px}#aide dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:1rem}#aide dt{font-weight:600}#aide dd{margin:0;color:var(--mut)}#aidex{margin-top:18px}
-.tabs.m{box-shadow:0 -24px 0 var(--bg);position:sticky;top:0;z-index:2;background:var(--bg)}.el,.it{scroll-margin-top:70px}
+@counter-style rom{system:extends lower-roman;prefix:"(";suffix:") "}ol.rom{list-style:rom}li.et{list-style:none;position:relative}.eti{position:absolute;right:100%;margin-right:.45em;white-space:nowrap}.tabs.m{box-shadow:0 -24px 0 var(--bg),-14px 0 0 var(--bg),-14px -24px 0 var(--bg);position:sticky;top:0;z-index:2;background:var(--bg)}.el,.it{scroll-margin-top:70px}
 .co{font-size:0.9375rem;color:var(--red)}.it{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:12px 0}.it[open]{padding-bottom:14px}.it>summary{font-size:1.125rem}
 figure{margin:14px 0}figure img{display:block;max-width:100%;width:440px;height:auto;border-radius:6px;background:#fff}figcaption:empty{display:none}.fg{display:block;width:100%;max-width:440px;height:auto}.fg .ax text{font:15px "Source Sans 3",sans-serif;fill:var(--mut);stroke:var(--bg);stroke-width:4px;paint-order:stroke}.exo .fg .ax text{stroke:var(--blueb)}.lg{font-size:1.0625rem;margin:2px 0}.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;color:var(--ink)}
 .on .tr1,.vu .tr1{stroke-dasharray:1;animation:tr 1.5s ease-in-out both}@keyframes tr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.on .fd,.vu .fd{animation:fd 1s both}@keyframes fd{from{opacity:0}}.on .pt,.vu .pt{animation:fd .35s both}figcaption{font-style:italic;font-size:1rem;margin-top:5px}
@@ -130,7 +130,7 @@ function T(s){s=s.replace(/^%.*$/gm,'').replace(/\\def\\rayer.*%?\n?/g,"").repla
  .replace(/\\begin\{encadre\}\{([^{}]*)\}/g,"\n\n<b><i>$1</i></b> — ").replace(/\\end\{encadre\}/g,"").replace(/\\begin\{center\}\\itshape\s*([\s\S]*?)\\end\{center\}/g,"<i>$1</i>").replace(/\\itshape\b/g,"").replace(/\\textsuperscript\{([^{}]*)\}/g,"<sup>$1</sup>").replace(/\\par\b/g,"<p>").replace(/\\begin\{enumerate\}\s*\\setcounter\{enumi\}\{-1\}/g,'<ol start="0">').replace(/\\ref\{e:(\w+)\}/g,(_,r)=>D.box[r]?`<a class="rf" role="button" tabindex="0" data-ref="${r}">${D.refs[r]}</a>`:D.refs[r]).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\\Pour\{([^{}]*)\}/g,"<b>Pour</b> $1").replace(/\\Pour/g,"<b>Pour</b>")
  .replace(/\\textbf\{([^{}]*)\}/g,"<b>$1</b>").replace(/\\(emph|textit)\{([^{}]*)\}/g,"<i>$2</i>")
  .replace(/\\etapeajoutee(\{\})?/g,'<span class="add">(étape ajoutée)</span>').replace(/\\corrsource(\{\})?/g,'<span class="add">(corrigé par rapport à la source)</span>').replace(/\\finpreuve/g,'<div class="sq">□</div>')
- .replace(/\\begin\{itemize\}/g,"<ul>").replace(/\\end\{itemize\}/g,"</ul>").replace(/\\begin\{enumerate\}(\[[^\]]*\])?/g,"<ol>").replace(/\\end\{enumerate\}/g,"</ol>").replace(/\\(begin|end)\{center\}/g,"").replace(/\\item/g,"<li>").replace(/\\\\/g,"<br>").replace(/\\l?dots(\{\})?/g,'…').replace(/~/g,"\u00a0").replace(/ (?=[:;?!»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/\n\s*\n/g,"<p>");
+ .replace(/\\begin\{itemize\}/g,"<ul>").replace(/\\end\{itemize\}/g,"</ul>").replace(/\\begin\{enumerate\}\[[^\]]*\\roman[^\]]*\]/g,'<ol class="rom">').replace(/\\begin\{enumerate\}(\[[^\]]*\])?/g,"<ol>").replace(/\\end\{enumerate\}/g,"</ol>").replace(/\\(begin|end)\{center\}/g,"").replace(/\\item\[([^\]]{1,8})\]/g,'<li class="et"><span class="eti">$1</span>').replace(/\\item/g,"<li>").replace(/\\\\/g,"<br>").replace(/\\l?dots(\{\})?/g,'…').replace(/~/g,"\u00a0").replace(/ (?=[:;?!»])/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/\n\s*\n/g,"<p>");
  return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>M[i])}
 const X=D.box,nom=r=>X[r].k+" "+X[r].n;
 // Explications simples et indices : textes ajoutés, à part du cours
@@ -1287,24 +1287,34 @@ function sousPartie(d){if(tab!="cours")return;const k=Lk[Lk.indexOf(part+sub)+d]
 const lect={on:false,el:null,c:0,vus:new Set,ouv:null,a:0,t:0,pile:[]};
 const noeuds=()=>tab=="cours"?[...document.querySelectorAll("#corps>.el,#corps>.chips")]:[...document.querySelectorAll("#liste .it[id]")];
 const boite=()=>ouverte()?$("#fiche"):null;
-function voir(e,haut){const go=()=>{if(!e.isConnected)return;const b=e.getBoundingClientRect();if(haut)doux(b.top-(boite()?80:84));else if(b.bottom>innerHeight-60)doux(Math.min(b.bottom-innerHeight+80,b.top-90));else if(b.top<80)doux(b.top-110)};go();if(!haut&&!calme())setTimeout(go,360)}
+// La cible est recalculée à chaque image : ce qui s'ouvre ou se referme pendant le mouvement ne la fait plus dépasser
+let vol=0,but=null;
+const posS=()=>boite()?boite().scrollTop:scrollY,bouge=y=>scrollBoite().scrollBy({top:y,behavior:"instant"});
+function suivre(d){cancelAnimationFrame(vol);vol=0;but=null;if(calme())return bouge(d());but=d;const t0=performance.now();let av=t0;const im=t=>{const e=d(),n=t-t0;if(n>1100||n>480&&Math.abs(e)<1){vol=0;but=null;return}const p=e*(1-Math.exp(-(t-av)/85))*Math.min(1,.25+n/160);av=t;if(Math.abs(e)>=1)bouge(Math.abs(p)<1?Math.sign(e):p);vol=requestAnimationFrame(im)};vol=requestAnimationFrame(im)}
+function arrive(){if(!vol)return;cancelAnimationFrame(vol);vol=0;const d=but;but=null;bouge(d())}
+const ecran=()=>{const f=boite();return[f?f.getBoundingClientRect().top+f.querySelector("header").offsetHeight+12:($(".tabs.m")?.offsetHeight||50)+12,innerHeight-(boite()?24:62)]};
+// Au milieu de la place libre si ça tient, sinon calé en haut (haut) ou en bas ; ce qui est déjà bien visible ne bouge pas
+function ecart(b,haut,m){const[T,B]=ecran(),h=b.bottom-b.top;if(h>B-T)return haut?b.top-T-10:b.bottom-B;if(!m&&b.top>=T&&b.bottom<=B)return 0;return b.top-T-(B-T-h)/2}
+function voir(e,haut){let m=haut;suivre(()=>{if(!e.isConnected)return 0;const x=ecart(e.getBoundingClientRect(),haut,m);if(x)m=true;return x})}
+// Une explication qui s'ouvre : avec son énoncé si tout tient à l'écran, sinon seule, sinon sa première animation
+function voirOuvert(t){const l=[t.parentElement.closest(".el"),t,t.querySelector(".an")].filter(Boolean);let m=false;suivre(()=>{if(!t.isConnected)return 0;const[T,B]=ecran(),c=l.find(e=>e.offsetHeight<=B-T),x=ecart((c||t).getBoundingClientRect(),true,m);if(x)m=true;return x})}
 function pointe(n){document.querySelectorAll(".ici").forEach(x=>x.classList.remove("ici"));Object.assign(lect,{el:n,c:0,ouv:null,a:0,vus:new Set});if(!n)return;n.classList.add("ici");voir(n,true)}
-function deplie(t){remplir(t);lect.vus.add(t.dataset.x);if(t.matches(".expl")){lect.ouv=t;lect.a=0;t.querySelectorAll(".an").forEach(a=>{pos[a.dataset.an]=0;show(a.dataset.an,0)})}if(!t.open)t.querySelector("summary").click();voir(t)}
+function deplie(t){remplir(t);lect.vus.add(t.dataset.x);if(t.matches(".expl")){lect.ouv=t;lect.a=0;t.querySelectorAll(".an").forEach(a=>{pos[a.dataset.an]=0;show(a.dataset.an,0)})}if(!t.open)t.querySelector("summary").click();voirOuvert(t)}
 // Un pas dans l'explication ouverte ; faux quand elle est finie
 function pas(){const e=lect.ouv;if(!e||!e.isConnected||!e.open)return false;const l=[...e.querySelectorAll(".an")];if(lect.a<l.length){const x=l[lect.a].dataset.an,p=pos[x]||0;if(p<AN[x].length-1){halt();show(x,p+1);voir(l[lect.a]);return true}if(++lect.a<l.length){voir(l[lect.a]);return true}}return false}
 // Le prochain bloc à ouvrir dans une fiche ou un élément de liste
 const suite=c=>[...c.querySelectorAll(".expl,.it:not([id])")].find(t=>!lect.vus.has(t.dataset.x)&&!(t.dataset.x||"").startsWith("en")&&!t.parentElement.closest("details:not([open])"));
 // Texte plus long que l'écran : on le lit d'abord
-function lire(bas){const b=bas.getBoundingClientRect();if(b.bottom>innerHeight+12){doux(Math.min(innerHeight*.7,b.bottom-innerHeight+60));return true}return false}
+function lire(bas){const b=bas.getBoundingClientRect(),B=ecran()[1];if(b.bottom>B+4){const y=posS()+Math.min(innerHeight*.7,b.bottom-B+10);suivre(()=>{const e=scrollBoite(),x=e==window?document.documentElement:e;return Math.min(y,x.scrollHeight-x.clientHeight)-posS()});return true}return false}
 function apres(){const l=noeuds(),i=l.indexOf(lect.el);if(l[i+1])return pointe(l[i+1]);if(tab!="cours")return pointe(null);const k=Lk[Lk.indexOf(part+sub)+1];if(!k)return open("methodes");[part,sub]=K2(k);mem["cours"+k]=0;draw();pointe(noeuds()[0])}
-function avance(){const f=boite();
+function avance(){arrive();const f=boite();if(lect.main){lect.main=false;if(!f&&lect.el&&!visible(lect.el))lect.el=null}
 if(f){if(pas())return;const t=suite(f);if(t){if(!lire(t.querySelector("summary")))deplie(t);return}const l=noeuds();closeF(l.indexOf(lect.el)==l.length-1);lect.ouv=null;const n=lect.el&&[...lect.el.querySelectorAll("[data-to]")];if(!n||!n[lect.c])apres();return}
 let n=lect.el;if(!n||!n.isConnected||!visible(n)){const l=noeuds(),v=l.find(e=>e.getBoundingClientRect().bottom>130);return pointe(v||l[0])}
 if(n.matches(".it")){if(!n.open){deplie(n);voir(n,true);return}if(pas())return;const t=suite(n);if(t){if(!lire(t.querySelector("summary")))deplie(t);return}n.querySelector("summary").click();return apres()}
 const x=n.querySelector(":scope>.expl"),c=n.matches(".chips")?[...n.children]:[...n.querySelectorAll(":scope>.chips>button")];
 if(x&&!lect.vus.has(x.dataset.x)){if(!lire(x.querySelector("summary")))deplie(x);return}
 if(pas())return;
-if(x&&lect.ouv==x&&x.open){lect.ouv=null;x.querySelector("summary").click();if(c.length){voir(c[0]);return}return apres()}
+if(x&&lect.ouv==x&&x.open){lect.ouv=null;x.querySelector("summary").click();if(c.length){voir(n,true);return}return apres()}
 const b=c[lect.c++];if(b){fiche(...b.dataset.to.split(":"));return}apres()}
 // ---- « Revenir » : Retour arrière défait exactement le dernier pas ----
 const etat=()=>{const f=boite(),o=c=>c?[...c.querySelectorAll("details[data-x][open]")].map(d=>d.dataset.x).concat(c.matches("details[open]")?[c.dataset.x]:[]):[];return{tab,part,sub,lp,i:noeuds().indexOf(lect.el),c:lect.c,a:lect.a,vus:[...lect.vus],ouv:lect.ouv?.isConnected&&lect.ouv.open?lect.ouv.dataset.x:null,f:f?FS[FS.length-1].slice(0,2):null,oe:o(lect.el),of:o(f),p:lect.ouv?[...lect.ouv.querySelectorAll(".an")].map(a=>[a.dataset.an,pos[a.dataset.an]||0]):[],y:scrollY,fy:f?f.scrollTop:0}};
@@ -1318,13 +1328,15 @@ const regle=(c,l)=>{if(!c)return;for(const d of [...(c.matches("details[data-x]"
 regle(n,z.oe);if(z.f)regle($("#fiche"),z.of);
 const c=z.f?$("#fiche"):n;Object.assign(lect,{el:n,c:z.c,a:z.a,vus:new Set(z.vus),ouv:z.ouv&&c?[...c.querySelectorAll("details[data-x]")].find(d=>d.dataset.x==z.ouv)||null:null});
 for(const[x,p]of z.p)show(x,p);
-const g=()=>{const h=calme()?"auto":"smooth";scrollTo({top:z.y,behavior:h});if(z.f)$("#fiche").scrollTo({top:z.fy,behavior:h})};g();if(!calme())setTimeout(g,380)}
+if(z.f)scrollTo({top:z.y,behavior:"instant"});suivre(()=>{const e=scrollBoite(),x=e==window?document.documentElement:e;return Math.min(z.f?z.fy:z.y,x.scrollHeight-x.clientHeight)-posS()})}
 // Hors de ce défilement : ferme la fiche, quitte les cartes, revient à la Vue d'ensemble, puis à la liste des cours
 function retour(){if(lect.on)return reculer();if(ouverte())return FS.length>1?$("#fp").click():closeF();if(location.hash=="#seance")return open("cartes");if(tab!="vue")return open("vue");if(parent!==window)$("#sortir").click()}
 function continuer(e){if(e.key!="Enter"||e.shiftKey||location.hash=="#seance"||!(tab=="cours"||LI.includes(tab)))return false;
 if(!lect.on){const a=active();if(ouverte()||a&&!(a.closest(".tabs,.parts")&&a.matches("[aria-current=true],[aria-pressed=true]")))return false;if(!/^#(cours|methodes|exercices|demos)$/.test(location.hash))return false;lect.on=true;lect.pile=[];document.activeElement?.blur()}
 e.preventDefault();const t=Date.now();if(e.repeat&&t-lect.t<900)return true;lect.t=t;lect.pile.push(etat());if(lect.pile.length>400)lect.pile.shift();avance();return true}
 document.addEventListener("pointerdown",()=>lect.on=false,true);
+// Elle fait défiler elle-même : on ne lutte pas, et Entrée repartira de ce qui est à l'écran
+for(const x of["wheel","touchmove"])addEventListener(x,()=>{cancelAnimationFrame(vol);vol=0;but=null;lect.main=true},{passive:true,capture:true});
 const TOUCHES=[["Avancer et reculer",[["Entrée","dans un chapitre : tout défile dans l'ordre, énoncé, explication, étapes, preuve, énoncé suivant"],["Effacer ⌫","revenir au pas d'avant"]]],["Se déplacer",[["→ ←","avancer, reculer là où tu es : A, B, C, puis la partie suivante"],["↓ ↑","élément suivant, précédent (la page suit)"],["Entrée","ouvrir l'élément choisi avec les flèches"],["Effacer ⌫","fermer, revenir en arrière (ou Échap)"],["1 à 6","aller à un gros onglet"],["/","rechercher"],["?","cette aide"]]],["Dans le cours",[["Maj + ↓ ↑","énoncé suivant, précédent"],["E","ouvrir ou fermer l'explication"],["S, P","étape suivante, précédente"],["L","lecture ou pause"]]],["Flashcards",[["→ ←","carte suivante, précédente"],["Espace","retourner la carte"],["1, 2, 3","Bon, Bof, Mauvais"],["I","un indice"],["S","étape suivante de la preuve"]]]];
 function aide(){const d=$("#aide");d.innerHTML=`<h2>Au clavier</h2>${TOUCHES.map(([t,l])=>`<h3>${t}</h3><dl>${l.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>`).join("")}<button id="aidex" class="p">Fermer</button>`;d.showModal()}
 document.addEventListener("click",e=>{if(e.target.id=="clavier")aide();if(e.target.id=="aidex"||e.target.id=="aide")$("#aide").close()});
