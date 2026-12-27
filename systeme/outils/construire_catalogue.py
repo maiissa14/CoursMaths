@@ -12,7 +12,11 @@ PREFIX = re.compile(r'^\d+\s*[-_.)]\s*')  # « 1 - Analyse » : le numéro ne se
 
 
 def clean(name):
-    return PREFIX.sub('', unicodedata.normalize('NFC', name)).replace('_', ' ').strip()
+    return majuscule(PREFIX.sub('', unicodedata.normalize('NFC', name)).replace('_', ' ').strip())
+
+
+def majuscule(titre):
+    return titre[:1].upper() + titre[1:]  # « polynômes… » → « Polynômes… »
 
 
 def order(path):
@@ -32,7 +36,7 @@ pages = {}
 for f in sorted((ROOT / 'systeme' / 'outils' / 'revisions' / 'cours').glob('*/cours.json')):
     c = json.loads(f.read_text(encoding='utf-8'))
     if c.get('publie') and (OUT / 'revisions' / f.parent.name / 'index.html').exists():
-        pages[c['livre']] = f.parent.name
+        pages[majuscule(c['livre'])] = f.parent.name
 (OUT / 'revisions' / 'cours.json').write_text(json.dumps(pages, ensure_ascii=False), encoding='utf-8')
 
 # Un navigateur garde les fichiers dix minutes ou plus : js/ et css/ portent donc l'empreinte de leur contenu
