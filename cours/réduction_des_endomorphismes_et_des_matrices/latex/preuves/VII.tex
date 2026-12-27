@@ -1,0 +1,139 @@
+\partieannexe{VII}{Trigonalisation et endomorphismes nilpotents}
+
+% [R276]
+\preuve{Propriété~\ref{e:R276}}{R276}
+En effet, si $T=(t_{i,j})$ est la matrice triangulaire, alors
+\[\det(XI_n-T)=\prod_{i=1}^{n}(X-t_{i,i}),\]
+où les $t_{i,i}$ sont les coefficients de la diagonale de $T$.
+\finpreuve
+
+% [R278]
+\preuve{Proposition~\ref{e:R278}}{R278}
+Soit $\mathcal B$ la base de $E$ telle que $A=\operatorname{Mat}_{\mathcal B}(u)$.
+
+Supposons $A$ trigonalisable : il existe $P\in\mathrm{GL}_n(\K)$ et $T$ triangulaire supérieure telles que $A=PTP^{-1}$. Soit $\mathcal C$ la base de $E$ telle que $P$ soit la matrice de passage de $\mathcal B$ à $\mathcal C$. Alors $\operatorname{Mat}_{\mathcal C}(u)=P^{-1}AP=T$, donc $u$ est trigonalisable.
+
+Réciproquement, supposons $u$ trigonalisable : il existe une base $\mathcal C$ de $E$ telle que $T=\operatorname{Mat}_{\mathcal C}(u)$ soit triangulaire supérieure. En notant $P$ la matrice de passage de $\mathcal B$ à $\mathcal C$, on a $A=PTP^{-1}$, donc $A$ est trigonalisable. \etapeajoutee
+\finpreuve
+
+% [R280]
+\preuve{Théorème~\ref{e:R280} (démonstration hors programme PTSI et PT)}{R280}
+
+% [R280]
+\textbf{Première preuve.}
+
+$\Rightarrow$ Supposons $u$ trigonalisable. Il existe donc une base de $E$ dans laquelle la matrice de $u$ est de la forme
+\[\begin{pmatrix}\lambda_1&\times&\times\\0&\ddots&\times\\0&0&\lambda_n\end{pmatrix}.\]
+Son polynôme caractéristique est alors $\prod_{i=1}^{n}(X-\lambda_i)$ : il est scindé.
+
+$\Leftarrow$ Raisonnons par récurrence sur la dimension de $E$.
+
+\emph{Initialisation.} Le résultat est vrai en dimension $1$ puisque toute matrice représentative de $u$ est triangulaire supérieure.
+
+\emph{Hérédité.} Supposons le résultat établi au rang $n-1$ et montrons qu'il est encore vrai au rang $n$. Le polynôme caractéristique de $u$ étant scindé et de degré $n\ge1$, il admet au moins une racine $\lambda$. En notant $e_1$ un vecteur propre associé, que l'on complète en une base $\mathcal B=(e_1,\dots,e_n)$ de $E$, la matrice de $u$ dans cette base est de la forme
+\[M=\begin{pmatrix}\lambda&\star\\0&M'\end{pmatrix}\quad\text{où }M'\in\mathcal M_{n-1}(\K).\]
+On a $\chi_M=(X-\lambda)\chi_{M'}$. Comme $\chi_{M'}$ est scindé, par hypothèse de récurrence, la matrice $M'$ est trigonalisable. On peut alors écrire $T=P'^{-1}M'P'$ avec $P'\in\mathrm{GL}_{n-1}(\K)$. Considérons la matrice
+\[P=\begin{pmatrix}1&0\\0&P'\end{pmatrix}\in\mathrm{GL}_n(\K).\]
+En effectuant un produit par blocs, il vient
+\[P^{-1}MP=\begin{pmatrix}1&0\\0&P'^{-1}\end{pmatrix}\begin{pmatrix}\lambda&\star\\0&M'\end{pmatrix}\begin{pmatrix}1&0\\0&P'\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&P'^{-1}M'P'\end{pmatrix}=\begin{pmatrix}\lambda&\bullet\\0&T\end{pmatrix}.\]
+Cette dernière matrice est bien triangulaire, ce qui achève la démonstration par récurrence.
+
+% [R280]
+\textbf{Deuxième preuve.}
+
+D'après la proposition~\ref{e:R278}, il est équivalent d'établir le résultat pour les matrices ou pour les endomorphismes.
+
+Si $A\in\mathcal M_n(\K)$ est trigonalisable, alors son polynôme caractéristique est égal à celui d'une matrice triangulaire supérieure ; il est donc scindé sur $\K$.
+
+Montrons la réciproque par récurrence. Posons, pour $n\in\N^*$ :
+
+$H_n$ : « Tout endomorphisme d'un $\K$-espace vectoriel de dimension $n$ dont le polynôme caractéristique est scindé est trigonalisable. »
+
+$H'_n$ : « Toute matrice de $\mathcal M_n(\K)$ dont le polynôme caractéristique est scindé est trigonalisable. »
+
+Les deux énoncés $H_n$ et $H'_n$ sont équivalents. Ainsi, dans l'hérédité, on démontre l'implication $H'_n\Rightarrow H_{n+1}$.
+
+\emph{Initialisation :} $H_1$ est immédiat.
+
+\emph{Hérédité :} soit $n\ge1$ ; supposons $H'_n$. Soient $E$ un $\K$-espace vectoriel de dimension $n+1$ et $u\in\mathcal L(E)$ tel que $\chi_u$ soit scindé. Comme $\chi_u$ est scindé de degré $n+1\ge1$, il possède une racine. Par conséquent, il existe $\lambda\in\operatorname{Sp}(u)$. Prenons un vecteur propre associé et complétons-le en une base $\mathcal B$ de $E$, de sorte que
+\[\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}\lambda&L\\0&A\end{pmatrix}\quad\text{avec }L\in\mathcal M_{1,n}(\K)\text{ et }A\in\mathcal M_n(\K).\]
+Le calcul du polynôme caractéristique de cette matrice triangulaire par blocs donne $\chi_u=(X-\lambda)\chi_A$. Comme $\chi_u$ est scindé sur $\K$, on en déduit que $\chi_A$ l'est également.
+
+D'après $H'_n$, il existe donc $P\in\mathrm{GL}_n(\K)$ tel que $P^{-1}AP$ soit triangulaire supérieure. Notons $Q=\begin{pmatrix}1&0\\0&P\end{pmatrix}$. Il s'agit d'une matrice inversible de $\mathcal M_{n+1}(\K)$ dont l'inverse est $Q^{-1}=\begin{pmatrix}1&0\\0&P^{-1}\end{pmatrix}$ (il suffit de vérifier que le produit vaut $I_{n+1}$). Un produit par blocs donne alors
+\[\begin{aligned}Q^{-1}\operatorname{Mat}_{\mathcal B}(u)Q&=\begin{pmatrix}1&0\\0&P^{-1}\end{pmatrix}\begin{pmatrix}\lambda&L\\0&A\end{pmatrix}\begin{pmatrix}1&0\\0&P\end{pmatrix}\\&=\begin{pmatrix}\lambda&L\\0&P^{-1}A\end{pmatrix}\begin{pmatrix}1&0\\0&P\end{pmatrix}=\begin{pmatrix}\lambda&LP\\0&P^{-1}AP\end{pmatrix}.\end{aligned}\]
+Ainsi $Q^{-1}\operatorname{Mat}_{\mathcal B}(u)Q$, qui est la matrice de $u$ dans une certaine base de $E$, est triangulaire supérieure, ce qui permet de conclure que $u$ est trigonalisable. Cela prouve $H_{n+1}$.
+\finpreuve
+
+% [R282]
+\preuve{Remarque sur l'ordre des valeurs propres}{R282}
+On adapte la récurrence de la preuve du théorème~\ref{e:R280}. Soit $(\lambda_1,\dots,\lambda_n)$ une liste des valeurs propres comptées avec leur multiplicité. En dimension $1$, il n'y a rien à démontrer. Dans l'hérédité, on choisit pour $\lambda$ la première valeur $\lambda_1$ de la liste et pour $e_1$ un vecteur propre associé. La matrice de $u$ dans la base complétée est $\begin{pmatrix}\lambda_1&\star\\0&M'\end{pmatrix}$, et $\chi_{M'}=\prod_{i=2}^{n}(X-\lambda_i)$. Par hypothèse de récurrence, on peut trigonaliser $M'$ avec la diagonale $(\lambda_2,\dots,\lambda_n)$ dans cet ordre. La matrice obtenue pour $u$ a alors pour diagonale $(\lambda_1,\lambda_2,\dots,\lambda_n)$. \etapeajoutee
+\finpreuve
+
+% [R283]
+\preuve{Corollaire~\ref{e:R283}}{R283}
+Le théorème de d'Alembert-Gauss nous dit que tout polynôme à coefficients complexes est scindé sur $\C$ ; le polynôme caractéristique est donc scindé, ce qui permet de conclure d'après le théorème~\ref{e:R280}.
+\finpreuve
+
+% [R285]
+\preuve{Propriété~\ref{e:R285}}{R285}
+Le polynôme caractéristique de $u_F$ divise celui de $u$, qui est scindé. Ainsi, le polynôme caractéristique de $u_F$ est scindé, donc $u_F$ est trigonalisable.
+\finpreuve
+
+% [R287]
+\preuve{Trace et déterminant (autre preuve du résultat~\ref{e:R201})}{R287}
+La trace et le déterminant de $u$ ne dépendent pas de la base choisie. On se place dans une base où la matrice de $u$ est triangulaire supérieure : il suffit alors de lire les résultats sur la diagonale.
+\finpreuve
+
+% [R288]
+\preuve{Propriété~\ref{e:R288}}{R288}
+Puisque $A$ est trigonalisable dans $\mathcal M_n(\C)$, on écrit $A=PTP^{-1}$ avec $T$ triangulaire supérieure de diagonale $(\lambda_1,\dots,\lambda_n)$. Pour tout $k\in\N$, on a $A^k=PT^kP^{-1}$, et $T^k$ est triangulaire supérieure de diagonale $(\lambda_1^k,\dots,\lambda_n^k)$. Comme deux matrices semblables ont la même trace, $\operatorname{tr}(A^k)=\operatorname{tr}(T^k)=\sum_{i=1}^{n}\lambda_i^k$. \etapeajoutee
+\finpreuve
+
+% [R303]
+\preuve{Proposition~\ref{e:R303}}{R303}
+Soit $p$ l'indice de nilpotence d'un endomorphisme nilpotent $u$. Comme $u^{p-1}\ne0_{\mathcal L(E)}$, il existe $x\in E$ tel que $u^{p-1}(x)\ne0_E$. Montrons alors que la famille $(x,u(x),\dots,u^{p-1}(x))$ est libre. Soit, pour cela, $(\lambda_0,\dots,\lambda_{p-1})\in\K^p$ tel que
+\[\lambda_0x+\lambda_1u(x)+\dots+\lambda_{p-2}u^{p-2}(x)+\lambda_{p-1}u^{p-1}(x)=0_E.\]
+On applique successivement $u,u^2,\dots,u^{p-1}$, de telle sorte que, par nilpotence,
+\[\begin{aligned}\lambda_0x+\lambda_1u(x)+\dots+\lambda_{p-2}u^{p-2}(x)+\lambda_{p-1}u^{p-1}(x)&=0_E\\\lambda_0u(x)+\lambda_1u^2(x)+\dots+\lambda_{p-2}u^{p-1}(x)&=0_E\\&\ \,\vdots\\\lambda_0u^{p-2}(x)+\lambda_1u^{p-1}(x)&=0_E\\\lambda_0u^{p-1}(x)&=0_E.\end{aligned}\]
+Comme $u^{p-1}(x)\ne0_E$, on trouve $\lambda_0=0$ puis, en remontant, on a successivement $\lambda_0=\lambda_1=\dots=\lambda_{p-1}=0$. Nous avons une famille libre de $p$ vecteurs. Nécessairement, $p\le\dim E$.
+\finpreuve
+
+% [R304]
+\preuve{Propriété~\ref{e:R304}}{R304}
+L'indice de nilpotence $p$ est ici égal à $n$. La famille $(x,u(x),\dots,u^{n-1}(x))$ introduite dans la preuve de la proposition~\ref{e:R303} est libre et compte $n=\dim E$ vecteurs : c'est une base de $E$. On peut alors écrire la matrice de $u$ dans la base $(u^{n-1}(x),u^{n-2}(x),\dots,u(x),x)$, et on obtient la matrice annoncée.
+\finpreuve
+
+% [R306]
+\preuve{Propriété~\ref{e:R306}}{R306}
+Soient $\lambda$ une valeur propre de $u$ et $x$ un vecteur propre associé. On a $u(x)=\lambda x$ et, par une récurrence immédiate, $\forall k\in\N$, $u^k(x)=\lambda^kx$. En prenant $k$ tel que $u^k=0$, cela donne $\lambda^k=0$ puisque $x\ne0_E$, donc $\lambda=0$.
+
+Réciproquement, comme $E\ne\{0_E\}$, $0$ est valeur propre de $u$, puisqu'un endomorphisme nilpotent est alors non injectif.
+
+Soit $M$ la matrice de $u$ dans une base de $E$ ; elle est nilpotente, et on la considère dans $\mathcal M_n(\C)$. Le raisonnement précédent montre que sa seule valeur propre complexe est $0$. Le polynôme $\chi_M$, unitaire de degré $n$ et scindé sur $\C$, admet donc $0$ pour seule racine : $\chi_u=\chi_M=X^n$. Par suite, $\operatorname{tr}(u)$, somme des valeurs propres, et $\det(u)$, leur produit, sont nuls (résultat~\ref{e:R201}). \etapeajoutee
+\finpreuve
+
+% [R307]
+\preuve{Théorème~\ref{e:R307}}{R307}
+Démontrons ce résultat par une approche matricielle.
+
+$\Rightarrow$ Supposons la matrice $M$ nilpotente. Quitte à travailler dans $\C$, soient $\lambda$ une valeur propre de $M$ et $X$ un vecteur propre associé. On a $MX=\lambda X$ et une récurrence simple donne $M^nX=\lambda^nX=0$ (car $M^n=0$ d'après la proposition~\ref{e:R303}). Comme $X\ne0$, il vient $\lambda=0$. La seule valeur propre complexe de $M$ est $0$. Le polynôme $\chi_M=X^n$ est scindé sur $\R$ comme sur $\C$ : la matrice est trigonalisable.
+
+$\Leftarrow$ Si $M$ est trigonalisable et de valeurs propres toutes nulles, alors $M$ est semblable à
+\[T=\begin{pmatrix}0&\times&\times\\\vdots&\ddots&\times\\0&\cdots&0\end{pmatrix}.\]
+Or $T^n=0$ (via l'endomorphisme de $\K^n$ canoniquement associé). En effet, notons $v$ cet endomorphisme, $(e_1,\dots,e_n)$ la base canonique, $F_0=\{0\}$ et $F_j=\operatorname{Vect}(e_1,\dots,e_j)$ pour $j\in\intn{1}{n}$. La forme de $T$ montre que $v(F_j)\subset F_{j-1}$ pour tout $j\in\intn{1}{n}$, donc $v^n(F_n)\subset F_0=\{0\}$. \etapeajoutee\ Il s'ensuit que $M^n=0$.
+\finpreuve
+
+% [R308]
+\preuve{Proposition~\ref{e:R308}}{R308}
+Notons (1), (2), (3), (4) les quatre conditions, dans l'ordre de l'énoncé.
+
+$(1)\Rightarrow(3)$ : l'indice de nilpotence $p$ vérifie $p\le n$ (proposition~\ref{e:R303}), donc $u^n=u^{n-p}\circ u^p=0$.
+
+$(3)\Rightarrow(1)$ : il suffit de prendre $k=n$.
+
+$(1)\Rightarrow(2)$ : c'est la propriété~\ref{e:R306}.
+
+$(2)\Rightarrow(4)$ : le polynôme $\chi_u=X^n$ est scindé, donc $u$ est trigonalisable (théorème~\ref{e:R280}), et les coefficients diagonaux de la matrice triangulaire sont les racines de $\chi_u$, donc tous nuls.
+
+$(4)\Rightarrow(1)$ : $u$ est alors trigonalisable et $0$ est sa seule valeur propre, donc $u$ est nilpotent (théorème~\ref{e:R307}). \etapeajoutee
+\finpreuve

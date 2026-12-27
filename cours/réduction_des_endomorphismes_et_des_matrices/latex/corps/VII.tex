@@ -1,0 +1,244 @@
+\section{Trigonalisation et endomorphismes nilpotents}
+Quand la diagonalisation échoue, on cherche une base dans laquelle la matrice est triangulaire ; les endomorphismes nilpotents en sont un cas remarquable.
+
+\subsection{Endomorphismes et matrices trigonalisables}
+\subsubsection{Définitions}
+Dans cette partie, $E$ est un $\K$-espace vectoriel de dimension finie $n\ge 1$, $u\in\mathcal L(E)$ et $A\in\mathcal M_n(\K)$.
+
+% [R270]
+\begin{defn}{Endomorphisme trigonalisable}{R270}
+On dit que $u$ est \textbf{trigonalisable} lorsqu'il existe une base $\mathcal B$ de $E$ dans laquelle la matrice $\operatorname{Mat}_{\mathcal B}(u)$ est triangulaire supérieure. Une telle base s'appelle une \textbf{base de trigonalisation} de $u$.
+\end{defn}
+
+% [R271]
+\begin{defn}{Matrice trigonalisable}{R271}
+On dit que $A\in\mathcal M_n(\K)$ est \textbf{trigonalisable} lorsqu'elle est semblable à une matrice triangulaire supérieure, c'est-à-dire lorsqu'il existe $P\in\mathrm{GL}_n(\K)$ et $T\in\mathcal M_n(\K)$ triangulaire supérieure telles que $A=PTP^{-1}$.
+\end{defn}
+
+% [R272]
+\begin{encadre}{Remarque}
+Une matrice réelle $A$ est trigonalisable sur $\R$ (respectivement sur $\C$) si la matrice $P$ est réelle (respectivement complexe).
+\end{encadre}
+
+% [R273]
+\begin{encadre}{Vocabulaire}
+\textbf{Trigonaliser} l'endomorphisme $u$, c'est déterminer une base de trigonalisation de $u$, c'est-à-dire une base $\mathcal B=(e_1,\dots,e_n)$ de $E$ vérifiant
+\[\forall k\in\intn{1}{n},\quad u(e_k)\in\operatorname{Vect}(e_1,\dots,e_k).\]
+Trigonaliser une matrice $A$, c'est trigonaliser son endomorphisme canoniquement associé, ce qui revient à trouver une matrice $T$ triangulaire supérieure et une matrice $P$ inversible telles que $A=PTP^{-1}$.
+\end{encadre}
+
+% [R274]
+\begin{encadre}{Remarque}
+On aurait pu choisir la forme triangulaire inférieure, qui correspond à la condition
+\[\forall k\in\intn{1}{n},\quad u(e_k)\in\operatorname{Vect}(e_k,\dots,e_n).\]
+En effet, si la matrice de $u$ dans la base $(e_1,\dots,e_n)$ est triangulaire supérieure, alors la matrice de $u$ dans la base $(e_n,e_{n-1},\dots,e_1)$ est triangulaire inférieure (attention : ce n'est pas la transposée). Dans la majorité des cas, on cherche une matrice triangulaire supérieure.
+\end{encadre}
+
+% [R275]
+\begin{propriete}{Suite croissante de sous-espaces stables}{R275}
+Soit $\mathcal B=(e_1,\dots,e_n)$ une base de $E$. La matrice $\operatorname{Mat}_{\mathcal B}(u)$ est triangulaire supérieure si et seulement si, pour tout $i\in\intn{0}{n}$, le sous-espace vectoriel $\operatorname{Vect}(e_1,\dots,e_i)$ est stable par $u$.
+
+Ainsi, $u$ est trigonalisable si et seulement s'il existe des sous-espaces vectoriels $F_0,\dots,F_n$ de $E$, stables par $u$, tels que
+\[\forall i\in\intn{0}{n},\ \dim F_i=i\qquad\text{et}\qquad\forall i\in\intn{1}{n},\ F_{i-1}\subset F_i.\]
+\end{propriete}
+
+% [R276]
+\begin{propriete}{Diagonale de la matrice triangulaire}{R276}
+Si $\mathcal B$ est une base de trigonalisation de $u$ et $T=\operatorname{Mat}_{\mathcal B}(u)$, alors les coefficients diagonaux de $T$ sont les valeurs propres de $u$, comptées avec leur multiplicité.
+
+De même, si $A=PTP^{-1}$ avec $T$ triangulaire, les coefficients diagonaux de $T$ sont nécessairement les valeurs propres de $A$, avec leur multiplicité.
+\end{propriete}
+\renvoipreuve{R276}
+
+% [R277]
+\begin{encadre}{Remarque}
+Tout endomorphisme diagonalisable est trigonalisable, mais la réciproque est fausse.
+\end{encadre}
+
+\subsubsection{Lien entre endomorphisme et matrice}
+% [R278]
+\begin{prop}{Matrice d'un endomorphisme trigonalisable}{R278}
+Soit $A$ la matrice de $u$ dans une base de $E$. Alors $A$ est trigonalisable si et seulement si $u$ est trigonalisable.
+\end{prop}
+\principe{on interprète la matrice de passage $P$ comme un changement de base, dans les deux sens.}
+\renvoipreuve{R278}
+
+% [R279]
+\begin{corol}{Endomorphisme canoniquement associé}{R279}
+La matrice $A\in\mathcal M_n(\K)$ est trigonalisable si et seulement si l'endomorphisme de $\K^n$ canoniquement associé à $A$ est trigonalisable. Les résultats sur la trigonalisabilité des endomorphismes s'appliquent donc aux matrices.
+\end{corol}
+
+\subsection{Critère de trigonalisabilité}
+\subsubsection{Par le polynôme caractéristique}
+% [R280]
+\begin{thm}{Critère de trigonalisabilité}{R280}
+Soit $E$ un $\K$-espace vectoriel de dimension finie $n\ge1$. Un endomorphisme $u\in\mathcal L(E)$ est trigonalisable si et seulement si son polynôme caractéristique $\chi_u$ est scindé sur $\K$.
+
+De même, une matrice $A\in\mathcal M_n(\K)$ est trigonalisable si et seulement si $\chi_A$ est scindé sur $\K$.
+\end{thm}
+\principe{le sens direct vient du polynôme caractéristique d'une matrice triangulaire ; la réciproque se montre par récurrence sur la dimension : on choisit un vecteur propre, on le complète en une base, puis on trigonalise le bloc restant.}
+\renvoipreuve{R280}
+
+% [R281]
+\begin{thm}{Caractérisations d'une matrice trigonalisable}{R281}
+Soit $A\in\mathcal M_n(\K)$. Les propositions suivantes sont équivalentes :
+\begin{enumerate}
+\item $A$ est trigonalisable ;
+\item le polynôme caractéristique de $A$ est scindé sur $\K$, c'est-à-dire qu'on peut écrire $\chi_A(X)=\prod_{i=1}^{p}(X-\lambda_i)^{m_i}$ avec, pour tout $i\in\intn{1}{p}$, $\lambda_i\in\K$ et $m_i\in\N$ ;
+\item l'endomorphisme de $\K^n$ canoniquement associé à $A$ est trigonalisable ;
+\item tout endomorphisme d'un $\K$-espace vectoriel de dimension $n$ dont la matrice dans une base est $A$ est trigonalisable.
+\end{enumerate}
+\end{thm}
+
+% [R282]
+\begin{encadre}{Remarque}
+Quel que soit l'ordre dans lequel on écrit la liste $(\lambda_1,\dots,\lambda_n)$ des valeurs propres de $u$, comptées avec leur multiplicité, on peut, lorsque $\chi_u$ est scindé sur $\K$, trouver une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure de diagonale $(\lambda_1,\dots,\lambda_n)$.
+\end{encadre}
+\renvoipreuve{R282}
+
+% [R283]
+\begin{corol}{Trigonalisabilité sur \texorpdfstring{$\C$}{C}}{R283}
+Tout endomorphisme d'un $\C$-espace vectoriel de dimension finie est trigonalisable. Toute matrice de $\mathcal M_n(\C)$ est trigonalisable sur $\C$.
+\end{corol}
+\renvoipreuve{R283}
+
+% [R283]
+\begin{encadre}{Remarque}
+Ainsi, pour toute matrice $A\in\mathcal M_n(\C)$, il existe $P\in\mathrm{GL}_n(\C)$ et une matrice triangulaire $T$, dont la diagonale est constituée des valeurs propres de $A$, telles que $T=P^{-1}AP$. Il existe $(\lambda_1,\dots,\lambda_n)\in\C^n$ tel que
+\[\chi_A(X)=(X-\lambda_1)\cdots(X-\lambda_n),\quad\operatorname{tr}(A)=\lambda_1+\dots+\lambda_n,\quad\det(A)=\lambda_1\times\dots\times\lambda_n.\]
+\end{encadre}
+
+\subsubsection{Conséquences}
+% [R284]
+La trigonalisabilité se conserve par transposition.
+\renvoiexemple{R284}{transposée d'une matrice trigonalisable}
+
+% [R285]
+\begin{propriete}{Endomorphisme induit}{R285}
+Si $u$ est trigonalisable et si $F$ est un sous-espace vectoriel non nul de $E$ stable par $u$, alors l'endomorphisme induit $u_F$ est aussi trigonalisable.
+\end{propriete}
+\renvoipreuve{R285}
+
+% [R286]
+Dans un espace euclidien, on peut choisir la base de trigonalisation orthonormée.
+\renvoiexemple{R286}{trigonalisation dans une base orthonormée}
+
+% [R287]
+\begin{encadre}{Remarque}
+Supposons $\chi_u$ scindé sur $\K$, avec $\chi_u(X)=\prod_{i=1}^{p}(X-\lambda_i)^{m(\lambda_i)}$, les $\lambda_i$ étant deux à deux distincts. Alors
+\[\operatorname{tr}(u)=\sum_{i=1}^{p}m(\lambda_i)\lambda_i\qquad\text{et}\qquad\det(u)=\prod_{i=1}^{p}\lambda_i^{m(\lambda_i)}.\]
+On a les mêmes formules pour une matrice $A$ telle que $\chi_A$ est scindé. Ces résultats se lisent sur la diagonale dans une base de trigonalisation.
+\end{encadre}
+\renvoipreuve{R287}
+
+% [R288]
+\begin{propriete}{Trace des puissances}{R288}
+Soit $A\in\mathcal M_n(\C)$, de valeurs propres $\lambda_1,\dots,\lambda_n$ comptées avec leur multiplicité. La trigonalisabilité de $A$ assure que
+\[\forall k\in\N,\quad\operatorname{tr}(A^k)=\sum_{i=1}^{n}\lambda_i^k=\sum_{\lambda\in\operatorname{Sp}_{\C}(A)}m(\lambda)\lambda^k.\]
+\end{propriete}
+\renvoipreuve{R288}
+
+\subsection{Trigonaliser en pratique}
+\subsubsection{Méthodes}
+% [R289]
+Pour prouver qu'une matrice est trigonalisable, on utilise le critère sur le polynôme caractéristique.
+\renvoimethode{R289}{montrer qu'une matrice est trigonalisable}
+
+% [R290]
+Pour construire une base de trigonalisation, on commence souvent par un vecteur propre.
+\renvoimethode{R290}{commencer la base par un vecteur propre}
+
+% [R291]
+On peut aussi commencer par une base d'un sous-espace propre.
+\renvoimethode{R291}{commencer par une base d'un sous-espace propre}
+
+% [R292]
+\renvoimethode{R292}{trigonalisation effective en dimension $2$}
+
+% [R293]
+\renvoimethode{R293}{trigonalisation effective en dimension $3$}
+
+% [R294]
+\renvoimethode{R294}{valeur propre double en dimension $3$}
+
+\subsubsection{Exemples}
+% [R295]
+\renvoiexemple{R295}{paramètre pour être trigonalisable et non diagonalisable}
+
+% [R296]
+\renvoiexemple{R296}{trigonaliser une matrice $2\times 2$}
+
+% [R297]
+\renvoiexemple{R297}{valeurs propres $1$ double et $2$}
+
+% [R298]
+\renvoiexemple{R298}{valeurs propres $0$ et $-1$ double}
+
+% [R299]
+\renvoiexemple{R299}{réduire une matrice de valeurs propres $1$ double et $2$}
+
+% [R300]
+\renvoiexemple{R300}{valeur propre triple}
+
+\subsection{Endomorphismes nilpotents}
+\subsubsection{Définition et indice de nilpotence}
+Dans ce paragraphe, $E$ désigne un $\K$-espace vectoriel de dimension finie $n\ge1$.
+
+% [R301]
+\begin{defn}{Endomorphisme nilpotent, indice de nilpotence}{R301}
+On dit qu'un endomorphisme $u$ de $E$ est \textbf{nilpotent} lorsqu'il existe $k\in\N^*$ \etapeajoutee\ tel que $u^k=0_{\mathcal L(E)}$. On appelle alors \textbf{indice de nilpotence} de $u$ le plus petit de ces entiers.
+
+Ainsi, si $p\in\N^*$ est l'indice de nilpotence de $u$, alors $u^p=0_{\mathcal L(E)}$ et $u^{p-1}\ne0_{\mathcal L(E)}$. On définit de façon analogue la nilpotence d'une matrice.
+\end{defn}
+% [R302]
+\renvoiexemple{R302}{une matrice $3\times3$ nilpotente}
+
+% [R303]
+\begin{prop}{Majoration de l'indice de nilpotence}{R303}
+L'indice de nilpotence d'un endomorphisme nilpotent de $E$ est inférieur ou égal à $\dim E$. En particulier, si $u$ est nilpotent, alors $u^n=0_{\mathcal L(E)}$.
+\end{prop}
+\principe{on choisit $x$ tel que $u^{p-1}(x)\ne0_E$, puis on montre que la famille $(x,u(x),\dots,u^{p-1}(x))$ est libre.}
+\renvoipreuve{R303}
+
+% [R304]
+\begin{propriete}{Indice de nilpotence maximal}{R304}
+Soit $u$ un endomorphisme nilpotent de $E$ dont l'indice de nilpotence est égal à $n$, et soit $x\in E$ tel que $u^{n-1}(x)\ne0_E$. Alors $(u^{n-1}(x),u^{n-2}(x),\dots,u(x),x)$ est une base de $E$, dans laquelle la matrice de $u$ est
+\[\begin{pmatrix}0&1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&1\\0&\cdots&\cdots&0&0\end{pmatrix}.\]
+Cette matrice est triangulaire supérieure et, pour $n\ge2$ \etapeajoutee, elle n'est pas diagonalisable.
+\end{propriete}
+\renvoipreuve{R304}
+
+% [R305]
+\renvoiexemple{R305}{nilpotent d'indice $2$ en dimension $2$}
+
+\subsubsection{Caractérisations}
+% [R306]
+\begin{propriete}{Valeur propre d'un endomorphisme nilpotent}{R306}
+Soit $u$ un endomorphisme nilpotent de $E$. Alors $0$ est la seule valeur propre de $u$ (y compris dans $\C$), $\chi_u(X)=X^n$, $\operatorname{tr}(u)=0$ et $\det(u)=0$.
+\end{propriete}
+\renvoipreuve{R306}
+
+% [R307]
+\begin{thm}{Nilpotence et trigonalisation}{R307}
+Un endomorphisme $u$ de $E$ est nilpotent si et seulement s'il est trigonalisable et $0$ est sa seule valeur propre.
+\end{thm}
+\principe{dans le sens direct, une valeur propre $\lambda$ vérifie $\lambda^n=0$, donc $\chi=X^n$ est scindé ; réciproquement, une matrice triangulaire à diagonale nulle a une puissance $n$-ième nulle.}
+\renvoipreuve{R307}
+
+% [R308]
+\begin{prop}{Conditions équivalentes de nilpotence}{R308}
+Soit $u\in\mathcal L(E)$. Les conditions suivantes sont équivalentes :
+\begin{enumerate}
+\item il existe $k\in\N^*$ tel que $u^k=0$ ;
+\item le polynôme caractéristique de $u$ est $\chi_u(X)=X^n$ ;
+\item $u^n=0$ ;
+\item il existe une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure à coefficients diagonaux tous nuls.
+\end{enumerate}
+\end{prop}
+\renvoipreuve{R308}
+
+% [R309]
+\renvoiexemple{R309}{nilpotent diagonalisable}
+
+% [R310]
+\renvoiexemple{R310}{$\det(I_n+N)$ pour $N$ nilpotente}

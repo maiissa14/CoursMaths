@@ -1,0 +1,146 @@
+\partieannexe{VII}{Trigonalisation et endomorphismes nilpotents}
+
+% [R284]
+\exemple{Transposée d'une matrice trigonalisable}{R284}
+Comme une matrice et sa transposée ont même polynôme caractéristique, on en déduit qu'une matrice $A$ est trigonalisable si et seulement si $A^{\mathsf T}$ est trigonalisable.
+
+% [R286]
+\exemple{Trigonalisation dans une base orthonormée}{R286}
+Supposons $\K=\R$ et $E$ euclidien. Soit $u$ un endomorphisme trigonalisable de $E$. Considérons une base $\mathcal B=(e_1,\dots,e_n)$ de trigonalisation de $u$. Par le procédé d'orthonormalisation de Gram-Schmidt, on peut trouver une base orthonormée $\mathcal C=(f_1,\dots,f_n)$ de $E$ telle que
+\[\forall i\in\intn{1}{n},\quad\operatorname{Vect}(e_1,\dots,e_i)=\operatorname{Vect}(f_1,\dots,f_i).\]
+D'après la propriété~\ref{e:R275}, la matrice de $u$ est alors également triangulaire supérieure dans la base $\mathcal C$. Autrement dit, un endomorphisme trigonalisable de $E$ peut être trigonalisé dans une base orthonormée.
+
+% [R295]
+\exemple{Paramètre pour trigonalisable non diagonalisable}{R295}
+Soient $a\in\R$ et $A=\begin{pmatrix}3&a\\2&1\end{pmatrix}$. Déterminons la valeur de $a$ telle que $A$ soit uniquement trigonalisable sur $\R$, non diagonalisable (sur $\R$ et sur $\C$).
+
+On a $\chi_A(X)=X^2-4X+3-2a=(X-2)^2-(1+2a)$. Plusieurs cas se présentent suivant les valeurs de $1+2a$.
+\begin{enumerate}
+\item Si $1+2a>0$, $\chi_A$ est scindé simple sur $\R$ et $A$ est diagonalisable sur $\R$.
+\item Si $1+2a<0$, $\chi_A$ n'est pas scindé sur $\R$, donc $A$ n'est pas trigonalisable sur $\R$. Cependant, puisque $\chi_A$ est scindé simple sur $\C$, $A$ est diagonalisable sur $\C$.
+\item Si $1+2a=0$, $\chi_A$ est scindé sur $\R$ et $2$ est l'unique valeur propre de $A$. Si $A$ était diagonalisable, il existerait une matrice inversible $P$ telle que
+\[P^{-1}AP=2I_2\iff A=2I_2.\]
+Puisque $A$ est différente de $2I_2$, la matrice $A$ n'est pas diagonalisable. Puisque $\chi_A$ est scindé sur $\R$, elle est trigonalisable sur $\R$.
+\end{enumerate}
+Finalement, $A$ est trigonalisable et non diagonalisable si et seulement si $a=-\frac12$.
+
+% [R296]
+\exemple{Trigonaliser une matrice $2\times2$ (hors programme PTSI et PT)}{R296}
+Montrons que $A=\begin{pmatrix}0&-1\\1&2\end{pmatrix}$ est trigonalisable mais pas diagonalisable, puis trigonalisons $A$.
+
+On a
+\[\chi_A(X)=\det(XI_2-A)=\begin{vmatrix}X&1\\-1&X-2\end{vmatrix}=X(X-2)+1=X^2-2X+1=(X-1)^2.\]
+Le polynôme $\chi_A$ est scindé sur $\R$, donc $A$ est trigonalisable.
+
+La valeur $1$ est valeur propre double et $\operatorname{Sp}(A)=\{1\}$, donc $1\le\dim E_1(A)\le2$. Si $\dim E_1(A)=2$, alors $A$ est diagonalisable, et $A$ est semblable à $I_2$, ce qui est faux. Donc $\dim E_1(A)\ne2$ : il n'y a qu'une direction propre et $A$ n'est pas diagonalisable.
+
+On a $I_2-A=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$, d'où une seule relation de dépendance sur les colonnes : $C_1=\begin{pmatrix}1\\-1\end{pmatrix}$ est une base de $E_1(A)$. On choisit $C_2$ pour que $(C_1,C_2)$ soit une base de $\R^2$, par exemple $C_2=\begin{pmatrix}1\\0\end{pmatrix}$, et on pose $P=(C_1\ C_2)$. Il reste à trouver $a$ tel que $T=\begin{pmatrix}1&a\\0&1\end{pmatrix}$.
+
+On a $A=PTP^{-1}\iff AP=PT$, avec $AP=(AC_1\ AC_2)$. Donc
+\[A=PTP^{-1}\iff\begin{cases}AC_1=1\,C_1\quad(\text{on le savait})\\AC_2=aC_1+C_2,\end{cases}\]
+où $AC_2$ est la colonne $1$ de $A$. La seconde égalité s'écrit
+\[\begin{pmatrix}0\\1\end{pmatrix}=a\begin{pmatrix}1\\-1\end{pmatrix}+\begin{pmatrix}1\\0\end{pmatrix}\iff\begin{cases}0=a+1\\1=-a+0\end{cases}\iff a=-1.\]
+Ainsi $T=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$, et on a
+\[T=P^{-1}AP=\frac14\begin{pmatrix}0&-1\\1&1\end{pmatrix}\begin{pmatrix}0&-1\\1&2\end{pmatrix}\begin{pmatrix}1&1\\-1&0\end{pmatrix}.\]
+
+% [R297]
+\exemple{Valeurs propres $1$ double et $2$ (hors programme PTSI et PT)}{R297}
+Trigonalisons la matrice $A=\begin{pmatrix}0&1&1\\1&2&-1\\-1&1&2\end{pmatrix}$.
+
+On sait que $\chi_A(X)=(X-2)(X-1)^2$, que $A$ n'est pas diagonalisable mais qu'elle est trigonalisable puisque $\chi_A$ est scindé sur $\R$.
+
+\emph{Base de $E_1(A)$.} Pour $X=\begin{pmatrix}x\\y\\z\end{pmatrix}$, on a
+\[X\in E_1(A)\iff(A-I_3)X=0\iff\begin{pmatrix}-1&1&1\\1&1&-1\\-1&1&1\end{pmatrix}X=0\iff\begin{cases}y=0\\x=z\end{cases}\]
+(à partir de $-x+y+z=0$ et de l'opération $L_2\leftarrow L_2+L_1$). Le vecteur $X_1=\begin{pmatrix}1\\0\\1\end{pmatrix}$ forme une base de $E_1(A)$.
+
+\emph{Base de $E_2(A)$.} On remarque que
+\[A\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix}2\\2\\2\end{pmatrix}=2\begin{pmatrix}1\\1\\1\end{pmatrix};\]
+ainsi, en posant $X_2=\begin{pmatrix}1\\1\\1\end{pmatrix}$, on détermine une base de $E_2(A)$.
+
+Pour simplifier les calculs, on choisit $X_3$ parmi les vecteurs de la base canonique, par exemple $X_3=\begin{pmatrix}1\\0\\0\end{pmatrix}$. Soit $P=\begin{pmatrix}1&1&1\\0&1&0\\1&1&0\end{pmatrix}$. Puisque $\det(P)=-1\ne0$, $P$ est inversible et il existe $(a,b)\in\R^2$ tel que
+\[P^{-1}AP=T=\begin{pmatrix}1&0&a\\0&2&b\\0&0&1\end{pmatrix}\iff AP=PT.\]
+En particulier,
+\[AX_3=P\begin{pmatrix}a\\b\\1\end{pmatrix}\iff\begin{pmatrix}0\\1\\-1\end{pmatrix}=\begin{pmatrix}a+b+1\\b\\a+b\end{pmatrix}.\]
+On en déduit $b=1$ et $a=-2$, et par conséquent
+\[P^{-1}AP=\begin{pmatrix}1&0&-2\\0&2&1\\0&0&1\end{pmatrix}.\]
+
+% [R298]
+\exemple{Valeurs propres $0$ et $-1$ double (hors programme PTSI et PT)}{R298}
+Soit $A=\begin{pmatrix}0&3&3\\-1&8&6\\2&-14&-10\end{pmatrix}$. On remarque que $C_3-C_2=2C_1$, donc que $A$ n'est pas inversible.
+
+Calculons $\chi_A$. Soit $\lambda\in\K$. L'opération $C_2\leftarrow C_2+2C_1-C_3$ donne
+\[\chi_A(\lambda)=\begin{vmatrix}\lambda&2\lambda&-3\\1&\lambda&-6\\-2&-\lambda&\lambda+10\end{vmatrix}=\lambda\begin{vmatrix}\lambda&2&-3\\1&1&-6\\-2&-1&\lambda+10\end{vmatrix}.\]
+Les opérations $L_1\leftarrow L_1-2L_2$ et $L_3\leftarrow L_3+L_2$, puis un développement par rapport à la deuxième colonne, donnent
+\[\chi_A(\lambda)=\lambda\begin{vmatrix}\lambda-2&0&9\\1&1&-6\\-1&0&\lambda+4\end{vmatrix}=\lambda\begin{vmatrix}\lambda-2&9\\-1&\lambda+4\end{vmatrix}=\lambda(\lambda+1)^2.\]
+Une liste de valeurs propres de $A$ est donc $(0,-1,-1)$. Comme la matrice
+\[A+I_3=\begin{pmatrix}1&3&3\\-1&9&6\\2&-14&-9\end{pmatrix}\]
+n'est pas de rang $1$, la dimension de $E_{-1}(A)$ n'est pas égale à $2$, ordre de multiplicité de la valeur propre $-1$. D'après le critère~\ref{e:R221}, la matrice $A$ n'est pas diagonalisable.
+
+Comme $\chi_A$ est scindé, la matrice $A$ est trigonalisable (théorème~\ref{e:R280}).
+
+En étudiant les systèmes $AX=0$ et $AX=-X$, on obtient facilement que
+\[E_0(A)=\operatorname{Vect}(X_1)\ \text{avec }X_1=\begin{pmatrix}2\\1\\-1\end{pmatrix}\qquad\text{et}\qquad E_{-1}(A)=\operatorname{Vect}(X_2)\ \text{avec }X_2=\begin{pmatrix}3\\3\\-4\end{pmatrix}.\]
+En effet, pour $X=(x,y,z)^{\mathsf T}$, le système $AX=0$ donne $z=-y$ (première ligne), puis $x=2y$ (deuxième ligne). Pour $AX=-X$, la somme des deux premières lignes de $(A+I_3)X=0$ donne $12y+9z=0$, soit $z=-\frac43y$, puis $x=-3y-3z=y$. \etapeajoutee
+
+On peut compléter $(X_1,X_2)$ en une base de $\K^3$ à l'aide de $X_3=\begin{pmatrix}1\\0\\0\end{pmatrix}$. En notant $P=\begin{pmatrix}2&3&1\\1&3&0\\-1&-4&0\end{pmatrix}$, matrice de passage de la base canonique de $\K^3$ à la base $(X_1,X_2,X_3)$, il existe $(\alpha,\beta,\gamma)\in\K^3$ tel que
+\[P^{-1}AP=\begin{pmatrix}0&0&\alpha\\0&-1&\beta\\0&0&\gamma\end{pmatrix}\quad\text{avec }\gamma=-1\text{ puisque }\operatorname{tr}A=-2.\]
+On pourrait alors calculer $P^{-1}=\begin{pmatrix}0&4&3\\0&-1&-1\\1&-5&-3\end{pmatrix}$ pour obtenir $P^{-1}AP$, mais il est plus simple d'écrire
+\[AX_3=\begin{pmatrix}0\\-1\\2\end{pmatrix}=2X_1-X_2-X_3\]
+(par résolution d'un système) pour en déduire la matrice, dans la base $(X_1,X_2,X_3)$, de l'endomorphisme canoniquement associé à $A$, soit
+\[P^{-1}AP=\begin{pmatrix}0&0&2\\0&-1&-1\\0&0&-1\end{pmatrix}.\]
+
+% [R299]
+\exemple{Réduire une matrice de valeurs propres $1$ double et $2$ (hors programme PTSI et PT)}{R299}
+Réduisons la matrice $M=\begin{pmatrix}8&-1&2\\7&0&2\\-18&3&-4\end{pmatrix}$.
+
+On a $\chi_M(X)=\begin{vmatrix}X-8&1&-2\\-7&X&-2\\18&-3&X+4\end{vmatrix}$. L'opération $L_1\leftarrow L_1-L_2$ permet de factoriser $X-1$, puis on effectue $C_2\leftarrow C_2+C_1$ :
+\[\chi_M(X)=(X-1)\begin{vmatrix}1&-1&0\\-7&X&-2\\18&-3&X+4\end{vmatrix}=(X-1)\begin{vmatrix}1&0&0\\-7&X-7&-2\\18&15&X+4\end{vmatrix}.\]
+Donc $\chi_M(X)=(X-1)\big((X-7)(X+4)+30\big)=(X-1)^2(X-2)$, qui est scindé : $M$ est trigonalisable.
+
+\emph{Sous-espace $E_1(M)$.} Le système $(M-I_3)X=0$ s'écrit $7x-y+2z=0$ et $-18x+3y-5z=0$, soit $y=x$ et $z=-3x$. Donc $E_1(M)$ est dirigé par $X_1=(1,1,-3)^{\mathsf T}$ : il est de dimension $1$ et $M$ n'est pas diagonalisable.
+
+\emph{Sous-espace $E_2(M)$.} Le système $(M-2I_3)X=0$ donne $6x-y+2z=0$ et $7x-2y+2z=0$, d'où $y=x$ et $5x+2z=0$ (la troisième équation est alors vérifiée). Donc $E_2(M)$ est dirigé par $X_2=(2,2,-5)^{\mathsf T}$.
+
+\emph{Trigonalisation.} Posons $X_3=(1,0,0)^{\mathsf T}$ et $P=\begin{pmatrix}1&2&1\\1&2&0\\-3&-5&0\end{pmatrix}$. On a $\det P=1\ne0$. La matrice $P^{-1}MP$ est de la forme $\begin{pmatrix}1&0&a\\0&2&b\\0&0&1\end{pmatrix}$, avec $MX_3=aX_1+bX_2+X_3$, c'est-à-dire
+\[\begin{pmatrix}8\\7\\-18\end{pmatrix}=\begin{pmatrix}a+2b+1\\a+2b\\-3a-5b\end{pmatrix}.\]
+On trouve $a=1$ et $b=3$, d'où
+\[P^{-1}MP=\begin{pmatrix}1&0&1\\0&2&3\\0&0&1\end{pmatrix}.\]
+\etapeajoutee
+
+% [R300]
+\exemple{Valeur propre triple (hors programme PTSI et PT)}{R300}
+Trigonalisons $A=\begin{pmatrix}2&-3&-1\\1&-2&-1\\-2&6&3\end{pmatrix}$, en notant $u$ l'endomorphisme de $\R^3$ canoniquement associé à $A$.
+
+Le calcul du polynôme caractéristique donne $\chi_A=(X-1)^3$ : il est scindé, donc $A$ est trigonalisable. On a $A-I_3=\begin{pmatrix}1&-3&-1\\1&-3&-1\\-2&6&2\end{pmatrix}$, de sorte que $E_1(A)$ est le plan d'équation $x-3y-z=0$, dont une base est formée de $X_1=(1,0,1)^{\mathsf T}$ et $X_2=(3,1,0)^{\mathsf T}$. On cherche $X_3$ tel que la matrice de $u$ dans $\mathcal B=(X_1,X_2,X_3)$ soit
+\[T=\begin{pmatrix}1&0&-2\\0&1&1\\0&0&1\end{pmatrix},\]
+c'est-à-dire $u(X_3)=-2X_1+X_2+X_3$. \etapeajoutee
+
+On a, en posant $X_3=(x,y,z)^{\mathsf T}$,
+\[\begin{aligned}u(X_3)=-2X_1+X_2+X_3&\iff\begin{pmatrix}2&-3&-1\\1&-2&-1\\-2&6&3\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}1\\1\\-2\end{pmatrix}+\begin{pmatrix}x\\y\\z\end{pmatrix}\\&\iff x-3y-z=1.\end{aligned}\]
+On peut choisir $X_3=(2,0,1)^{\mathsf T}$. Comme $X_3\notin E_1(A)$, la famille $\mathcal B=(X_1,X_2,X_3)$ est bien une base de $\R^3$. Par construction, la matrice représentant $u$ dans $\mathcal B$ est $T$. Ainsi $A$ et $T$ sont semblables.
+
+% [R302]
+\exemple{Une matrice $3\times3$ nilpotente}{R302}
+La matrice $M=\begin{pmatrix}3&-3&-1\\2&-2&-2\\-1&1&-1\end{pmatrix}$ est nilpotente. Quel est son indice de nilpotence ?
+
+On calcule
+\[M^2=\begin{pmatrix}4&-4&4\\4&-4&4\\0&0&0\end{pmatrix}\ne0\qquad\text{puis}\qquad M^3=M^2M=0.\]
+L'indice de nilpotence de $M$ est donc $3$. \etapeajoutee
+
+% [R305]
+\exemple{Nilpotent d'indice $2$ en dimension $2$}{R305}
+Soient $E$ un $\K$-espace vectoriel de dimension $2$ et $u\in\mathcal L(E)$. Si $u$ est nilpotent d'indice $2$, alors $u$ a pour matrice $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dans une certaine base de $E$.
+
+En effet, $u\ne0$ et $u^2=0$. Il existe donc $x\in E$ tel que $u(x)\ne0_E$. Soient $\alpha,\beta\in\K$ tels que $\alpha x+\beta u(x)=0_E$. En appliquant $u$, on obtient $\alpha u(x)=0_E$, donc $\alpha=0$, puis $\beta=0$. La famille $(u(x),x)$ est libre, c'est donc une base de $E$. Comme $u(u(x))=0_E$, la matrice de $u$ dans cette base est celle annoncée. \etapeajoutee
+
+% [R309]
+\exemple{Un nilpotent diagonalisable est nul}{R309}
+Un endomorphisme nilpotent (respectivement une matrice nilpotente) n'est diagonalisable que s'il (si elle) est nul(le). En effet, $0$ est sa seule valeur propre (propriété~\ref{e:R306}), et un endomorphisme diagonalisable admettant $\lambda$ pour unique valeur propre est égal à $\lambda\,\mathrm{id}_E$ (résultat~\ref{e:R232}).
+
+% [R310]
+\exemple{Déterminant de $I_n+N$ pour $N$ nilpotente}{R310}
+Soient $n\in\N^*$ et $N\in\mathcal M_n(\C)$ nilpotente. Montrons que $\det(I_n+N)=1$.
+
+Puisque $N\in\mathcal M_n(\C)$, $N$ est trigonalisable dans $\mathcal M_n(\C)$. D'autre part, $N$ est nilpotente, donc $\operatorname{Sp}_{\C}(N)=\{0\}$. Il existe donc $P\in\mathrm{GL}_n(\C)$ et $T$ triangulaire supérieure à termes diagonaux tous nuls telles que $N=PTP^{-1}$. On déduit
+\[\det(I_n+N)=\det(I_n+PTP^{-1})=\det\big(P(I_n+T)P^{-1}\big)=\det(I_n+T)=1,\]
+puisque la matrice $I_n+T$ est triangulaire supérieure à termes diagonaux tous égaux à $1$.

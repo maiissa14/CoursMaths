@@ -1,0 +1,89 @@
+\partieannexe{VII}{Trigonalisation et endomorphismes nilpotents}
+
+% [R289]
+\begin{methode}{Montrer qu'une matrice est trigonalisable}{R289}
+\seraccrocheA{VII.B.1}
+\Pour prouver qu'une matrice $A\in\mathcal M_n(\K)$ est trigonalisable.
+
+On applique le critère de trigonalisabilité (théorème~\ref{e:R280}) :
+\begin{enumerate}
+\item on calcule le polynôme caractéristique de $A$ ;
+\item on vérifie qu'il est scindé sur $\K$.
+\end{enumerate}
+Pour résoudre une question faisant intervenir la trigonalisabilité, on essaie d'utiliser cette condition nécessaire et suffisante. On peut aussi essayer de faire intervenir une diagonalisation ou une trigonalisation.
+\end{methode}
+
+% [R290]
+\begin{methode}{Commencer la base par un vecteur propre (hors programme PTSI et PT)}{R290}
+\seraccrocheA{VII.C.1}
+\Pour trigonaliser un endomorphisme $u$.
+
+On commence souvent par compléter un vecteur propre de $u$ en une base de $E$, base dans laquelle la matrice de $u$ est de la forme
+\[\begin{pmatrix}\lambda&L\\0&A\end{pmatrix}\in\mathcal M_n(\K)\qquad\text{où }A\in\mathcal M_{n-1}(\K)\text{ et }L\in\mathcal M_{1,n-1}(\K).\]
+Il suffit alors de montrer que l'on peut prendre $A$ triangulaire supérieure pour conclure. Comme la matrice $A$ n'est pas a priori la matrice d'un endomorphisme induit par $u$, on raisonne le plus souvent matriciellement, en trigonalisant la matrice $A$. La preuve du théorème~\ref{e:R280} illustre cette méthode.
+\end{methode}
+
+% [R291]
+\begin{methode}{Commencer par une base d'un sous-espace propre (hors programme PTSI et PT)}{R291}
+\seraccrocheA{VII.C.1}
+\Pour trigonaliser un endomorphisme $u$ dont un sous-espace propre $E_\lambda(u)$ est de dimension $p$.
+
+Il peut être plus intéressant de compléter une base du sous-espace propre $E_\lambda(u)$ en une base de $E$, ce qui donne une matrice de la forme
+\[\begin{pmatrix}\lambda I_p&B\\0&A\end{pmatrix}\qquad\text{où }A\in\mathcal M_{n-p}(\K)\text{ et }B\in\mathcal M_{p,n-p}(\K).\]
+\end{methode}
+
+% [R292]
+\begin{methode}{Trigonalisation effective en dimension 2 (hors programme PTSI et PT)}{R292}
+\seraccrocheA{VII.C.1}
+\Pour trigonaliser $u\in\mathcal L(E)$ avec $\dim E=2$ et $\chi_u$ scindé, $\chi_u=(X-\lambda_1)(X-\lambda_2)$.
+
+\begin{enumerate}
+\item Si $\lambda_1\ne\lambda_2$ : comme $\chi_u$ est scindé à racines simples, $u$ est diagonalisable. Dans une certaine base, $\operatorname{Mat}(u)=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}$.
+\item Si $\lambda_1=\lambda_2=\lambda$ : on se demande si $u$ est diagonalisable.
+\begin{itemize}
+\item Si c'est le cas, en notant $M$ la matrice de $u$ dans une base, $M=PDP^{-1}=P\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}P^{-1}=\lambda I_2$, et $u$ vaut alors $\lambda\,\mathrm{id}_F$.
+\item Sinon, $\dim E_\lambda(u)=1$. Soit $e_1\in E_\lambda(u)$, $e_1\ne0_E$ ; on complète la famille libre $(e_1)$ en une base $(e_1,e_2)$ de $E$. Dans cette base, $\operatorname{Mat}(u)=\begin{pmatrix}\lambda&\times\\0&\lambda\end{pmatrix}$.
+\item On peut toujours choisir $e_2$ de sorte que $\operatorname{Mat}(u)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$. Pour cela, on note $a$ le coefficient noté $\times$ : $u(e_2)=ae_1+\lambda e_2$, et $a\ne0$ puisque $u$ n'est pas diagonalisable. On remplace $e_2$ par $\frac1a e_2$ : alors $u\left(\frac1a e_2\right)=e_1+\lambda\,\frac1a e_2$. \etapeajoutee
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R293]
+\begin{methode}{Trigonalisation effective en dimension 3 (hors programme PTSI et PT)}{R293}
+\seraccrocheA{VII.C.1}
+\Pour trigonaliser $u\in\mathcal L(E)$ avec $\dim E=3$ et $\chi_u$ scindé, $\chi_u=(X-\lambda_1)(X-\lambda_2)(X-\lambda_3)$.
+
+\begin{enumerate}
+\item Si les $\lambda_i$ sont distincts : $\chi_u$ étant scindé à racines simples, $u$ est diagonalisable. Dans une certaine base, $\operatorname{Mat}(u)=\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&0\\0&0&\lambda_3\end{pmatrix}$.
+\item Si $\lambda_1$ est racine simple et si $\lambda_2=\lambda_3$, il y a deux possibilités :
+\begin{itemize}
+\item soit $\dim E_{\lambda_2}(u)=2$ et $u$ est diagonalisable ;
+\item soit $\dim E_{\lambda_2}(u)=1$, et alors $u$ n'est pas diagonalisable. On choisit alors $e_1\in E_{\lambda_1}(u)$ et $e_2\in E_{\lambda_2}(u)$ non nuls, que l'on complète en une base $(e_1,e_2,e_3)$ de $E$. Dans cette base,
+\[\operatorname{Mat}(u)=\begin{pmatrix}\lambda_1&0&\times\\0&\lambda_2&\times\\0&0&\lambda_2\end{pmatrix}.\]
+On essaie souvent de choisir $(e_1,e_2,e_3)$ de sorte que $\operatorname{Mat}(u)=\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&1\\0&0&\lambda_2\end{pmatrix}$.
+\end{itemize}
+\item Si $\lambda$ est racine triple, il y a plusieurs possibilités :
+\begin{itemize}
+\item si $\dim E_\lambda(u)=3$, alors $u$ est diagonalisable : $u=\lambda\,\mathrm{id}_E$ ;
+\item si $\dim E_\lambda(u)=2$, on complète une base $(e_1,e_2)$ de $E_\lambda(u)$ en une base $(e_1,e_2,e_3)$ de $E$. Dans cette base,
+\[\operatorname{Mat}(u)=\begin{pmatrix}\lambda&0&\times\\0&\lambda&\times\\0&0&\lambda\end{pmatrix};\]
+\item si $\dim E_\lambda(u)=1$, la question est plus délicate.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+% [R294]
+\begin{methode}{Trigonaliser une matrice $3\times3$ à valeur propre double (hors programme PTSI et PT)}{R294}
+\seraccrocheA{VII.C.1}
+\Pour trigonaliser $A\in\mathcal M_3(\K)$ lorsque $\chi_A(X)=(X-\lambda)^2(X-\beta)$, $\lambda\ne\beta$, et que $E_\lambda(A)$ est de dimension $1$ ($A$ n'est pas diagonalisable).
+
+\begin{enumerate}
+\item On détermine une base de $E_\lambda(A)$, ce qui revient à déterminer un vecteur propre $X_1$ associé à $\lambda$.
+\item On détermine une base de $E_\beta(A)$, ce qui revient à déterminer un vecteur propre $X_2$ associé à $\beta$.
+\item On choisit un vecteur $X_3$ de sorte que la famille $(X_1,X_2,X_3)$ soit libre.
+\item On introduit la matrice $P$ ayant pour colonnes $X_1$, $X_2$ et $X_3$. La matrice $P$ est inversible et il existe $(a,b)\in\K^2$ tel que
+\[P^{-1}AP=\begin{pmatrix}\lambda&0&a\\0&\beta&b\\0&0&\lambda\end{pmatrix}=T.\]
+\item Pour déterminer les scalaires $a$ et $b$, on utilise l'égalité $AP=PT$ et plus particulièrement la relation obtenue en égalant les troisièmes colonnes de ces matrices :
+\[AX_3=P\begin{pmatrix}a\\b\\\lambda\end{pmatrix}=aX_1+bX_2+\lambda X_3.\]
+\end{enumerate}
+\end{methode}
