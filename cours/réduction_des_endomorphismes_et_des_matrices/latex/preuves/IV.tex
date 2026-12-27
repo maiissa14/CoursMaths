@@ -55,9 +55,9 @@ On développe selon la dernière colonne $C_n$ :
 \[
 \begin{aligned}
 \chi_A(X)&=\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n}\\ \vdots&\ddots&\vdots\\ -a_{n,1}&\cdots&X-a_{n,n}\end{vmatrix}_{[n]}\\
-&=(X-a_{n,n})\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n-1}\\ \vdots&\ddots&\vdots\\ -a_{n-1,1}&\cdots&X-a_{n-1,n-1}\end{vmatrix}_{[n-1]}+\sum_{i=1}^{n-1}(-1)^{i+n}a_{i,n}\,\Delta_{i,n},
+&=(X-a_{n,n})\begin{vmatrix}X-a_{1,1}&\cdots&-a_{1,n-1}\\ \vdots&\ddots&\vdots\\ -a_{n-1,1}&\cdots&X-a_{n-1,n-1}\end{vmatrix}_{[n-1]}-\sum_{i=1}^{n-1}(-1)^{i+n}a_{i,n}\,\Delta_{i,n},
 \end{aligned}
-\]
+\]\corrsource
 où $\Delta_{i,n}$ est le déterminant de taille $n-1$ obtenu en supprimant la ligne $i$ et la colonne $n$ :
 \[
 \Delta_{i,n}=\begin{vmatrix}X-a_{1,1}&\cdots&\cdots&-a_{1,i}&\cdots&-a_{1,n-1}\\ \vdots&\ddots&&\vdots&&\vdots\\ \cdots&\cdots&X-a_{i-1,i-1}&-a_{i-1,i}&-a_{i-1,i+1}&-a_{i-1,n-1}\\ \cdots&\cdots&-a_{i+1,i-1}&-a_{i+1,i}&X-a_{i+1,i+1}&-a_{i+1,n-1}\\ \vdots&&&\vdots&\ddots&X-a_{n-1,n-1}\\ -a_{n,1}&\cdots&\cdots&-a_{n,i}&\cdots&-a_{n,n-1}\end{vmatrix}_{[n-1]}.
@@ -214,8 +214,8 @@ Par l'opération $L_1\leftarrow L_1+\lambda L_2+\dots+\lambda^{n-1}L_n$ (qui con
 \]
 avec
 \[
-\alpha=a_0+a_1\lambda+\dots+a_2\lambda^{n-2}+a_{n-1}\lambda^{n-1}-\lambda^n.
-\]
+\alpha=a_0+a_1\lambda+\dots+a_{n-2}\lambda^{n-2}+a_{n-1}\lambda^{n-1}-\lambda^n.
+\]\corrsource
 Un développement suivant la première ligne donne alors $(-1)^n\chi_A(\lambda)=\det(A-\lambda I_n)=(-1)^{n+1}\alpha$. Le polynôme caractéristique de $A$ est donc $\chi_A=X^n-a_{n-1}X^{n-1}-\dots-a_0$.
 
 % [R166]

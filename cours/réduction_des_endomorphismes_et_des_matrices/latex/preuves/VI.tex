@@ -168,7 +168,7 @@ D=\begin{pmatrix}\lambda_1&0&\dots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\
 % [R227]
 \preuve{Théorème~\ref{e:R227}}{R227}
 % [R227]
-\textbf{Première preuve.} Supposons que $\chi_u$ soit scindé à racines simples. Alors $\chi_u(X)=\displaystyle\prod_{i=1}^p(X-\lambda_i)^1$, $p$ étant le nombre de valeurs propres distinctes. Or $\deg(\chi_u)=n$, donc $\displaystyle\sum_{i=1}^n1=n$. Donc il y a $p=n$ valeurs propres distinctes, donc $u$ est diagonalisable (\ref{e:R225}).
+\textbf{Première preuve.} Supposons que $\chi_u$ soit scindé à racines simples. Alors $\chi_u(X)=\displaystyle\prod_{i=1}^p(X-\lambda_i)^1$, $p$ étant le nombre de valeurs propres distinctes. Or $\deg(\chi_u)=n$, donc $\displaystyle\sum_{i=1}^p1=n$ \corrsource. Donc il y a $p=n$ valeurs propres distinctes, donc $u$ est diagonalisable (\ref{e:R225}).
 
 % [R227]
 \textbf{Deuxième preuve.} Dans ce cas, la multiplicité $m(\lambda)$ vaut $1$ pour chaque valeur propre $\lambda$. On a $1\leq\dim E_\lambda(u)\leq m(\lambda)$ (\ref{e:R196}), donc la dimension de chaque sous-espace propre vaut aussi $1$. D'après le théorème~\ref{e:R221}, l'endomorphisme (ou la matrice) est diagonalisable.
@@ -181,7 +181,7 @@ D=\begin{pmatrix}\lambda_1&0&\dots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\
 
 \textbf{L'homothétie.} Soit $\mathcal B$ une base quelconque de $E$. Alors $\operatorname{Mat}_{\mathcal B}(h)=kI_n=\operatorname{diag}(k,\dots,k)$, donc $h$ est diagonalisable, $\chi_h=(X-k)^n$, $\operatorname{Sp}(h)=\{k\}$, $E_k(h)=E$ et $m(k)=n=\dim E$.
 
-\textbf{Le projecteur.} L'application $p$ est définie par $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$. Soient $\mathcal B_F=(f_1,\dots,f_r)$ une base de $F$, $\mathcal B_G=(g_{r+1},\dots,g_n)$ une base de $G$ et $\mathcal B=\mathcal B_F\cup\mathcal B_G$ une base adaptée à la décomposition en somme directe. Alors
+\textbf{Le projecteur.} L'application $p$ est définie par $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$. Soient $\mathcal B_F=(f_1,\dots,f_r)$ une base de $F$, $\mathcal B_G=(g_{r+1},\dots,g_n)$ \corrsource{} une base de $G$ et $\mathcal B=\mathcal B_F\cup\mathcal B_G$ une base adaptée à la décomposition en somme directe. Alors
 \[
 \operatorname{Mat}_{\mathcal B}(p)=\operatorname{diag}(\underbrace{1,\dots,1}_{r},\underbrace{0,\dots,0}_{n-r}),
 \]

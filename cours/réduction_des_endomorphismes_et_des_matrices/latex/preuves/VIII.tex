@@ -75,7 +75,7 @@ Pour $p=2$, on retrouve le résultat de l'ordre 2 (théorème~\ref{e:R334}).
 \preuve{Propriété~\ref{e:R339}}{R339}
 L'idée consiste à transformer la relation de récurrence scalaire d'ordre $p$ en une récurrence vectorielle d'ordre 1. Posons pour cela
 \[X_n=\begin{pmatrix}u_{n+p-1}\\u_{n+p-2}\\\vdots\\u_n\end{pmatrix}\in\K^p.\]
-Comme $X_{n+1}=AX_n$ pour tout entier $n$, on trouve $X_n=A^nX_0$. Ceci nous invite à réduire $A$ pour calculer $A^n$. On remarquera que le polynôme caractéristique de $A$ n'est rien d'autre que $X^p-a_{p-1}X^{p-1}-\dots-a_1X-a_0$. Puisque $A$ admet $p$ valeurs propres simples, $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_n\in\K$ et $P\in\mathrm{GL}_p(\K)$ tels que
+Comme $X_{n+1}=AX_n$ pour tout entier $n$, on trouve $X_n=A^nX_0$. Ceci nous invite à réduire $A$ pour calculer $A^n$. On remarquera que le polynôme caractéristique de $A$ n'est rien d'autre que $X^p-a_{p-1}X^{p-1}-\dots-a_1X-a_0$. Puisque $A$ admet $p$ valeurs propres simples, $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_p\in\K$ \corrsource{} et $P\in\mathrm{GL}_p(\K)$ tels que
 \[\begin{pmatrix}u_{n+p-1}\\u_{n+p-2}\\\vdots\\u_n\end{pmatrix}=P\begin{pmatrix}\lambda_1^n&&\\&\ddots&\\&&\lambda_p^n\end{pmatrix}P^{-1}\begin{pmatrix}u_{p-1}\\u_{p-2}\\\vdots\\u_0\end{pmatrix}.\]
 $u_n$ est donc une combinaison linéaire des $\lambda_i^n$, et l'ensemble des suites vérifiant la relation $(\ast)$ est
 \[\operatorname{Vect}\bigl(n\mapsto\lambda_1^n,\dots,n\mapsto\lambda_p^n\bigr).\]

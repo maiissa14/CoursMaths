@@ -242,8 +242,8 @@ Réciproquement, connaissant de telles valeurs $\lambda$, peut-on construire une
 Pour comprendre un endomorphisme, on peut le casser en endomorphismes plus petits par restriction à des sous-espaces stables. Qu'en est-il des droites stables ?
 
 Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant1$ et $u\in\mathcal{L}(E)$. Supposons que $u$ possède une droite stable $\operatorname{Vect}(e_1)$ avec $e_1\in E$ non nul. Alors $u(e_1)\in\operatorname{Vect}(e_1)$ par stabilité, donc $u(e_1)=\lambda_1e_1$ pour un certain $\lambda_1\in\K$. Complétons $(e_1)$ en une base $\mathcal{B}=(e_1,\ldots,e_n)$ de $E$. La matrice de $u$ dans $\mathcal{B}$ s'écrit alors
-\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&&&\\&\times&\cdots&\times\\&\vdots&&\vdots\\&\times&\cdots&\times\end{pmatrix}.\]
+\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&\times&\cdots&\times\\&\times&\cdots&\times\\&\vdots&&\vdots\\&\times&\cdots&\times\end{pmatrix}.\]\corrsource
 Si la droite $\operatorname{Vect}(e_2)$ est elle aussi stable par $u$, avec $u(e_2)=\lambda_2e_2$, alors
-\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&&&&\\&\lambda_2&&&\\&&\times&\cdots&\times\\&&\vdots&&\vdots\\&&\times&\cdots&\times\end{pmatrix}.\]
+\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&&\times&\cdots&\times\\&\lambda_2&\times&\cdots&\times\\&&\times&\cdots&\times\\&&\vdots&&\vdots\\&&\times&\cdots&\times\end{pmatrix}.\]\corrsource
 Parfois, on peut mener ce raisonnement jusqu'au bout. Si la droite $\operatorname{Vect}(e_i)$ est stable par $u$ avec $u(e_i)=\lambda_ie_i$ pour tout $i\in\intn{1}{n}$, alors $\operatorname{Mat}_{\mathcal{B}}(u)=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ et on dit que $u$ est \textbf{diagonalisable}. Mais tous les endomorphismes ne le sont pas.
 \end{encadre}

@@ -2,26 +2,53 @@
 
 350 notions, dont 17 hors programme ; 1 figures.
 
-**À régler avant publication :**
-- NOTIONS MANQUANTES : R135 (IV.A.1), R136 (IV.A.1), R137 (IV.A.1), R138 (IV.A.1), R139 (IV.A.1), R140 (IV.A.1), R141 (IV.A.2), R142 (IV.A.2), R143 (IV.A.3), R144 (IV.A.3), R145 (IV.A.3), R146 (IV.A.3), R147 (IV.A.4), R148 (IV.A.4), R149 (IV.A.4), R150 (IV.A.4), R151 (IV.A.4), R152 (IV.A.4), R153 (IV.B.1), R154 (IV.B.1), R155 (IV.B.2), R156 (IV.B.2), R157 (IV.B.2), R158 (IV.B.2), R159 (IV.B.2), R160 (IV.C.1), R161 (IV.C.2), R162 (IV.C.2), R163 (IV.C.2), R164 (IV.C.2), R165 (IV.C.3), R166 (IV.C.3), R167 (IV.C.3), R168 (IV.C.3), R169 (IV.C.4), R170 (IV.C.4), R171 (IV.C.4), R172 (IV.C.5), R173 (IV.C.5), R174 (IV.C.5), R175 (IV.C.5), R176 (IV.C.5), R177 (IV.C.5), R178 (V.A.1), R179 (V.A.1), R180 (V.A.1), R181 (V.A.1), R182 (V.A.1), R183 (V.A.1), R184 (V.A.2), R185 (V.A.2), R186 (V.A.2), R187 (V.A.2), R188 (V.A.2), R189 (V.A.2), R190 (V.A.2), R191 (V.A.2), R192 (V.A.2), R193 (V.A.2), R194 (V.B.1), R195 (V.B.1), R196 (V.B.2), R197 (V.B.2), R198 (V.B.2), R199 (V.B.2), R200 (V.B.2), R201 (V.C.1), R202 (V.C.1), R203 (V.C.1), R204 (V.C.1), R205 (V.C.1), R206 (VI.A.1), R207 (VI.A.1), R208 (VI.A.1), R209 (VI.A.1), R210 (VI.A.1), R211 (VI.A.1), R212 (VI.A.2), R213 (VI.A.2), R214 (VI.A.3), R215 (VI.A.3), R216 (VI.A.3), R217 (VI.B.1), R218 (VI.B.1), R219 (VI.B.1), R220 (VI.B.1), R221 (VI.B.2), R222 (VI.B.2), R223 (VI.B.2), R224 (VI.B.2), R225 (VI.B.3), R226 (VI.B.3), R227 (VI.B.3), R228 (VI.B.3), R229 (VI.C.1), R230 (VI.C.1), R231 (VI.C.1), R232 (VI.C.2), R233 (VI.C.2), R234 (VI.C.2), R235 (VI.C.2), R236 (VI.C.3), R237 (VI.C.3), R238 (VI.C.3), R239 (VI.C.3), R240 (VI.C.3), R241 (VI.C.4), R242 (VI.C.4), R243 (VI.C.4), R244 (VI.C.4), R245 (VI.C.5), R246 (VI.C.5), R247 (VI.C.5), R248 (VI.C.5), R249 (VI.D.1), R250 (VI.D.2), R251 (VI.D.2), R252 (VI.D.2), R253 (VI.D.2), R254 (VI.D.2), R255 (VI.D.2), R256 (VI.D.2), R257 (VI.D.2), R258 (VI.D.2), R259 (VI.D.2), R260 (VI.D.3), R261 (VI.D.3), R262 (VI.D.3), R263 (VI.D.3), R264 (VI.D.3), R265 (VI.D.3), R266 (VI.D.3), R267 (VI.D.3), R268 (VI.D.4), R269 (VI.D.4), R270 (VII.A.1), R271 (VII.A.1), R272 (VII.A.1), R273 (VII.A.1), R274 (VII.A.1), R275 (VII.A.1), R276 (VII.A.1), R277 (VII.A.1), R278 (VII.A.2), R279 (VII.A.2), R280 (VII.B.1), R281 (VII.B.1), R282 (VII.B.1), R283 (VII.B.1), R284 (VII.B.2), R285 (VII.B.2), R286 (VII.B.2), R287 (VII.B.2), R288 (VII.B.2), R289 (VII.C.1), R290 (VII.C.1), R291 (VII.C.1), R292 (VII.C.1), R293 (VII.C.1), R294 (VII.C.1), R295 (VII.C.2), R296 (VII.C.2), R297 (VII.C.2), R298 (VII.C.2), R299 (VII.C.2), R300 (VII.C.2), R301 (VII.D.1), R302 (VII.D.1), R303 (VII.D.1), R304 (VII.D.1), R305 (VII.D.1), R306 (VII.D.2), R307 (VII.D.2), R308 (VII.D.2), R309 (VII.D.2), R310 (VII.D.2), R311 (VIII.A.1), R312 (VIII.A.1), R313 (VIII.A.1), R314 (VIII.A.1), R315 (VIII.A.1), R316 (VIII.A.1), R317 (VIII.A.1), R318 (VIII.A.2), R319 (VIII.A.2), R320 (VIII.B.1), R321 (VIII.B.1), R322 (VIII.B.1), R323 (VIII.B.2), R324 (VIII.B.2), R325 (VIII.B.2), R326 (VIII.B.2), R327 (VIII.B.3), R328 (VIII.B.3), R329 (VIII.B.3), R330 (VIII.B.3), R331 (VIII.B.3), R332 (VIII.B.3), R333 (VIII.C.1), R334 (VIII.C.1), R335 (VIII.C.1), R336 (VIII.C.1), R337 (VIII.C.2), R338 (VIII.C.2), R339 (VIII.C.2), R340 (VIII.C.2), R341 (VIII.D.1), R342 (VIII.D.1), R343 (VIII.D.1), R344 (VIII.D.1), R345 (VIII.D.1), R346 (VIII.D.2), R347 (VIII.D.2), R348 (VIII.D.2), R349 (VIII.D.2), R350 (VIII.D.2)
-- Parties à relancer : IV, V, VI, VII, VIII
-- Renvoi cassé : e:R143
-- Renvoi cassé : e:R151
-- Renvoi cassé : e:R153
+Contrôle réussi.
 
-## Erreurs de maths corrigées : 0
+## Erreurs de maths corrigées : 29
+
+- R31, L15 p.8 : première ligne des deux matrices par blocs laissée vide hors de la diagonale (donc nulle) → mettre des coefficients quelconques (croix) sur la première ligne à droite de λ1 dans la première matrice, et sur les deux premières lignes à droite du bloc diagonal dans la seconde (seule la stabilité de la droite est supposée, donc u(e_j) peut avoir une composante sur e_1)
+- R123, L24 p.7 : A = (matrice de la forme de A - λI_n) → A - λI_n = (matrice) (la phrase annonce la forme de A - λI_n)
+- R124, L21 p.2 : ensemble des solutions formé des colonnes (t, t) à deux lignes → colonnes (t, t, t) (le système a trois inconnues et X_3 = (1, 1, 1))
+- R144, L18 p.10 : +Σ (-1)^{i+n} a_{i,n} Δ_{i,n} → -Σ (-1)^{i+n} a_{i,n} Δ_{i,n} (les coefficients de la dernière colonne sont -a_{i,n})
+- R165, L24 p.12 : α = a_0 + a_1λ + … + a_2 λ^{n-2} + a_{n-1}λ^{n-1} - λ^n → a_{n-2} λ^{n-2} (indice du terme de degré n-2)
+- R199, L18 p.22 : (3x+2y-2z ; -x+2 ; x+y) → -x+z (écrit dans le cours) (le système résolu ensuite donne -x+z=y)
+- R199, L18 p.22 : troisième déterminant commençant par x-2 et 2 → première ligne (X-1, -2, 2) (écrit dans le cours) (la ligne suivante factorise X-1)
+- R199, L18 p.22 : x+y-2=0 → x+y-z=0 (écrit dans le cours) (x+y=z dans le même système)
+- R199, L18 p.22 : dim(Re(I_3-A)) → dim Ker(I_3-A) (écrit dans le cours) (théorème du rang appliqué juste après)
+- R196, L18 p.11 : bloc X-λ sans identité → (X-λ)I_p (écrit dans le cours) (taille p du bloc, comme dans L22)
+- R204, L18 p.24 : vecteur propre (1/7) → (1,1,1) (écrit dans le cours) (somme des colonnes égale à (4,4,4))
+- R204, L18 p.24 : troisième ligne de u : -x+4y+2 → -x+4y+z (écrit dans le cours) (matrice A)
+- R204, L18 p.24 : ligne 2 de -I_3-A : (-1, -5, -1) → (1, -5, -1) (écrit dans le cours) (système et relation 3C1+C2=2C3)
+- R204, L18 p.24 : 2x+2z=-2 → 2x+2z=-z (écrit dans le cours) (système suivant 2x+3z=0)
+- R204, L18 p.24 : ou (1I_3-A)X=0 → (-1I_3-A)X=0 (écrit dans le cours) (valeur propre -1)
+- R204, L18 p.24 : E_y(A) → E_-1(A) (écrit dans le cours) (valeur propre -1)
+- R204, L18 p.24 : dim E_-1(A) = -1 → 1 (écrit dans le cours) (rang 2 en dimension 3)
+- R214, L18 p.15 : les coefficients diagonaux (de A) sont les valeurs propres de A → les coefficients diagonaux de D sont les valeurs propres de A (version correcte de L20 p.5 déjà utilisée dans corps/VI.tex)
+- R227, L18 p.15 : \sum_{i=1}^{n}1=n → \sum_{i=1}^{p}1=n (p est le nombre de valeurs propres distinctes, recopié tel quel)
+- R229, L18 p.23 : B_G=(g_{m+1},…,g_m) → (g_{r+1},…,g_n) avec r = dim F (version correcte déjà écrite (dim G = n - r))
+- R252, L21 p.12 : ensemble des solutions et X_2 à deux composantes : (0,t) → (0,t,t) (X_2=(0,1,1) donné par la même source, version correcte écrite)
+- R255, L27 p.3 : x+4y+z=0 → x-4y+z=0 (deuxième équation de AX=-X, recopiée telle quelle)
+- R256, L18 p.25 : dim E_2(A)=dim E_2(A)=dim E_4(A)=1 → dim E_{-2}(A)=dim E_2(A)=dim E_4(A)=1 (recopié tel quel)
+- R257, L22 p.16 : E_1 = {(x,-x+y)} et E_2 = {(0,0_z)} à deux composantes → (x,y,-x+y) et (0,0,z) (versions correctes écrites, d'après x-y+z=0 et X_3=(0,0,1) de la même source)
+- R292, L19 p.10 : u vaut alors lambda id_F → u vaut alors lambda id_E (l'espace est E)
+- R296, L18 p.25 : T = P^-1 A P = 1/4 (...) → facteur 1 au lieu de 1/4 (det P = 1)
+- R330, L27 p.7 : y^2 = 2 → t^2 = 2 (la ligne suivante donne t = ±√2)
+- R339, L19 p.14 : λ_1,…,λ_n ∈ K → λ_1,…,λ_p ∈ K (la matrice est de taille p)
+- R346, L19 p.16 : X = (y, y', …, y^{(n-1)}) → X = (x, x', …, x^{(n-1)}) (l'inconnue de l'équation est x)
 
 ## Erreurs de maths laissées telles quelles : 0
 
-## Erreurs signalées mais non traitées : 3
+## Erreurs signalées mais non traitées : 0
 
-- R31 — corps/I.tex — L15 p.8 — première ligne des deux matrices par blocs laissée vide hors de la diagonale (donc nulle) — mettre des coefficients quelconques (croix) sur la première ligne à droite de λ1 dans la première matrice, et sur les deux premières lignes à droite du bloc diagonal dans la seconde — seule la stabilité de la droite est supposée, donc u(e_j) peut avoir une composante sur e_1
-- R123 — preuves/III.tex — L24 p.7 — A = (matrice de la forme de A - λI_n) — A - λI_n = (matrice) — la phrase annonce la forme de A - λI_n
-- R124 — exemples/III.tex — L21 p.2 — ensemble des solutions formé des colonnes (t, t) à deux lignes — colonnes (t, t, t) — le système a trois inconnues et X_3 = (1, 1, 1)
+## Fautes d'écriture corrigées par le rédacteur : 5
 
-## Fautes d'écriture corrigées par le rédacteur : 0
+- R143 — preuves/IV.tex — L19 p.4 — χ_u = det(XI_n - M) — χ_A = det(XI_n - A)
+- R296 — exemples/VII.tex — L18 p.25 — det(x_2-A) et 1 = .a+0 — det(XI_2-A) et 1 = -a+0
+- R297 — exemples/VII.tex — L23 p.15 — colonne (x,y) à deux composantes — colonne X = (x,y,z)
+- R316 — exemples/VIII.tex — L18 p.26 — c_1 - c_1 + c_3 et x-s — C_1 ← C_1 + C_3 et X-5
+- R337 — preuves/VIII.tex — L19 p.14 — ν_{n+p} — v_{n+p}
 
-## Erreurs des sources absentes du cours : 16
+## Erreurs des sources absentes du cours : 29
 
 - R39 — L18 p.5 — « tout vecteur de Vect(x) est vecteur propre » est faux (C1) : seulement cité dans l'encadré Erreur à éviter
 - R45 — L18 p.6 — « or u = id_E ∈ L(E) » remplacé par u-λid_E endomorphisme (L19 p.2)
@@ -39,6 +66,19 @@
 - R79 — L18 p.7 — formule φ(P)=XP ignorée (décision)
 - R85 — L18 p.8 — « A de taille (n-k)×k, bloc O_{n-k} » : écrit A de taille k×(n-k), bloc nul (n-k)×k en bas à gauche (décision)
 - R92 — L22 p.5 — « famille de n-1 vecteurs » (au lieu de r-1) non reproduit
+- R136 — L19 p.4 — dernière ligne écrite avec m_{n,n-1} sans signe moins : écrit -m_{n,n-1} comme dans les autres sources
+- R179 — L19 p.5 — conditions données comme équivalentes à la multiplicité exactement p : placées en Erreur à éviter (décision C4)
+- R200 — L18 p.23 — m(-1)=2 et m(1)=1 remplacé par m(1)=2 et m(-1)=1
+- R204 — L18 p.24 — « -1 n'est pas valeur propre » non recopié
+- R293 — L19 p.11 — matrice de la valeur propre triple écrite avec lambda partout, selon la décision
+- R310 — L27 p.9 — écrit det(P(I+T)P^-1), selon la décision
+- R280 — L19 p.9 — P'^-1 M P' remplacé par P'^-1 M' P' (version juste dans L24)
+- R296 — L18 p.25 — A C_1 = -1 C_1 écrit 1 C_1, conforme à la valeur propre 1 de la décision
+- R315 — L15 p.12 — la famille est dite libre comme vecteurs propres de valeurs propres distinctes alors que e1 et e2 ont la même ; remplacé par l'énoncé R96
+- R316 — L18 p.26 — E_5 dirigé par (1,2,1) et première ligne ½(1,-1,1), version de la décision
+- R316 — L18 p.26 — coefficients (1,1) 2×3+5^n et (3,1) -3+5^n et troisième ligne du produit PD^n faux, recalculés
+- R319 — L18 p.27 — la dernière matrice fausse de T^n n'est pas reprise
+- R342 — L19 p.15 — C_i ∈ R remplacé par C_i ∈ K, comme dans le théorème de la même source
 
 ## Contradictions entre sources : 4
 
@@ -47,7 +87,7 @@
 - R104 — L18 p.12, L23 p.3 — E_λ(A) est l'ensemble des vecteurs propres, ou le noyau de A-λI — L23, le noyau contient aussi le vecteur nul
 - R179 — L19 p.5, L20 p.3 — multiplicité p si P=(X-α)^p Q, avec ou sans Q(α) non nul — L20, avec Q(α) non nul et, pour les dérivées, P^(p)(α) non nul (X² s'écrit aussi (X-0)Q avec Q=X)
 
-## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 31
+## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 92
 
 - R4 — corps/I.tex — L15 p.4 — définitions de sous-espace stable et d'endomorphisme induit non énoncées — définition de la stabilité et de u_F avant la propriété
 - R10 — preuves/I.tex — L15 p.4 — aucune justification — u envoie chaque générateur sur un générateur, puis linéarité
@@ -80,9 +120,71 @@
 - R124 — exemples/III.tex — L21 p.6 — déterminant remplacé par des pointillés — développement du déterminant
 - R129 — preuves/III.tex — L24 p.9 — cas général du sous-corps non démontré — même argument de déterminant sur K' et K
 - R134 — preuves/III.tex — L24 p.9 — preuve remplacée par « en adaptant la démonstration » — conjugaison de AX = λX
+- R143 — preuves/IV.tex — L18 p.10 — récurrence sans initialisation — cas n = 1 et hypothèse de récurrence précisée (unitaire, coefficient de X^{n-2})
+- R144 — preuves/IV.tex — L18 p.10 — coefficient de X^{n-1} non établi (décision du tableau) — récurrence sur le premier terme du développement
+- R149 — exemples/IV.tex — L20 p.3 — mise en garde sans contre-exemple (décision du tableau) — I_2 et la matrice triangulaire (1,1),(0,1)
+- R156 — corps/IV.tex — L22 p.9 — hypothèse E non nul (décision du tableau) — dimension finie non nulle, n au moins 1
+- R158 — preuves/IV.tex — L24 p.14 — TVI cité sans les limites — limites en moins et plus l'infini
+- R162 — preuves/IV.tex — L21 p.7 — récurrence seulement annoncée ; cas triangulaire inférieur non traité — récurrence écrite ; transposition
+- R164 — corps/IV.tex — L20 p.5 — hypothèse F et G non nuls oubliée pour les spectres — hypothèse ajoutée
+- R174 — exemples/IV.tex — L19 p.4 — calcul de χ et des sous-espaces propres non écrit ; matrice dans la base propre demandée sans réponse — factorisation, systèmes, diag(1,2,-4)
+- R176 — exemples/IV.tex — L24 p.18 — cas θ multiple de π (décision du tableau) — A = cos θ I_2
+- R179 — corps/V.tex — L19 p.5 — contre-exemple à la condition sans Q(α) non nul (décision C4) — P=(X-α)^2 avec p=1
+- R183 — exemples/V.tex — L18 p.11 — question sans réponse sur quatre polynômes — seul X^2+4X+4 est scindé sur R
+- R192 — preuves/V.tex — L19 p.6 — preuve absente, demandée par la décision — conjugaison de la factorisation de χ
+- R193 — preuves/V.tex — L18 p.15 — précision « comptées avec multiplicité » et preuve, demandées par la décision — dernière racine réelle par la trace
+- R199 — exemples/V.tex — L18 p.22 — opérations sur le déterminant non écrites — C1←C1−C2 puis L2←L2+L1
+- R199 — exemples/V.tex — L18 p.22 — base de E_1 illisible — (1,0,1) et (0,1,1)
+- R200 — exemples/V.tex — L18 p.23 — sous-espaces propres non calculés — E_1=Vect(1,0,1), E_-1=Vect(1,1,2)
+- R204 — exemples/V.tex — L18 p.24 — justification de la multiplicité de 4 et de l'existence de la troisième valeur propre — dim E_4 ≥ 2 puis R196 et R193
+- R205 — exemples/V.tex — L18 p.16 — exercice sans corrigé, demandé par la décision — 5, 4 et -1
+- R200 — exemples/V.tex — L18 p.23 — opération sur les lignes non écrite — L3←L3−L1
+- R212 — preuves/VI.tex — L22 p.11 — réciproque démontrée seulement pour K^n et l'endomorphisme canoniquement associé — passage à E quelconque muni de la base B
+- R230 — preuves/VI.tex — L25 p.7 — écriture u = somme des λ p_λ sans preuve — décomposition de x sur les sous-espaces propres
+- R231 — exemples/VI.tex — L25 p.12 — conclusion par le polynôme minimal (exclu) — u symétrie donc diagonalisable, valeurs propres 1 et -1
+- R233 — exemples/VI.tex — L22 p.18 — exercice du bloc à 1 sur la diagonale et la surdiagonale sans corrigé — χ_A, unique valeur propre 1, dim E_1 = 1, non diagonalisable
+- R234 — preuves/VI.tex — L20 p.6 — résultat sans preuve, cas de trace nulle absent (ajouté aussi à l'énoncé du corps) — preuve par χ et dim du noyau, trace nulle : non diagonalisable
+- R235 — exemples/VI.tex — L20 p.6 — exercice sur J et K sans corrigé — valeurs propres, bases des sous-espaces propres, P et D pour J puis K = I + 5J
+- R237 — preuves/VI.tex — L20 p.6 — puissances et inverse sans preuve — preuve avec PDP^{-1}
+- R238 — exemples/VI.tex — L19 p.7 — non-stabilité affirmée sans contre-exemple — contre-exemples pour la somme et le produit
+- R239 — preuves/VI.tex — L24 p.25 — preuve par polynôme annulateur (exclu) — F somme des F ∩ E_λ(u), composantes isolées par les u - λ id
+- R243 — exemples/VI.tex — L23 p.5 — pas de contre-exemple — matrice de lignes (1,i) et (i,-1), de carré nul
+- R246 — exemples/VI.tex — L22 p.15 — exercice : trouver une base de vecteurs propres — vecteurs formés des puissances des racines n-ièmes de l'unité
+- R247 — preuves/VI.tex — L19 p.8 — exercice sans corrigé (condition ajoutée aussi à l'énoncé du corps) — diagonalisable si et seulement si P scindé à racines simples, via la transposée
+- R252 — exemples/VI.tex — L21 p.13 — X_1 et X_3 donnés par « de même » — résolution de AX = X et AX = 2X
+- R256 — exemples/VI.tex — L18 p.25 — diagonalisation demandée mais non faite — vecteurs propres (1,1,1), (1,1,-1), (1,-1,-1), P et D
+- R267 — exemples/VI.tex — L19 p.8 — A non diagonalisée — vecteurs propres (0,1,1), (1,0,1), (1,1,0), P et D
+- R278 — preuves/VII.tex — L24 p.26 — preuve remplacée par « comme pour la diagonalisation » — les deux sens par la matrice de passage
+- R282 — preuves/VII.tex — L24 p.27 — « en adaptant la démonstration » — récurrence avec la première valeur propre de la liste
+- R288 — preuves/VII.tex — L19 p.10 — seul indice : la trigonalisabilité — A^k = P T^k P^-1 et diagonale de T^k
+- R292 — methodes/VII.tex — L19 p.10 — comment choisir e_2 pour obtenir 1 — remplacement de e_2 par e_2/a
+- R298 — exemples/VII.tex — L24 p.28 — résolution des systèmes AX=0 et AX=-X non faite — résolution des deux systèmes
+- R299 — exemples/VII.tex — L19 p.11 — exercice sans corrigé (décision : à compléter) — calcul de chi, sous-espaces propres et trigonalisation
+- R300 — exemples/VII.tex — L25 p.19 — début de l'exemple perdu — base de E_1(A) et forme de T
+- R301 — corps/VII.tex — L19 p.11 — exposant k au moins 1 — k dans N*
+- R302 — exemples/VII.tex — L19 p.11 — indice non calculé — M^2 non nulle, M^3 nulle, indice 3
+- R304 — corps/VII.tex — L19 p.12 — hypothèse n au moins 2 pour la non-diagonalisabilité — pour n au moins 2
+- R305 — exemples/VII.tex — L15 p.4 — aucune preuve (décision : à compléter) — base (u(x),x)
+- R306 — preuves/VII.tex — L20 p.8 — chi, trace et déterminant non traités — chi=X^n par les valeurs propres complexes, trace et déterminant nuls
+- R307 — preuves/VII.tex — L19 p.12 — T^n=0 donné par simple indication — drapeau stable envoyé cran par cran
+- R308 — preuves/VII.tex — L25 p.8 — aucune preuve (décision : à compléter) — cycle d'implications par R303, R306, R280, R307
+- R315 — exemples/VIII.tex — L15 p.12 — justification fausse de la liberté de la famille — réunion de familles libres, renvoi à R96
+- R316 — exemples/VIII.tex — L18 p.26 — vecteur de E_5, matrice P, inverse de P et produit final faux dans la source — E_5 dirigé par (1,2,1), P^{-1} de lignes ½(1,-1,1), ½(-2,0,2), ½(1,1,-1), A^n recalculé
+- R319 — exemples/VIII.tex — L18 p.26 — première méthode arrêtée à la conjecture — relations de récurrence sur a_n et b_n et leur résolution
+- R319 — exemples/VIII.tex — L18 p.27 — dernière matrice fausse — coefficient (1,3) n(n+3)2^{n-3}, diagonale 2^n
+- R321 — preuves/VIII.tex — L17 p.11 — « par récurrence » sans preuve — récurrence sur p rédigée
+- R322 — corps/VIII.tex — L17 p.11 — hypothèse trigonalisables oubliée — ajoutée
+- R324 — preuves/VIII.tex — L17 p.12 — aucune preuve, demandée par la décision — stabilité par combinaison linéaire et composition
+- R329 — preuves/VIII.tex — L17 p.12 — exemple donné seulement pour I_2, cas λ=0 en question — cas général λ non nul par blocs et cas λ=0 par matrices de carré nul
+- R332 — exemples/VIII.tex — L27 p.10 — preuve par polynôme annulateur, écarté par la décision — λ²=-1 par AX=λX, multiplicités conjuguées, trigonalisation sur C
+- R334 — corps/VIII.tex — L19 p.13 — équation caractéristique non écrite, racine double nulle non exclue — r²=ar+b, racine double non nulle
+- R333 — methodes/VIII.tex — L19 p.13 — racine double nulle non exclue — supposée non nulle
+- R339 — preuves/VIII.tex — L19 p.14 — égalité de E_p et du sous-espace engendré non justifiée — inclusion et dimension
+- R340 — exemples/VIII.tex — L20 p.4 — exercice sans corrigé — corrigé rédigé
 
-## Passages illisibles ou incomplets : 1
+## Passages illisibles ou incomplets : 2
 
+- R199 — exemples/V.tex — L18 p.22 — les deux vecteurs engendrant E_1
 - L25 p.19 — début de l'exemple de trigonalisation (choix de u_1 et u_2, matrice T), reconstitué dans la décision
 
 ## Exercices sans correction écartés : 6

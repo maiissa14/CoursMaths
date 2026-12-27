@@ -49,7 +49,7 @@ Le résultat s'ensuit par calcul du déterminant d'une matrice diagonale par blo
 On complète $\mathcal B_\lambda$ en une base $\mathcal B$ de $E$, et
 \[ \operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}\lambda I_p & A\\ 0 & B\end{pmatrix}, \qquad A\in\mathcal M_{p,n-p}(\K),\quad B\in\mathcal M_{n-p}(\K). \]
 Le polynôme caractéristique est
-\[ \det(X\operatorname{id}_E-u)=\begin{vmatrix}(X-\lambda)I_p & -A\\ 0_{n-p,p} & XI_{n-p}-B\end{vmatrix}. \]
+\[ \det(X\operatorname{id}_E-u)=\begin{vmatrix}(X-\lambda)I_p & -A\\ 0_{n-p,p} & XI_{n-p}-B\end{vmatrix}. \]\corrsource
 On développe successivement par rapport aux $p$ premières colonnes, donc
 \[ \det(X\operatorname{id}_E-u)=(X-\lambda)^{p}\times\det(XI_{n-p}-B). \]
 Donc $(X-\lambda)^{p}$ divise $\chi_u(X)$ : $\lambda$ est racine d'ordre au moins $p$, donc $m(\lambda)\ge p$. Enfin $p\ge 1$, car $E_\lambda(u)\ne\{0_E\}$.
