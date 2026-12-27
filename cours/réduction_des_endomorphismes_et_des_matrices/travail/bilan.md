@@ -223,3 +223,6 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
+## Publication
+
+PDF publié : bibliotheque/Nouveaux cours/réduction_des_endomorphismes_et_des_matrices.pdf
