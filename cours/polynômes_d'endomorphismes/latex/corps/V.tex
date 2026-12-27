@@ -1,0 +1,213 @@
+\section{Trigonalisation, sous-espaces caractéristiques et décomposition de Dunford}
+
+Les polynômes annulateurs scindés permettent de trigonaliser un endomorphisme, puis d'en donner une forme réduite plus aboutie.
+
+\subsection{Trigonalisation par un polynôme annulateur}
+
+\subsubsection{Critères de trigonalisabilité}
+
+% [R123]
+\begin{defn}{Rappel : endomorphisme et matrice trigonalisables}{R123}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$. On dit que $u$ est \textbf{trigonalisable} lorsqu'il existe une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure, et que $A$ est \textbf{trigonalisable} lorsqu'elle est semblable à une matrice triangulaire supérieure (voir le cours de réduction).
+\end{defn}
+
+% [R124]
+\begin{thm}{Trigonalisabilité et polynôme annulateur (hors programme PTSI et PT)}{R124}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$ et $u\in\mathcal{L}(E)$. L'endomorphisme $u$ est trigonalisable si, et seulement si, il possède un polynôme annulateur scindé.
+
+On a le même résultat pour $A\in\mathcal{M}_n(\K)$.
+\end{thm}
+\principe{Si $u$ est trigonalisable, $\chi_u$ est scindé et annule $u$ d'après le théorème de Cayley-Hamilton. Pour la réciproque, on raisonne par récurrence sur la dimension : on trouve une valeur propre, on complète un vecteur propre en une base, puis on trigonalise le bloc restant.}
+\renvoipreuve{R124}
+
+% [R125]
+\begin{corol}{Trigonalisabilité et polynôme minimal (hors programme PTSI et PT)}{R125}
+Soient $E$ de dimension finie $n$ et $u\in\mathcal{L}(E)$. L'endomorphisme $u$ est trigonalisable si, et seulement si, son polynôme minimal $\pi_u$ est scindé.
+
+On a le même résultat pour $A\in\mathcal{M}_n(\K)$.
+\end{corol}
+\renvoipreuve{R125}
+
+\subsubsection{Endomorphismes nilpotents}
+
+% [R126]
+\begin{prop}{Caractérisation des nilpotents (hors programme PTSI et PT)}{R126}
+Soient $E$ de dimension finie $n$, $u\in\mathcal{L}(E)$ et $A\in\mathcal{M}_n(\K)$.
+\begin{itemize}
+\item L'endomorphisme $u$ est nilpotent si, et seulement si, il est trigonalisable et toutes ses valeurs propres sont nulles.
+\item La matrice $A$ est nilpotente si, et seulement si, elle est semblable à une matrice triangulaire supérieure stricte.
+\end{itemize}
+\end{prop}
+\principe{Un nilpotent est annulé par $X^k$, qui est scindé. Réciproquement, on a $\chi_u=X^n$ et on applique le théorème de Cayley-Hamilton.}
+\renvoipreuve{R126}
+
+% [R127]
+\begin{encadre}{Remarque}
+En particulier, une matrice triangulaire supérieure stricte est nilpotente.
+\end{encadre}
+
+\subsection{Sous-espaces caractéristiques}
+
+\subsubsection{Définition et décomposition de l'espace}
+
+% [R128]
+\begin{thm}{Décomposition en somme de noyaux (hors programme PTSI et PT)}{R128}
+Soient $E$ de dimension finie $n$ et $u\in\mathcal{L}(E)$. On suppose $\chi_u$ scindé : $\chi_u=(X-\lambda_1)^{m_1}\times\cdots\times(X-\lambda_r)^{m_r}$ où $\lambda_1,\ldots,\lambda_r$ sont les $r$ valeurs propres distinctes de $u$. Alors
+\[E=\operatorname{Ker}\bigl((u-\lambda_1\mathrm{id}_E)^{m_1}\bigr)\oplus\cdots\oplus\operatorname{Ker}\bigl((u-\lambda_r\mathrm{id}_E)^{m_r}\bigr).\]
+\end{thm}
+\principe{Les polynômes $(X-\lambda_i)^{m_i}$ sont deux à deux premiers entre eux : on applique le lemme des noyaux et le théorème de Cayley-Hamilton.}
+\renvoipreuve{R128}
+
+% [R128]
+\begin{encadre}{Remarque}
+On a ainsi construit une décomposition de $E$ en somme directe de sous-espaces stables par $u$. Cette décomposition « universelle » ne requiert qu'une seule condition : le caractère scindé de $\chi_u$ (ou de $\pi_u$, l'un ne va pas sans l'autre). Cette condition est toujours vérifiée, quitte à travailler dans une extension du corps $\K$.
+\end{encadre}
+
+% [R129]
+\begin{defn}{Sous-espace caractéristique (hors programme PTSI et PT)}{R129}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ tel que $\chi_u$ soit scindé, $\lambda\in\mathrm{Sp}(u)$ et $m$ l'ordre de multiplicité de $\lambda$. On appelle \textbf{sous-espace caractéristique} de $u$ associé à la valeur propre $\lambda$ le sous-espace
+\[F_\lambda=\operatorname{Ker}\bigl((u-\lambda\,\mathrm{id}_E)^{m}\bigr).\]
+On note $F_i$ le sous-espace caractéristique associé à $\lambda_i$ ; cette notation n'a rien d'universel.
+\end{defn}
+
+% [R130]
+\begin{propriete}{Action de $u$ sur un sous-espace caractéristique (hors programme PTSI et PT)}{R130}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ tel que $\chi_u$ soit scindé et $\lambda\in\mathrm{Sp}(u)$. Le sous-espace $F_\lambda$ est stable par $u$, et l'endomorphisme induit par $u$ sur $F_\lambda$ est la somme de l'homothétie de rapport $\lambda$ et d'un endomorphisme nilpotent.
+\end{propriete}
+\renvoipreuve{R130}
+
+% [R131]
+\begin{propriete}{Stabilité par un endomorphisme qui commute (hors programme PTSI et PT)}{R131}
+Soient $E$ de dimension finie, $u,v\in\mathcal{L}(E)$ tels que $u\circ v=v\circ u$, avec $\chi_u$ scindé. Alors les sous-espaces caractéristiques de $u$ sont stables par $v$.
+\end{propriete}
+\renvoipreuve{R131}
+
+\subsubsection{Dimension et exposants du polynôme minimal}
+
+% [R132]
+\begin{prop}{Dimension d'un sous-espace caractéristique (hors programme PTSI et PT)}{R132}
+Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ tel que $\chi_u$ soit scindé, $\lambda\in\mathrm{Sp}(u)$ et $m$ l'ordre de multiplicité de $\lambda$. Alors
+\[\dim\operatorname{Ker}\bigl((u-\lambda\,\mathrm{id}_E)^{m}\bigr)=m.\]
+\end{prop}
+\principe{On décompose $E$ en somme de sous-espaces stables, on détermine le polynôme caractéristique de chaque endomorphisme induit, puis on compare avec $\chi_u$.}
+\renvoipreuve{R132}
+
+% [R134]
+\begin{prop}{Exposants du polynôme minimal (hors programme PTSI et PT)}{R134}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. On suppose $\chi_u$ scindé et on note $\lambda_1,\ldots,\lambda_r$ les $r$ valeurs propres distinctes de $u$, $\chi_u=\prod_{i=1}^{r}(X-\lambda_i)^{m_i}$ et $\pi_u=\prod_{i=1}^{r}(X-\lambda_i)^{d_i}$, avec $1\leqslant d_i\leqslant m_i$. Alors, pour tout $i\in\intn{1}{r}$,
+\[F_i=\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{m_i}\bigr)=\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{d_i}\bigr),\]
+et donc
+\[E=\bigoplus_{i=1}^{r}\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{d_i}\bigr).\]
+\end{prop}
+\principe{On applique le lemme des noyaux à $\chi_u$ et à $\pi_u$, puis on compare les dimensions.}
+\renvoipreuve{R134}
+
+% [R135]
+\begin{propriete}{Sous-espaces propres et caractéristiques (hors programme PTSI et PT)}{R135}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$ tel que $\chi_u$ soit scindé. Les sous-espaces propres et les sous-espaces caractéristiques de $u$ sont confondus si, et seulement si, $u$ est diagonalisable.
+\end{propriete}
+\renvoipreuve{R135}
+
+\subsubsection{Réduction par blocs}
+
+% [R136]
+\begin{thm}{Homothétie plus nilpotent (hors programme PTSI et PT)}{R136}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. S'il existe un polynôme scindé annulant $u$, alors $E$ est la somme directe de sous-espaces stables par $u$ sur chacun desquels $u$ induit la somme d'une homothétie et d'un endomorphisme nilpotent.
+\end{thm}
+\principe{On décompose $E$ en somme des sous-espaces caractéristiques $F_i$, puis on pose $n_i=u_i-\lambda_i\mathrm{id}_{F_i}$, où $u_i$ est l'endomorphisme induit par $u$ sur $F_i$.}
+\renvoipreuve{R136}
+
+% [R137]
+\begin{thm}{Réduction par blocs triangulaires (hors programme PTSI et PT)}{R137}
+Soit $M\in\mathcal{M}_n(\K)$. S'il existe un polynôme scindé annulant $M$ (ce qui revient à dire que $\chi_M$ est scindé), alors, en notant $\lambda_1,\ldots,\lambda_r$ les valeurs propres distinctes de $M$ et $m_1,\ldots,m_r$ leurs multiplicités, $M$ est semblable à une matrice de la forme
+\[\begin{pmatrix}T_1&&\\&\ddots&\\&&T_r\end{pmatrix}\quad\text{où, pour tout }i\in\intn{1}{r},\quad T_i=\begin{pmatrix}\lambda_i&&(*)\\&\ddots&\\(0)&&\lambda_i\end{pmatrix}\in\mathcal{M}_{m_i}(\K).\]
+De même, si $u\in\mathcal{L}(E)$, avec $E$ de dimension finie, et si $\chi_u$ est scindé, il existe une base de $E$ dans laquelle la matrice de $u$ est diagonale par blocs, chaque bloc étant triangulaire à coefficients diagonaux égaux.
+\end{thm}
+\principe{On décompose $E$ en somme des sous-espaces caractéristiques, puis on choisit dans chacun une base de trigonalisation de l'endomorphisme nilpotent induit par $u-\lambda_i\mathrm{id}_E$.}
+\renvoipreuve{R137}
+
+\subsubsection{Exemples}
+
+% [R138]
+\renvoiexemple{R138}{Sous-espace propre et sous-espace caractéristique d'une matrice de taille 4}
+
+% [R139]
+\renvoiexemple{R139}{Réduction d'une matrice de taille 3}
+
+\subsection{Commutant}
+
+\subsubsection{Définition et structure}
+
+% [R140]
+\begin{defn}{Commutant}{R140}
+Soit $u\in\mathcal{L}(E)$. On appelle \textbf{commutant} de $u$ l'ensemble
+\[\mathcal{C}(u)=\{v\in\mathcal{L}(E)\mid u\circ v=v\circ u\}.\]
+\end{defn}
+
+% [R141]
+\begin{prop}{Structure du commutant (hors programme PTSI et PT)}{R141}
+Soit $u\in\mathcal{L}(E)$. L'ensemble $\mathcal{C}(u)$ est une sous-algèbre de $\mathcal{L}(E)$ qui contient $\K[u]$.
+\end{prop}
+\renvoipreuve{R141}
+
+\subsubsection{Cas diagonalisable}
+
+% [R142]
+\begin{propriete}{Commutant d'un endomorphisme diagonalisable}{R142}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$ diagonalisable, de valeurs propres distinctes $\lambda_1,\ldots,\lambda_r$, de multiplicités $m_1,\ldots,m_r$. Un endomorphisme $v\in\mathcal{L}(E)$ appartient à $\mathcal{C}(u)$ si, et seulement si, il laisse stable chaque sous-espace propre $E_{\lambda_i}(u)$. De plus,
+\[\dim\mathcal{C}(u)=\sum_{i=1}^{r}m_i^2.\]
+\end{propriete}
+\principe{Dans une base adaptée à la somme directe des sous-espaces propres, les matrices des endomorphismes qui commutent avec $u$ sont les matrices diagonales par blocs.}
+\renvoipreuve{R142}
+
+% [R143]
+\begin{propriete}{Cas des valeurs propres simples (hors programme PTSI et PT)}{R143}
+Soient $E$ de dimension finie $n$ et $u\in\mathcal{L}(E)$. Si $u$ admet $n$ valeurs propres distinctes, alors $\mathcal{C}(u)=\K[u]$.
+\end{propriete}
+\renvoipreuve{R143}
+
+% [R144]
+\renvoiexemple{R144}{Racines carrées d'une matrice diagonalisable}
+
+\subsection{Décomposition de Dunford et réduction de Jordan}
+
+\subsubsection{Décomposition de Dunford}
+
+% [R145]
+\begin{encadre}{Remarque}
+\textbf{Vers la décomposition de Dunford} (hors programme PTSI et PT). Lorsque $u$ admet un polynôme annulateur scindé, $u$ induit sur chaque sous-espace caractéristique $F_i$ un endomorphisme $u_i=\lambda_i\mathrm{id}_{F_i}+n_i$, où $n_i$ est nilpotent. Dans une certaine base,
+\[\operatorname{Mat}(u)=\begin{pmatrix}T_1&&\\&\ddots&\\&&T_r\end{pmatrix},\quad\text{où pour tout }i\in\intn{1}{r},\quad T_i=\begin{pmatrix}\lambda_i&&(*)\\&\ddots&\\(0)&&\lambda_i\end{pmatrix}\in\mathcal{M}_{m_i}(\K).\]
+À l'échelle de $E$, et comme on peut le lire directement sur la matrice ci-dessus, $u$ est la somme d'un endomorphisme diagonalisable et d'un endomorphisme nilpotent. Mieux, ces deux endomorphismes ainsi construits commutent et il n'en existe pas d'autre !
+\end{encadre}
+
+% [R146]
+\begin{thm}{Décomposition de Dunford (hors programme PTSI et PT)}{R146}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$ admettant un polynôme annulateur scindé. Alors il existe un unique couple $(d,n)\in\mathcal{L}(E)^2$ tel que $u=d+n$ avec $d$ diagonalisable, $n$ nilpotent et $d\circ n=n\circ d$.
+\end{thm}
+\principe{Pour l'existence, on recolle les parties $\lambda_i\mathrm{id}_{F_i}$ et $n_i$ définies sur les sous-espaces caractéristiques. Pour l'unicité, si $(d',n')$ convient, $d$ et $d'$ commutent et sont co-diagonalisables, de sorte que $d-d'=n'-n$ est à la fois diagonalisable et nilpotent, donc nul.}
+\renvoipreuve{R146}
+
+\subsubsection{Exponentielle}
+
+% [R148]
+\begin{propriete}{Exponentielle par la décomposition de Dunford (hors programme PTSI et PT)}{R148}
+On suppose que $\K=\R$ ou $\C$ \etapeajoutee{}. Soient $E$ de dimension finie, $u\in\mathcal{L}(E)$ admettant un polynôme annulateur scindé, $(d,n)$ sa décomposition de Dunford, $\lambda_1,\ldots,\lambda_r$ les valeurs propres distinctes de $u$ et, pour tout $i\in\intn{1}{r}$, $p_i$ le projecteur sur $F_i$ parallèlement à la somme des autres sous-espaces caractéristiques. Alors
+\[\exp(u)=\exp(d)\circ\exp(n)\quad\text{avec}\quad\exp(d)=\sum_{i=1}^{r}\mathrm{e}^{\lambda_i}p_i\quad\text{et}\quad\exp(n)=\sum_{k=0}^{\dim E}\frac{n^k}{k!}.\]
+\end{propriete}
+\renvoipreuve{R148}
+
+% [R148]
+\begin{encadre}{Remarque}
+Parmi les applications classiques de la décomposition de Dunford figurent le calcul de puissances, mais aussi le calcul d'exponentielles.
+\end{encadre}
+
+\subsubsection{Réduction de Jordan}
+
+% [R149]
+\begin{thm}{Réduction de Jordan (hors programme PTSI et PT)}{R149}
+Soient $E$ de dimension finie et $u\in\mathcal{L}(E)$. Il existe une réduction plus fine que la précédente, sans autre hypothèse que l'existence d'un polynôme annulateur scindé. Elle repose sur une décomposition de chaque sous-espace caractéristique $F_i$, de sorte à obtenir pour la partie nilpotente une représentation matricielle de la forme
+\[\operatorname{Mat}(n_i)=\begin{pmatrix}0&\varepsilon_{i,1}&0&\cdots&0\\\vdots&\ddots&\varepsilon_{i,2}&\ddots&\vdots\\\vdots&&\ddots&\ddots&0\\\vdots&&&\ddots&\varepsilon_{i,m_i-1}\\0&\cdots&\cdots&\cdots&0\end{pmatrix}\in\mathcal{M}_{m_i}(\K)\quad\text{où}\quad\varepsilon_{i,1},\ldots,\varepsilon_{i,m_i-1}\in\{0,1\}.\]
+En construisant une base adaptée, la représentation matricielle de $u$ est alors de la forme
+\[\operatorname{Mat}(u)=\begin{pmatrix}\lambda_1&\varepsilon_{i,1}&0&\cdots&\cdots&\cdots&0\\0&\ddots&\ddots&\ddots&&&\vdots\\\vdots&\ddots&\lambda_1&\ddots&\ddots&&\vdots\\\vdots&&\ddots&\ddots&\ddots&\ddots&\vdots\\\vdots&&&\ddots&\lambda_r&\ddots&0\\\vdots&&&&\ddots&\ddots&\varepsilon_{r,m_r-1}\\0&\cdots&\cdots&\cdots&\cdots&0&\lambda_r\end{pmatrix}\in\mathcal{M}_{\dim E}(\K)\]
+où $\varepsilon_{1,1},\ldots,\varepsilon_{r,m_r-1}\in\{0,1\}$.
+\end{thm}

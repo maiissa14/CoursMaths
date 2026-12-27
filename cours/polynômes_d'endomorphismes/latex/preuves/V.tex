@@ -1,0 +1,186 @@
+\partieannexe{V}{Trigonalisation, sous-espaces caractéristiques et décomposition de Dunford}
+
+% [R124]
+\preuve{Théorème~\ref{e:R124}}{R124}
+Si $u$ est trigonalisable, son polynôme caractéristique est scindé, et il est annulateur d'après le théorème de Cayley-Hamilton (théorème~\ref{e:R79}).
+
+Pour la réciproque, procédons par récurrence. Posons, pour $n\in\N^*$ :
+
+$H_n$ : « Tout endomorphisme d'un $\K$-espace vectoriel de dimension $n$ annulé par un polynôme scindé est trigonalisable. »
+
+$H'_n$ : « Toute matrice de $\mathcal{M}_n(\K)$ annulée par un polynôme scindé est trigonalisable. »
+
+\emph{Initialisation :} $H_1$ est immédiat.
+
+\emph{Hérédité :} soit $n\geqslant1$ ; supposons $H'_n$. Soient $E$ un $\K$-espace vectoriel de dimension $n+1$, $\Pi$ un polynôme scindé et $u\in\mathcal{L}(E)$ tel que $\Pi(u)=0$.
+
+Le polynôme minimal de $u$ divise $\Pi$ (théorème~\ref{e:R50}), donc est scindé. D'autre part, il est non constant puisque $\dim E\geqslant1$. Il admet donc au moins une racine $\lambda$, qui est une valeur propre de $u$ (théorème~\ref{e:R71}).
+
+Prenons un vecteur propre associé et complétons-le en une base $\mathcal{B}$ de $E$, de sorte que
+\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda&L\\0&A\end{pmatrix}\qquad\text{avec}\qquad L\in\mathcal{M}_{1,n}(\K)\quad\text{et}\quad A\in\mathcal{M}_n(\K).\]
+On a alors
+\[0=\Pi\bigl(\operatorname{Mat}_{\mathcal{B}}(u)\bigr)=\begin{pmatrix}\Pi(\lambda)&*\\0&\Pi(A)\end{pmatrix}\qquad\text{donc}\qquad\Pi(A)=0.\]
+La matrice $A$ est ainsi annulée par le polynôme scindé $\Pi$, donc d'après $H'_n$, il existe une matrice $P\in\mathcal{GL}_n(\K)$ telle que $P^{-1}AP$ soit triangulaire supérieure.
+
+Notons $Q=\begin{pmatrix}1&0\\0&P\end{pmatrix}$. Il s'agit d'une matrice inversible de $\mathcal{M}_{n+1}(\K)$ dont l'inverse est $Q^{-1}=\begin{pmatrix}1&0\\0&P^{-1}\end{pmatrix}$ (il suffit de vérifier que le produit vaut $I_{n+1}$). Un produit par blocs donne alors
+\[\begin{aligned}Q^{-1}\operatorname{Mat}_{\mathcal{B}}(u)Q&=\begin{pmatrix}1&0\\0&P^{-1}\end{pmatrix}\begin{pmatrix}\lambda&L\\0&A\end{pmatrix}\begin{pmatrix}1&0\\0&P\end{pmatrix}\\&=\begin{pmatrix}\lambda&L\\0&P^{-1}A\end{pmatrix}\begin{pmatrix}1&0\\0&P\end{pmatrix}=\begin{pmatrix}\lambda&LP\\0&P^{-1}AP\end{pmatrix}.\end{aligned}\]
+Ainsi $Q^{-1}\operatorname{Mat}_{\mathcal{B}}(u)Q$, qui est la matrice de $u$ dans une certaine base de $E$, est triangulaire supérieure, ce qui permet de conclure que $u$ est trigonalisable. Cela prouve $H_{n+1}$.
+\finpreuve
+
+% [R125]
+\preuve{Corollaire~\ref{e:R125}}{R125}
+Si $\pi_u$ est scindé, $u$ possède un polynôme annulateur scindé, à savoir $\pi_u$ : il est donc trigonalisable d'après le théorème~\ref{e:R124}.
+
+Réciproquement, si $u$ est trigonalisable, $\chi_u$ est scindé. Or $\pi_u$ divise $\chi_u$ (théorème~\ref{e:R86}), donc $\pi_u$ est scindé. \etapeajoutee
+\finpreuve
+
+% [R126]
+\preuve{Proposition~\ref{e:R126}}{R126}
+Un endomorphisme nilpotent est annulé par un polynôme scindé de la forme $X^k$, donc est trigonalisable d'après le théorème~\ref{e:R124}. D'autre part, ses valeurs propres sont racines de $X^k$ (théorème~\ref{e:R64}), donc sont toutes nulles.
+
+Soit $u$ un endomorphisme trigonalisable ayant toutes ses valeurs propres nulles. Son polynôme caractéristique est donc $X^n$ et, d'après le théorème de Cayley-Hamilton (théorème~\ref{e:R79}), on a donc $u^n=0$, ce qui prouve que $u$ est nilpotent.
+
+Le deuxième résultat est la traduction matricielle de ce que l'on vient de montrer.
+\finpreuve
+
+% [R128]
+\preuve{Théorème~\ref{e:R128}}{R128}
+Les polynômes $(X-\lambda_i)^{m_i}$ sont deux à deux premiers entre eux. D'après le théorème de Cayley-Hamilton (théorème~\ref{e:R79}), on a $\chi_u(u)=0$, et le lemme de décomposition des noyaux (théorème~\ref{e:R100}) donne alors le résultat.
+\finpreuve
+
+% [R130]
+\preuve{Propriété~\ref{e:R130}}{R130}
+Comme noyau d'un polynôme en $u$, $F_\lambda$ est stable par $u$ (théorème~\ref{e:R38}), et l'endomorphisme $u_{F_\lambda}$ induit par $u$ sur $F_\lambda$ vérifie $(u_{F_\lambda}-\lambda\,\mathrm{id}_{F_\lambda})^{m}=0$, où $m$ est la multiplicité de $\lambda$. Ainsi, $u_{F_\lambda}$ est la somme de l'homothétie de rapport $\lambda$ et d'un endomorphisme nilpotent.
+\finpreuve
+
+% [R131]
+\preuve{Propriété~\ref{e:R131}}{R131}
+Soient $\lambda\in\mathrm{Sp}(u)$ et $m$ sa multiplicité. Comme $u$ et $v$ commutent, $(u-\lambda\,\mathrm{id}_E)^m$ et $v$ commutent. Le noyau $F_\lambda=\operatorname{Ker}\bigl((u-\lambda\,\mathrm{id}_E)^m\bigr)$ est donc stable par $v$ (théorème~\ref{e:R35}). \etapeajoutee
+\finpreuve
+
+% [R132]
+\preuve{Proposition~\ref{e:R132}}{R132}
+\textbf{Première preuve.}
+
+% [R132]
+On a $\chi_u=(X-\lambda)^mQ$ où $(X-\lambda)^m\wedge Q=1$. D'où $E=F_\lambda\oplus\operatorname{Ker}(Q(u))$.
+
+Notons respectivement $v$ et $w$ les endomorphismes induits par $u$ sur les sous-espaces stables $F_\lambda$ et $\operatorname{Ker}(Q(u))$. Posons $p=\dim\operatorname{Ker}\bigl((u-\lambda\,\mathrm{id}_E)^m\bigr)$. Remarquons que :
+\begin{itemize}
+\item $(X-\lambda)^m$ annulant $v$, $\lambda$ est la seule valeur propre de $v$. Ainsi, $\chi_v=(X-\lambda)^p$.
+\item $\lambda$ n'étant pas racine de $Q$ et $Q$ annulant $w$, $\lambda$ n'est pas racine de $\chi_w$.
+\end{itemize}
+On a $\chi_u=(X-\lambda)^mQ=\chi_v\cdot\chi_w=(X-\lambda)^p\cdot\chi_w$, et aussi bien $Q$ que $\chi_w$ sont premiers avec $X-\lambda$. Ainsi, $m=p$.
+
+\textbf{Deuxième preuve.}
+
+% [R133]
+Soit $\lambda\in\mathrm{Sp}(u)$. Notons $u_\lambda$ l'endomorphisme induit par $u$ sur $F_\lambda$. L'endomorphisme $u_\lambda-\lambda\,\mathrm{id}_{F_\lambda}$ étant nilpotent, son polynôme caractéristique est $X^{\dim F_\lambda}$ (théorème~\ref{e:R95}), donc celui de $u_\lambda$ est $(X-\lambda)^{\dim F_\lambda}$. En utilisant la décomposition $E=\bigoplus_{\lambda\in\mathrm{Sp}(u)}F_\lambda$ (théorème~\ref{e:R128}) comme somme directe de sous-espaces vectoriels stables, on a
+\[\chi_u=\prod_{\lambda\in\mathrm{Sp}(u)}\chi_{u_\lambda}=\prod_{\lambda\in\mathrm{Sp}(u)}(X-\lambda)^{\dim F_\lambda},\]
+ce qui donne le résultat.
+\finpreuve
+
+% [R134]
+\preuve{Proposition~\ref{e:R134}}{R134}
+Il suffit d'appliquer le lemme des noyaux (théorème~\ref{e:R100}) à $\chi_u$ et à $\pi_u$ :
+\[E=\bigoplus_{i=1}^{r}\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{m_i}\bigr)=\bigoplus_{i=1}^{r}\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{d_i}\bigr).\]
+Pour tout $i\in\intn{1}{r}$, $\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{d_i}\bigr)\subset\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{m_i}\bigr)$.
+
+En sommant les dimensions, il vient en outre $\dim\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{d_i}\bigr)=\dim\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{m_i}\bigr)$.
+\finpreuve
+
+% [R135]
+\preuve{Propriété~\ref{e:R135}}{R135}
+Avec les notations de la proposition~\ref{e:R134} : si $u$ est diagonalisable, $\pi_u$ est scindé à racines simples (théorème~\ref{e:R110}), donc $d_i=1$ pour tout $i\in\intn{1}{r}$. D'après la proposition~\ref{e:R134}, $F_i=\operatorname{Ker}(u-\lambda_i\mathrm{id}_E)=E_{\lambda_i}(u)$.
+
+Réciproquement, si $F_i=E_{\lambda_i}(u)$ pour tout $i\in\intn{1}{r}$, alors $E=\bigoplus_{i=1}^{r}F_i=\bigoplus_{i=1}^{r}E_{\lambda_i}(u)$ (théorème~\ref{e:R128}), donc $u$ est diagonalisable. \etapeajoutee
+\finpreuve
+
+% [R136]
+\preuve{Théorème~\ref{e:R136}}{R136}
+Si $u$ est annulé par un polynôme scindé, $\chi_u$ est scindé (théorème~\ref{e:R124}) et, en notant $\lambda_1,\ldots,\lambda_r$ ses valeurs propres distinctes et $m_i$ leurs multiplicités,
+\[E=\bigoplus_{i=1}^{r}\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{m_i}\bigr)=\bigoplus_{i=1}^{r}F_i.\]
+\begin{itemize}
+\item Chaque sous-espace $F_i$ est de dimension $m_i\geqslant1$.
+\item Notons $u_i$ l'endomorphisme induit par $u$ sur $F_i$. Le polynôme $P_i=(X-\lambda_i)^{m_i}$ annule $u_i$. Comme $\lambda_i$ est la seule racine de $P_i$, c'est l'unique valeur propre de $u_i$.
+\item Il suffit alors de poser $n_i=u_i-\lambda_i\mathrm{id}_{F_i}$ et de constater que $n_i$ est nilpotent. En effet, pour tout $x\in F_i$, $n_i^{m_i}(x)=(u-\lambda_i\mathrm{id}_E)^{m_i}(x)=0_E$. Ainsi, $n_i^{m_i}=0_{\mathcal{L}(F_i)}$.
+\end{itemize}
+\finpreuve
+
+% [R137]
+\preuve{Théorème~\ref{e:R137}}{R137}
+D'après la démonstration du théorème~\ref{e:R136}, $E$ est la somme directe des sous-espaces caractéristiques $F_i$, de dimension $m_i$. Dans chaque sous-espace caractéristique $F_i$, on choisit une base de trigonalisation de l'endomorphisme nilpotent induit par $u-\lambda_i\mathrm{id}_E$ sur $F_i$. La réunion de ces bases est une base de $E$ dans laquelle la matrice de $u$ est diagonale par blocs (théorème~\ref{e:R28}), chaque bloc étant triangulaire à coefficients diagonaux égaux à $\lambda_i$.
+
+La version matricielle s'obtient en appliquant ce résultat à l'endomorphisme canoniquement associé à $M$.
+\finpreuve
+
+% [R141]
+\preuve{Proposition~\ref{e:R141}}{R141}
+On a $\mathrm{id}_E\in\mathcal{C}(u)$. Soient $v,w\in\mathcal{C}(u)$ et $\alpha\in\K$. Alors
+\[u\circ(\alpha v+w)=\alpha\,u\circ v+u\circ w=\alpha\,v\circ u+w\circ u=(\alpha v+w)\circ u\]
+et
+\[u\circ(v\circ w)=v\circ u\circ w=v\circ w\circ u.\]
+Donc $\mathcal{C}(u)$ est une sous-algèbre de $\mathcal{L}(E)$. Enfin, pour tout $P\in\K[X]$, $P(u)$ commute avec $u$ (théorème~\ref{e:R9}), donc $\K[u]\subset\mathcal{C}(u)$. \etapeajoutee
+\finpreuve
+
+% [R142]
+\preuve{Propriété~\ref{e:R142}}{R142}
+Cherchons tous les endomorphismes $v$ de $E$ qui commutent avec $u$. Si $u$ et $v$ commutent, les sous-espaces propres de $u$ sont stables par $v$ (théorème~\ref{e:R36}). Notons $v_i$ l'endomorphisme induit par $v$ sur $E_{\lambda_i}(u)$. Dans une base $\mathcal{B}$ adaptée à $E=\bigoplus_{i=1}^{r}E_{\lambda_i}(u)$,
+\[V=\operatorname{Mat}_{\mathcal{B}}(v)=\begin{pmatrix}\operatorname{Mat}(v_1)&&\\&\ddots&\\&&\operatorname{Mat}(v_r)\end{pmatrix}\quad\text{et}\quad U=\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1I_{m_1}&&\\&\ddots&\\&&\lambda_rI_{m_r}\end{pmatrix}.\]
+Réciproquement, toute matrice de la forme de $V$ commute avec $U$. La dimension de $\mathcal{C}(u)$ est donc $\sum_{i=1}^{r}m_i^2$, où $m_i$ représente l'ordre de multiplicité de la valeur propre $\lambda_i$.
+
+De façon plus formelle, on prouve que
+\[\varphi:\left\lvert\begin{array}{ccc}\mathcal{C}(u)&\longrightarrow&\mathcal{L}(E_{\lambda_1}(u))\times\cdots\times\mathcal{L}(E_{\lambda_r}(u))\\v&\longmapsto&(v_1,\ldots,v_r)\end{array}\right.\]
+est un isomorphisme d'espaces vectoriels.
+\finpreuve
+
+% [R143]
+\preuve{Propriété~\ref{e:R143}}{R143}
+Comme $u$ admet $n=\dim E$ valeurs propres distinctes, $u$ est diagonalisable et chacune est de multiplicité $1$. D'après la propriété~\ref{e:R142}, $\dim\mathcal{C}(u)=n$.
+
+Le polynôme minimal $\pi_u$ a pour racines ces $n$ valeurs propres (théorème~\ref{e:R71}) et il est scindé à racines simples (théorème~\ref{e:R110}) : il est donc de degré $n$. Ainsi $\dim\K[u]=n$ (théorème~\ref{e:R61}).
+
+Comme $\K[u]\subset\mathcal{C}(u)$ (proposition~\ref{e:R141}) et que les deux espaces ont la même dimension, $\mathcal{C}(u)=\K[u]$. \etapeajoutee
+\finpreuve
+
+% [R146]
+\preuve{Théorème~\ref{e:R146}}{R146}
+\textbf{Première preuve.}
+
+% [R146]
+\emph{Existence.} Il suffit en quelque sorte de recoller les morceaux. On note $\lambda_1,\ldots,\lambda_r$ les valeurs propres distinctes de $u$, $m_i$ leurs multiplicités, $F_i$ les sous-espaces caractéristiques et $n_i=u_i-\lambda_i\mathrm{id}_{F_i}$, où $u_i$ est l'endomorphisme induit par $u$ sur $F_i$. On pose
+\[d=\sum_{i=1}^{r}(\lambda_i\mathrm{id}_{F_i})\circ p_i=\sum_{i=1}^{r}\lambda_ip_i\qquad\text{et}\qquad n=\sum_{i=1}^{r}n_i\circ p_i=u-d,\]
+où $p_i$ est le projecteur sur $F_i$ parallèlement à la somme de tous les autres sous-espaces caractéristiques. Avec une telle définition, pour tout $i\in\intn{1}{r}$ :
+\begin{itemize}
+\item[(i)] $d_{|F_i}=\lambda_i\mathrm{id}_{F_i}$, donc $d$ est diagonalisable.
+\item[(ii)] $n_{|F_i}^{m_i}=n_i^{m_i}=0_{\mathcal{L}(F_i)}$, donc $n^{\dim E}=0_{\mathcal{L}(E)}$.
+\item[(iii)] $(\lambda_i\mathrm{id}_{F_i})\circ n_i=n_i\circ(\lambda_i\mathrm{id}_{F_i})$, donc $d\circ n=n\circ d$.
+\end{itemize}
+
+\emph{Unicité.} Soit $(d',n')\in\mathcal{L}(E)^2$ vérifiant $u=d'+n'$, avec $d'$ diagonalisable, $n'$ nilpotent et $d'\circ n'=n'\circ d'$.
+\begin{itemize}
+\item[(i)] Pour tout $i\in\intn{1}{r}$, $u\circ d'=d'\circ u$, donc $F_i=\operatorname{Ker}\bigl((u-\lambda_i\mathrm{id}_E)^{m_i}\bigr)$ est stable par $d'$ (propriété~\ref{e:R131}). Notons $d'_i$ l'endomorphisme induit par $d'$ sur $F_i$. Puisque $d$ induit $\lambda_i\mathrm{id}_{F_i}$ sur $F_i$, on a $d'_i\circ(\lambda_i\mathrm{id}_{F_i})=(\lambda_i\mathrm{id}_{F_i})\circ d'_i$. Ainsi, $d$ et $d'$ commutent. Il en va donc de même pour $n=u-d$ et $n'=u-d'$.
+\item[(ii)] $d$ et $d'$ étant de plus diagonalisables, ils sont co-diagonalisables. En effet, chaque sous-espace propre de $d$ est stable par $d'$ (théorème~\ref{e:R36}), et l'endomorphisme induit par $d'$ sur ce sous-espace est diagonalisable (théorème~\ref{e:R120}). En réunissant des bases de vecteurs propres de ces endomorphismes induits, on obtient une base de $E$ formée de vecteurs propres communs à $d$ et à $d'$. \etapeajoutee{} Ainsi, $d-d'=n'-n$ est diagonalisable.
+\item[(iii)] Mais $n'-n$ est aussi la différence de deux endomorphismes nilpotents qui commutent, donc lui-même un endomorphisme nilpotent. Sa diagonalisabilité entraîne $d-d'=n'-n=0_{\mathcal{L}(E)}$.
+\end{itemize}
+
+\textbf{Deuxième preuve.}
+
+% [R147]
+(Existence.) Supposons $\chi_u$ scindé. Le théorème~\ref{e:R137} fournit une base $\mathcal{B}$ de $E$ dans laquelle la matrice de $u$ est $A=\mathrm{Diag}(T_1,\ldots,T_r)$, où chaque matrice $T_i$ est somme d'une matrice scalaire $D_i$ et d'une matrice triangulaire supérieure stricte $N_i$.
+
+En prenant $D=\mathrm{Diag}(D_1,\ldots,D_r)$ et $N=\mathrm{Diag}(N_1,\ldots,N_r)$, on obtient $A=D+N$, avec $D$ diagonale et $N$ triangulaire supérieure stricte, donc nilpotente.
+
+De plus, pour tout $i\in\intn{1}{r}$, on a $D_iN_i=N_iD_i$ puisque $D_i$ est scalaire. Donc, par produit de matrices diagonales par blocs, cela donne $DN=ND$.
+
+En notant $d$ (respectivement $n$) l'endomorphisme de $E$ dont la matrice dans $\mathcal{B}$ est $D$ (respectivement $N$), on obtient $u=d+n$, avec $d$ diagonalisable, $n$ nilpotent commutant avec $d$. L'unicité d'un tel couple $(d,n)$ est établie dans la première preuve. Cette décomposition $u=d+n$ s'appelle la \textbf{décomposition de Dunford} de $u$.
+\finpreuve
+
+% [R148]
+\preuve{Propriété~\ref{e:R148}}{R148}
+Comme $d$ et $n$ commutent,
+\[\exp(u)=\exp(d+n)=\exp(d)\circ\exp(n).\]
+Comme $n$ est nilpotent, $n^{\dim E}=0$, donc $n^k=0$ pour tout $k\geqslant\dim E$ : la série $\exp(n)$ est la somme finie $\sum_{k=0}^{\dim E}\frac{n^k}{k!}$.
+
+Soient $i\in\intn{1}{r}$ et $x\in F_i$. On a $d(x)=\lambda_ix$, donc $d^k(x)=\lambda_i^kx$ pour tout $k\in\N$, puis $\exp(d)(x)=\mathrm{e}^{\lambda_i}x$. Comme $E=\bigoplus_{i=1}^{r}F_i$, on en déduit $\exp(d)=\sum_{i=1}^{r}\mathrm{e}^{\lambda_i}p_i$. \etapeajoutee
+\finpreuve
