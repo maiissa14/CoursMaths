@@ -22,6 +22,7 @@ def arg(s,i):
 def tex(t):
     while "\\texorpdfstring" in t:
         i=t.index("\\texorpdfstring");a,j=arg(t,i+15);_,j=arg(t,j);t=t[:i]+a+t[j:]
+    t=re.sub(r"\\textbullet(\{\})?","•",t)
     # une suite de calculs alignés écrite dans la ligne déborde sur téléphone : on la met à part (elle défile)
     return re.sub(r"\$\\begin\{aligned\}\[t\](.*?)\\end\{aligned\}\$",lambda m:"\\[\\begin{aligned}"+m[1]+"\\end{aligned}\\]",t,flags=re.S)
 def macros(L):
