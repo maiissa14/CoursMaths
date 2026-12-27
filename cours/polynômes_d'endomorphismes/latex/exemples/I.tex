@@ -1,0 +1,28 @@
+\partieannexe{I}{Polynômes d'endomorphismes et sous-espaces stables}
+
+% [R5]
+\exemple{Calcul d'un polynôme de matrice (hors programme PTSI et PT)}{R5} Soient
+\[A=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\qquad\text{et}\qquad P(X)=X^4-5X^2-2X+1.\]
+On calcule
+\[A^2=\begin{pmatrix}2&-3\\-3&5\end{pmatrix},\qquad A^4=(A^2)^2=\begin{pmatrix}13&-21\\-21&34\end{pmatrix},\]
+\[P(A)=A^4-5A^2-2A+I_2=\begin{pmatrix}2&-4\\-4&6\end{pmatrix}.\]
+
+% [R6]
+\exemple{Puissance onzième d'une rotation (hors programme PTSI et PT)}{R6} Soit $u:\R^2\to\R^2$ la rotation d'angle $\theta=\frac{\pi}{6}$ centrée à l'origine, et soit $P(X)=X^{11}$. Calculons $P(u)$. Pour $k\in\Z$, $u^k$ est la rotation d'angle $k\theta=\frac{k\pi}{6}$. Donc $P(u)=u^{11}$ est la rotation d'angle $\frac{11\pi}{6}$, qui est aussi la rotation d'angle $-\frac{\pi}{6}$. Ainsi $P(u)=u^{11}=u^{-1}$.
+
+% [R10]
+\exemple{Une factorisation (hors programme PTSI et PT)}{R10} Pour $u\in\mathcal{L}(E)$,
+\[u+u^2=u\circ(\mathrm{id}_E+u)=(\mathrm{id}_E+u)\circ u.\]
+
+% [R23]
+\exemple{Les sous-espaces propres sont stables}{R23} Les sous-espaces propres de $u$ sont stables par $u$. En effet, si $F=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$ alors, pour $x\in F$, $u(x)=\lambda x\in F$.
+
+% [R24]
+\exemple{Rotation de l'espace}{R24} Soit $(e_1,e_2,e_3)$ la base canonique de $\R^3$, et soit $r_\theta$ la rotation d'axe vertical dirigé par $e_3$ et d'angle $\theta$. L'endomorphisme $r_\theta$ de $\R^3$ laisse stables deux sous-espaces :
+\[F_1=\mathrm{Vect}(e_1,e_2)=\R e_1\oplus\R e_2\qquad\text{et}\qquad F_2=\mathrm{Vect}(e_3)=\R e_3.\]
+La matrice de $r_\theta$ dans la base $(e_1,e_2,e_3)$ est
+\[\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}.\]
+Cette matrice est diagonale par blocs (corollaire~\ref{e:R28}).
+
+% [R30]
+\exemple{Projecteurs et symétries}{R30} Tout projecteur $p$ d'un espace $E$ de dimension finie, et toute symétrie $s=2p-\mathrm{id}_E$, ont une matrice diagonale dans une base adaptée à la décomposition $E=\mathrm{Ker}\,p\oplus\mathrm{Im}\,p$.

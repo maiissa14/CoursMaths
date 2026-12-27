@@ -1,0 +1,100 @@
+\partieannexe{I}{Polynômes d'endomorphismes et sous-espaces stables}
+
+% [R7]
+\preuve{Théorème~\ref{e:R7}}{R7} \textbf{Première preuve.} L'application $P\mapsto P(u)$ est une application linéaire et un morphisme d'anneaux : pour tous $P,Q\in\K[X]$ et $\lambda,\mu\in\K$,
+\begin{enumerate}[label=(\roman*)]
+\item $(\lambda P+\mu Q)(u)=\lambda P(u)+\mu Q(u)$ ;
+\item $(PQ)(u)=P(u)\circ Q(u)=Q(u)\circ P(u)$ ;
+\item $1(u)=\mathrm{id}_E$.
+\end{enumerate}
+Seule la propriété (ii) mérite quelques précisions. Soient deux polynômes $P=\sum_{k=0}^{+\infty}a_kX^k$ et $Q=\sum_{k=0}^{+\infty}b_kX^k$ (les coefficients étant nuls à partir d'un certain rang). Alors $PQ=\sum_{i,j\in\N}a_ib_jX^{i+j}$. De plus, et c'est là le point clé, pour tous $i,j\in\N$,
+\[u^i\circ u^j=u^{i+j}=u^j\circ u^i.\]
+Par bilinéarité de la composition,
+\[(PQ)(u)=\sum_{i,j\in\N}a_ib_ju^{i+j}=\Bigl(\sum_{i\in\N}a_iu^i\Bigr)\circ\Bigl(\sum_{j\in\N}b_ju^j\Bigr)=P(u)\circ Q(u).\]
+
+% [R8]
+\textbf{Deuxième preuve.} Pour les matrices, par développement du produit. Soient $A\in M_n(\K)$, $P=a_0+a_1X+\cdots+a_mX^m$ et $Q=b_0+b_1X+\cdots+b_\ell X^\ell$. Alors
+\[(PQ)(X)=a_0b_0+(a_0b_1+a_1b_0)X+\cdots\]
+Donc
+\[\begin{aligned}P(A)Q(A)&=(a_0I_n+a_1A+\cdots)(b_0I_n+b_1A+\cdots)\\&=a_0b_0I_n+(a_0b_1+a_1b_0)A+\cdots\\&=(PQ)(A).\end{aligned}\]
+Pour le terme général : comme $A^iA^j=A^{i+j}$, le coefficient de $A^k$ dans le produit développé est $\sum_{i+j=k}a_ib_j$, qui est aussi le coefficient de $X^k$ dans $PQ$. \etapeajoutee
+\finpreuve
+
+% [R11]
+\preuve{Propriété~\ref{e:R11}}{R11} Par récurrence sur $k$, pour tout $k\in\N$, $D^k=\mathrm{diag}(\lambda_1^k,\ldots,\lambda_n^k)$ : c'est vrai pour $k=0$ et, si c'est vrai au rang $k$, le produit $D^kD$ de deux matrices diagonales est $\mathrm{diag}(\lambda_1^{k+1},\ldots,\lambda_n^{k+1})$. Donc, pour $P=\sum_{k=0}^{p}a_kX^k$,
+\[P(D)=\sum_{k=0}^{p}a_kD^k=\mathrm{diag}\Bigl(\sum_{k=0}^{p}a_k\lambda_1^k,\ldots,\sum_{k=0}^{p}a_k\lambda_n^k\Bigr)=\mathrm{diag}\bigl(P(\lambda_1),\ldots,P(\lambda_n)\bigr).\quad\etapeajoutee\]
+\finpreuve
+
+% [R12]
+\preuve{Propriété~\ref{e:R12}}{R12} Soient $S=(s_{ij})$ et $S'=(s'_{ij})$ deux matrices triangulaires supérieures de $M_n(\K)$. Pour tous $i,j\in\intn{1}{n}$, $(SS')_{ij}=\sum_{k=1}^{n}s_{ik}s'_{kj}$, et le terme d'indice $k$ est nul sauf si $i\le k\le j$. Donc $(SS')_{ij}=0$ si $i>j$, et $(SS')_{ii}=s_{ii}s'_{ii}$. Par récurrence sur $k$, pour tout $k\in\N$, $T^k$ est donc triangulaire supérieure, de coefficients diagonaux $\lambda_1^k,\ldots,\lambda_n^k$. Pour $P=\sum_{k=0}^{p}a_kX^k$, la matrice $P(T)=\sum_{k=0}^{p}a_kT^k$ est alors triangulaire supérieure, et son $i$-ème coefficient diagonal est $\sum_{k=0}^{p}a_k\lambda_i^k=P(\lambda_i)$. \etapeajoutee
+\finpreuve
+
+% [R13]
+\preuve{Proposition~\ref{e:R13}}{R13} Soient $P=\sum_{k=0}^{+\infty}a_kX^k\in\K[X]$, $M\in M_n(\K)$ et $Q\in\mathrm{GL}_n(\K)$. Alors, pour tout $k\in\N$,
+\[(Q^{-1}MQ)^k=Q^{-1}M^kQ.\]
+Par combinaison linéaire, $P(Q^{-1}MQ)=Q^{-1}P(M)Q$.
+\finpreuve
+
+% [R15]
+\preuve{Propriété~\ref{e:R15}}{R15} Comme $M$ est diagonalisable, il existe $Q\in\mathrm{GL}_n(\K)$ et $D$ diagonale telles que $M=Q^{-1}DQ$. D'après la proposition~\ref{e:R13}, $P(M)=Q^{-1}P(D)Q$. D'après la propriété~\ref{e:R11}, $P(D)$ est diagonale. Donc $P(M)$ est diagonalisable. \etapeajoutee
+\finpreuve
+
+% [R17]
+\preuve{Corollaire~\ref{e:R17}}{R17} La commutativité de $\K[X]$ se transmet à la sous-algèbre $\K[u]$ de $\mathcal{L}(E)$, en tant qu'image de $\K[X]$ par le morphisme d'algèbres $P\mapsto P(u)$ (théorème~\ref{e:R7}).
+\finpreuve
+
+% [R18]
+\preuve{Propriété~\ref{e:R18}}{R18} L'ensemble $\K[u]$ est une sous-algèbre de $\mathcal{L}(E)$, comme image du morphisme d'algèbres $P\mapsto P(u)$, et il contient $u$. Réciproquement, soit $\mathcal{A}$ une sous-algèbre de $\mathcal{L}(E)$ contenant $u$. Elle contient $\mathrm{id}_E$ ; étant stable par composition, elle contient $u^k$ pour tout $k\in\N$ ; étant stable par combinaison linéaire, elle contient $P(u)$ pour tout $P\in\K[X]$. Donc $\K[u]\subset\mathcal{A}$. \etapeajoutee
+\finpreuve
+
+% [R25]
+\preuve{Proposition~\ref{e:R25}}{R25} Écrivons $D=\K e$ avec $e\ne0_E$. Supposons $D$ stable par $u$. Alors $u(e)\in D$, donc il existe $\lambda\in\K$ tel que $u(e)=\lambda e$. Pour tout $x=\mu e\in D$, $u(x)=\mu\lambda e=\lambda x$ : l'endomorphisme induit est l'homothétie de rapport $\lambda$. Réciproquement, si $u$ induit sur $D$ une homothétie de rapport $\lambda$, alors, pour tout $x\in D$, $u(x)=\lambda x\in D$, donc $D$ est stable par $u$. \etapeajoutee
+\finpreuve
+
+% [R27]
+\preuve{Proposition~\ref{e:R27}}{R27} Par linéarité, et comme $(e_1,\ldots,e_p)$ engendre $F$, le sous-espace $F$ est stable par $u$ si et seulement si, pour tout $j\in\intn{1}{p}$, $u(e_j)\in F$, c'est-à-dire si et seulement si les coordonnées de $u(e_j)$ sur $e_{p+1},\ldots,e_n$ sont nulles. Les $p$ premières colonnes de $\mathrm{Mat}_{\mathcal{B}}(u)$ étant les coordonnées de $u(e_1),\ldots,u(e_p)$ dans $\mathcal{B}$, cela signifie exactement que le bloc formé des lignes $p+1$ à $n$ et des colonnes $1$ à $p$ est nul. Dans ce cas, la $j$-ème colonne de $A$ est formée des coordonnées de $u_F(e_j)=u(e_j)$ dans $(e_1,\ldots,e_p)$ : $A$ est la matrice de $u_F$ dans cette base. \etapeajoutee
+\finpreuve
+
+% [R32]
+\preuve{Proposition~\ref{e:R32}}{R32} On a le produit par blocs
+\[\begin{pmatrix}A&C\\0&D\end{pmatrix}=\begin{pmatrix}I_p&0\\0&D\end{pmatrix}\begin{pmatrix}A&C\\0&I_q\end{pmatrix}.\]
+En développant $p$ fois par rapport à la première colonne, on obtient $\det\begin{pmatrix}I_p&0\\0&D\end{pmatrix}=\det D$. En développant $q$ fois par rapport à la dernière ligne, on obtient $\det\begin{pmatrix}A&C\\0&I_q\end{pmatrix}=\det A$. Le déterminant d'un produit étant le produit des déterminants, $\det\begin{pmatrix}A&C\\0&D\end{pmatrix}=\det A\times\det D$.
+
+Pour $k$ blocs, on raisonne par récurrence sur $k$ : le cas $k=1$ est clair. Si le résultat est vrai pour $k-1$ blocs ($k\ge2$), on écrit $M=\begin{pmatrix}M'&*\\0&A_k\end{pmatrix}$, où $M'$ est triangulaire par blocs, de blocs diagonaux $A_1,\ldots,A_{k-1}$. Alors $\det M=\det M'\times\det A_k=\det(A_1)\cdots\det(A_k)$. \etapeajoutee
+\finpreuve
+
+% [R34]
+\preuve{Proposition~\ref{e:R34}}{R34} Soit $(e_1,\ldots,e_p)$ une base de $F$, que l'on complète en une base $\mathcal{B}=(e_1,\ldots,e_n)$ de $E$. D'après la proposition~\ref{e:R27}, la matrice de $u$ dans $\mathcal{B}$ est de la forme
+\[M=\begin{pmatrix}A&B\\0&D\end{pmatrix},\]
+où $A\in M_p(\K)$ est la matrice de $u_F$ dans la base $(e_1,\ldots,e_p)$. On a alors, d'après la proposition~\ref{e:R32},
+\[\begin{aligned}\chi_u(X)=\det(XI_n-M)&=\begin{vmatrix}XI_p-A&-B\\0&XI_{n-p}-D\end{vmatrix}\\&=\det(XI_p-A)\times\det(XI_{n-p}-D)\\&=\chi_{u_F}(X)\times\chi_D(X).\end{aligned}\]
+Cela prouve que $\chi_{u_F}$ divise $\chi_u$.
+\finpreuve
+
+% [R35]
+\preuve{Proposition~\ref{e:R35}}{R35}
+\begin{itemize}
+\item Soit $x\in\mathrm{Ker}\,v$. On a $v(x)=0_E$, d'où $v(u(x))=u(v(x))=u(0_E)=0_E$, donc $u(x)\in\mathrm{Ker}\,v$.
+\item Soit $y\in\mathrm{Im}\,v$. Il existe $x\in E$ tel que $y=v(x)$, d'où $u(y)=u(v(x))=v(u(x))$, donc $u(y)\in\mathrm{Im}\,v$.
+\end{itemize}
+\finpreuve
+
+% [R36]
+\preuve{Proposition~\ref{e:R36}}{R36} Soit $\lambda$ une valeur propre de $u$. Comme $u$ et $v$ commutent, il en est de même de $u-\lambda\,\mathrm{id}_E$ et $v$. D'après la proposition~\ref{e:R35}, $E_\lambda(u)=\mathrm{Ker}(u-\lambda\,\mathrm{id}_E)$ est stable par $v$.
+\finpreuve
+
+% [R37]
+\preuve{Lemme~\ref{e:R37}}{R37} Si $x\in F$, alors $u(x)\in F$ et donc $u(u(x))\in F$. Par récurrence sur $k$, on montre que $u^k(x)\in F$ pour tout $k\ge0$. Maintenant, si $P(X)=\sum_{k=0}^{m}a_kX^k$, alors $P(u)$ est l'endomorphisme défini par
+\[P(u)=a_0\,\mathrm{id}_E+a_1u+a_2u^2+\cdots+a_mu^m.\]
+Donc
+\[P(u)(x)=a_0x+a_1u(x)+a_2u^2(x)+\cdots+a_mu^m(x).\]
+Chaque terme $a_ku^k(x)$ appartient à $F$, donc $P(u)(x)\in F$ car $F$ est un espace vectoriel. Conclusion : $F$ est stable par $P(u)$.
+\finpreuve
+
+% [R38]
+\preuve{Théorème~\ref{e:R38}}{R38} Les endomorphismes $P(u)$ et $u$ commutent (corollaire~\ref{e:R9} avec $Q=X$). D'après la proposition~\ref{e:R35}, appliquée avec $v=P(u)$, $\mathrm{Ker}\,P(u)$ et $\mathrm{Im}\,P(u)$ sont stables par $u$. \etapeajoutee
+\finpreuve
+
+% [R39]
+\preuve{Propriété~\ref{e:R39}}{R39} Les endomorphismes $P(u)$ et $Q(u)$ commutent (corollaire~\ref{e:R9}). D'après la proposition~\ref{e:R35}, appliquée à $Q(u)$ et $P(u)$, $\mathrm{Ker}\,P(u)$ et $\mathrm{Im}\,P(u)$ sont stables par $Q(u)$. \etapeajoutee
+\finpreuve
