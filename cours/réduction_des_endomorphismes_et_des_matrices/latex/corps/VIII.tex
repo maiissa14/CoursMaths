@@ -1,0 +1,230 @@
+\section{Applications de la réduction}
+
+La réduction sert à calculer des puissances de matrices, à résoudre des équations matricielles, à étudier des suites récurrentes linéaires et des systèmes différentiels linéaires.
+
+\subsection{Puissances d'une matrice}
+\subsubsection{Matrices diagonalisables}
+
+% [R311]
+\begin{defn}{Puissances successives d'une matrice}{R311}
+Soit $A\in\mathcal M_n(\K)$. On définit les \textbf{puissances successives} de $A$ par récurrence :
+\[A^0=I_n\qquad\text{et}\qquad\forall k\in\N,\quad A^{k+1}=AA^k.\]
+\end{defn}
+
+% [R312]
+\begin{thm}{Puissances d'une matrice diagonalisable}{R312}
+Soit $A\in\mathcal M_n(\K)$ une matrice diagonalisable. Soient $P\in\mathrm{GL}_n(\K)$ et $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ telles que $A=PDP^{-1}$. Alors
+\[\forall k\in\N,\quad A^k=PD^kP^{-1}\qquad\text{avec}\qquad D^k=\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k).\]
+Ainsi $A^k$ est diagonalisable avec la même matrice de passage que $A$.
+\end{thm}
+\principe{Première preuve : récurrence sur $k$, avec $P^{-1}P=I_n$. Deuxième preuve : écrire le produit de $k$ facteurs égaux à $PDP^{-1}$ et simplifier les $P^{-1}P$ intermédiaires.}
+\renvoipreuve{R312}
+\renvoiexemple{R313}{Valeurs propres $-5$ et $2$}
+\renvoiexemple{R314}{Valeurs propres $2$ et $3$}
+\renvoiexemple{R315}{Matrice $3\times3$, valeurs propres $2$ et $-1$}
+\renvoiexemple{R316}{Matrice $3\times3$, valeurs propres $3$ et $5$}
+\renvoiexemple{R317}{Matrice $3\times3$, valeurs propres $0$, $-1$ et $2$}
+
+\subsubsection{Matrices trigonalisables}
+
+% [R318]
+Lorsque $A$ est seulement trigonalisable, le calcul des puissances est plus délicat.
+\renvoimethode{R318}{Puissances par trigonalisation}
+% [R319]
+\renvoiexemple{R319}{Puissances d'une matrice triangulaire $3\times3$}
+
+\subsection{Commutation et équations matricielles}
+\subsubsection{Diagonalisation simultanée}
+
+% [R320]
+\begin{prop}{Diagonalisation simultanée de deux endomorphismes}{R320}
+On suppose $E$ de dimension finie. Soient $u,v\in\mathcal L(E)$ diagonalisables tels que $u\circ v=v\circ u$. Alors il existe une base de diagonalisation commune à $u$ et $v$.
+
+Autrement dit, si $A,B\in\mathcal M_n(\K)$ sont diagonalisables et si $AB=BA$, alors il existe $P\in\mathrm{GL}_n(\K)$ telle que les matrices $P^{-1}AP$ et $P^{-1}BP$ soient toutes deux diagonales.
+\end{prop}
+\principe{Écrire $E$ comme somme directe des sous-espaces propres de $u$. Chacun est stable par $v$, et l'endomorphisme induit par $v$ est diagonalisable. Concaténer les bases de vecteurs propres obtenues.}
+\renvoipreuve{R320}
+
+% [R321]
+\begin{corol}{Diagonalisation simultanée de $p$ endomorphismes}{R321}
+On suppose $E$ de dimension finie. Soient $p\in\N^*$ et $u_1,\dots,u_p\in\mathcal L(E)$ diagonalisables tels que $u_i\circ u_j=u_j\circ u_i$ pour tous $i,j\in\intn{1}{p}$. Alors il existe une base de diagonalisation commune à $u_1,\dots,u_p$.
+\end{corol}
+\principe{Récurrence sur $p$ : diagonaliser $u_{p+1}$, appliquer l'hypothèse de récurrence sur chacun de ses sous-espaces propres, puis concaténer les bases.}
+\renvoipreuve{R321}
+
+% [R322]
+\begin{encadre}{Remarque}
+Il est aussi possible de justifier l'existence de bases communes de trigonalisation pour des endomorphismes trigonalisables \etapeajoutee, sous réserve de commutativité.
+\end{encadre}
+
+\subsubsection{Commutant}
+
+% [R323]
+\begin{defn}{Commutant d'un endomorphisme}{R323}
+On suppose $E$ de dimension finie. Soit $u\in\mathcal L(E)$. On appelle \textbf{commutant} de $u$ l'ensemble
+\[\mathcal C(u)=\{v\in\mathcal L(E)\mid u\circ v=v\circ u\}.\]
+\end{defn}
+
+% [R324]
+\begin{prop}{Le commutant est une sous-algèbre}{R324}
+Soit $u\in\mathcal L(E)$. Alors $\mathcal C(u)$ est une sous-algèbre de $\mathcal L(E)$.
+\end{prop}
+\principe{Vérifier que $\mathcal C(u)$ contient $\operatorname{id}_E$ et qu'il est stable par combinaison linéaire et par composition.}
+\renvoipreuve{R324}
+
+% [R325]
+\begin{propriete}{Commutant d'un endomorphisme diagonalisable}{R325}
+On suppose $E$ de dimension finie. Soit $u\in\mathcal L(E)$ diagonalisable, de valeurs propres distinctes $\lambda_1,\dots,\lambda_r$, d'ordres de multiplicité $m_1,\dots,m_r$. Soit $\mathcal B$ une base adaptée à la décomposition $E=\bigoplus_{i=1}^rE_{\lambda_i}(u)$. Alors les éléments de $\mathcal C(u)$ sont les endomorphismes $v$ dont la matrice dans $\mathcal B$ est diagonale par blocs, de blocs de tailles $m_1,\dots,m_r$, et
+\[\dim\mathcal C(u)=\sum_{i=1}^rm_i^2.\]
+De façon plus formelle, l'application
+\[\varphi:\mathcal C(u)\longrightarrow\mathcal L(E_{\lambda_1}(u))\times\dots\times\mathcal L(E_{\lambda_r}(u)),\qquad v\longmapsto\bigl(v_{E_{\lambda_1}(u)},\dots,v_{E_{\lambda_r}(u)}\bigr)\]
+est un isomorphisme d'espaces vectoriels.
+\end{propriete}
+\principe{Un endomorphisme qui commute avec $u$ stabilise les sous-espaces propres de $u$, donc sa matrice dans $\mathcal B$ est diagonale par blocs. Réciproquement, une telle matrice commute avec celle de $u$. On compte alors la dimension.}
+\renvoipreuve{R325}
+\renvoimethode{R325}{Étudier le commutant d'une matrice}
+% [R326]
+\renvoiexemple{R326}{Commutant de $\operatorname{diag}(1,1,2)$}
+
+\subsubsection{Racines carrées et équations matricielles}
+
+% [R327]
+\renvoimethode{R327}{Racines carrées d'un endomorphisme diagonalisable}
+% [R330]
+\renvoiexemple{R330}{Racines carrées d'une matrice $2\times2$}
+
+% [R328]
+\begin{propriete}{Racines carrées lorsque les valeurs propres sont simples}{R328}
+Soit $u\in\mathcal L(E)$ diagonalisable à valeurs propres simples $\lambda_1,\dots,\lambda_n$, et soit $\mathcal B$ une base de vecteurs propres de $u$ correspondante. Pour résoudre $v^2=u$, il suffit de résoudre l'équation
+\[\operatorname{diag}(\mu_1^2,\dots,\mu_n^2)=\operatorname{diag}(\lambda_1,\dots,\lambda_n),\]
+où $\operatorname{Mat}_{\mathcal B}(v)=\operatorname{diag}(\mu_1,\dots,\mu_n)$. Le nombre (fini) de solutions dépend alors du corps $\K$ de résolution.
+\end{propriete}
+
+% [R329]
+\begin{propriete}{Équation $V^2=\lambda I_n$}{R329}
+Soient $n\geqslant2$ et $\lambda\in\C$. Alors l'équation $V^2=\lambda I_n$, d'inconnue $V\in\mathcal M_n(\C)$, admet une infinité de solutions.
+\end{propriete}
+\principe{Si $\lambda\neq0$, utiliser les matrices $\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$, de carré $I_2$. Si $\lambda=0$, utiliser des matrices de carré nul.}
+\renvoipreuve{R329}
+
+% [R331]
+\renvoimethode{R331}{Passer par $\C$ puis revenir à $\R$}
+% [R332]
+\renvoiexemple{R332}{Matrice réelle vérifiant $A^2=-I_n$}
+
+\subsection{Suites récurrentes linéaires}
+\subsubsection{Ordre 2}
+
+% [R333]
+\renvoimethode{R333}{Suites récurrentes d'ordre 2 par les matrices}
+
+% [R334]
+\begin{thm}{Suite récurrente linéaire d'ordre 2}{R334}
+Soient $a,b\in\R$ et $(u_n)_{n\in\N}$ une suite réelle vérifiant la relation de récurrence
+\[\forall n\in\N,\quad u_{n+2}=au_{n+1}+bu_n.\qquad(\ast)\]
+On considère l'équation caractéristique $r^2=ar+b$. \etapeajoutee
+\begin{itemize}
+\item Si elle possède deux racines réelles distinctes $\lambda_1$ et $\lambda_2$, alors il existe $\alpha,\beta\in\R$ tels que
+\[\forall n\in\N,\quad u_n=\alpha\lambda_1^n+\beta\lambda_2^n.\]
+\item Si elle possède une racine double $\lambda$ non nulle \etapeajoutee, alors il existe $\alpha,\beta\in\R$ tels que
+\[\forall n\in\N,\quad u_n=(\alpha+n\beta)\lambda^n.\]
+\item Si elle possède deux racines complexes conjuguées $\rho\mathrm e^{\pm i\theta}$, alors il existe $\alpha,\beta\in\R$ tels que
+\[\forall n\in\N,\quad u_n=\rho^n\bigl(\alpha\cos(n\theta)+\beta\sin(n\theta)\bigr).\]
+\end{itemize}
+L'ensemble des suites vérifiant la relation $(\ast)$ est un espace vectoriel de dimension $2$.
+\end{thm}
+
+% [R335]
+\renvoimethode{R335}{Récurrence d'ordre 2 avec second membre constant}
+% [R336]
+\renvoiexemple{R336}{La suite $u_{n+2}-3u_{n+1}+2u_n=5$}
+
+\subsubsection{Ordre $p$}
+
+% [R337]
+\begin{thm}{Suites récurrentes d'ordre $p$}{R337}
+Soient $p\in\N^*$ et $(a_0,\dots,a_{p-1})\in\K^p$. Alors l'ensemble des suites vérifiant la relation de récurrence
+\[\forall n\in\N,\quad u_{n+p}=a_{p-1}u_{n+p-1}+a_{p-2}u_{n+p-2}+\dots+a_0u_n\qquad(\ast)\]
+est un espace vectoriel de dimension $p$.
+\end{thm}
+\principe{Vérifier que c'est un sous-espace vectoriel de $\K^{\N}$, puis montrer que l'application $(u_n)\mapsto(u_0,\dots,u_{p-1})$ est un isomorphisme sur $\K^p$.}
+\renvoipreuve{R337}
+
+% [R338]
+\renvoimethode{R338}{Suites récurrentes d'ordre $p$ par les matrices}
+
+% [R339]
+\begin{propriete}{Base de solutions lorsque les valeurs propres sont simples}{R339}
+Soient $p\in\N^*$, $(a_0,\dots,a_{p-1})\in\K^p$, $E_p$ l'ensemble des suites de $\K^{\N}$ vérifiant la relation $(\ast)$ du théorème~\ref{e:R337}, et
+\[A=\begin{pmatrix}a_{p-1}&a_{p-2}&\cdots&\cdots&a_0\\1&0&\cdots&\cdots&0\\0&1&0&\cdots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\0&\cdots&0&1&0\end{pmatrix}\in\mathcal M_p(\K).\]
+Le polynôme caractéristique de $A$ est $X^p-a_{p-1}X^{p-1}-\dots-a_1X-a_0$. On suppose que $A$ admet $p$ valeurs propres simples $\lambda_1,\dots,\lambda_p$ dans $\K$. Alors la famille des suites $(\lambda_1^n)_{n\in\N},\dots,(\lambda_p^n)_{n\in\N}$ est une base de $E_p$.
+\end{propriete}
+\principe{Écrire la récurrence sous la forme $X_{n+1}=AX_n$, diagonaliser $A$, en déduire que toute suite de $E_p$ est combinaison linéaire des $(\lambda_i^n)$, puis conclure par la dimension.}
+\renvoipreuve{R339}
+% [R340]
+\renvoiexemple{R340}{Trois suites récurrentes simultanées}
+
+\subsection{Systèmes différentiels linéaires}
+\subsubsection{Systèmes à coefficients constants}
+
+% [R341]
+\begin{defn}{Système différentiel linéaire à coefficients constants}{R341}
+On appelle \textbf{système d'équations différentielles linéaires d'ordre 1 à coefficients constants} un système de la forme
+\[\left\{\begin{aligned}x_1'(t)&=a_{11}x_1(t)+\dots+a_{1n}x_n(t)+b_1\\x_2'(t)&=a_{21}x_1(t)+\dots+a_{2n}x_n(t)+b_2\\&\;\;\vdots\\x_n'(t)&=a_{n1}x_1(t)+\dots+a_{nn}x_n(t)+b_n.\end{aligned}\right.\]
+Il peut s'écrire sous la forme $X'(t)=AX(t)+B$ avec, pour tout $t$ dans un certain intervalle $I\subset\R$,
+\[X(t)=\begin{pmatrix}x_1(t)\\\vdots\\x_n(t)\end{pmatrix}\in\K^n,\quad A=\begin{pmatrix}a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\cdots&a_{nn}\end{pmatrix}\in\mathcal M_n(\K),\quad B=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in\K^n.\]
+\end{defn}
+
+% [R342]
+\renvoimethode{R342}{Résoudre $X'=AX$ lorsque $A$ est diagonalisable}
+
+% [R343]
+\begin{thm}{Solutions de $X'=AX$ lorsque $A$ est diagonalisable}{R343}
+Soit $A\in\mathcal M_n(\C)$ une matrice diagonalisable. Alors il existe une base $(X_1,\dots,X_n)$ de vecteurs propres associés aux valeurs propres $\lambda_1,\dots,\lambda_n$, éventuellement multiples. Les solutions de l'équation $X'=AX$ sont de la forme
+\[X(t)=C_1\mathrm e^{\lambda_1t}X_1+\dots+C_n\mathrm e^{\lambda_nt}X_n\qquad\text{avec }C_1,\dots,C_n\in\K.\]
+\end{thm}
+\principe{Poser $Y=P^{-1}X$ : le système devient $Y'=DY$, dont les équations sont indépendantes. Revenir à $X=PY$.}
+\renvoipreuve{R343}
+
+% [R344]
+\begin{encadre}{Remarque}
+Il est inutile de calculer $P^{-1}$ pour déterminer $X$. De plus, pour une matrice diagonalisable dans $\mathcal M_n(\C)$ seulement, il suffit d'extraire les parties réelle et imaginaire pour trouver les solutions réelles.
+\end{encadre}
+
+% [R345]
+\renvoimethode{R345}{Résoudre $X'=AX$ lorsque $A$ est trigonalisable}
+
+\subsubsection{Équations différentielles d'ordre 2}
+
+% [R346]
+\begin{propriete}{Équation d'ordre $n$ ramenée à un système}{R346}
+Toute équation différentielle linéaire scalaire d'ordre $n$ se ramène à un système différentiel linéaire d'ordre 1, au moyen de l'équivalence
+\[x^{(n)}=a_0x+a_1x'+\dots+a_{n-1}x^{(n-1)}\iff X'=AX\]
+avec
+\[X=\begin{pmatrix}y\\y'\\\vdots\\y^{(n-1)}\end{pmatrix}\qquad\text{et}\qquad A=\begin{pmatrix}0&1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&0&1\\a_0&a_1&\cdots&\cdots&a_{n-1}\end{pmatrix}.\]
+\end{propriete}
+
+% [R347]
+\renvoimethode{R347}{Équation d'ordre 2 par les matrices}
+Dans les trois propriétés suivantes, $a,b,c$ sont les coefficients de l'équation $ax''+bx'+cx=0$ avec $a\neq0$, $X=\begin{pmatrix}x\\x'\end{pmatrix}$ et $A=\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}$, de sorte que $X'=AX$.
+
+% [R348]
+\begin{propriete}{Deux valeurs propres réelles distinctes}{R348}
+Si $A$ admet deux valeurs propres réelles distinctes $\lambda_1$ et $\lambda_2$, alors les solutions $x$ de l'équation sont combinaisons linéaires de $t\mapsto\mathrm e^{\lambda_1t}$ et de $t\mapsto\mathrm e^{\lambda_2t}$.
+\end{propriete}
+\principe{$A$ est diagonalisable : appliquer la forme des solutions de $X'=AX$ et lire la première coordonnée.}
+\renvoipreuve{R348}
+
+% [R349]
+\begin{propriete}{Deux valeurs propres conjuguées non réelles}{R349}
+Si $A$ admet deux valeurs propres non réelles conjuguées $\lambda=\alpha+i\beta$ et $\overline\lambda$, avec $\beta\neq0$, alors les solutions réelles $x$ sont les combinaisons linéaires (à coefficients réels) de $t\mapsto\mathrm e^{\alpha t}\cos(\beta t)$ et $t\mapsto\mathrm e^{\alpha t}\sin(\beta t)$.
+\end{propriete}
+\principe{Écrire $x(t)=C_1\mathrm e^{\lambda t}+C_2\mathrm e^{\overline\lambda t}$, utiliser que $x$ est réelle pour obtenir $C_2=\overline{C_1}$, puis prendre la partie réelle.}
+\renvoipreuve{R349}
+
+% [R350]
+\begin{propriete}{Valeur propre double}{R350}
+Si $A$ admet une valeur propre double réelle $\lambda$, alors $A$ n'est pas diagonalisable, et les solutions $x$ sont combinaisons linéaires de $t\mapsto\mathrm e^{\lambda t}$ et $t\mapsto t\mathrm e^{\lambda t}$.
+\end{propriete}
+\principe{Trigonaliser $A$ sous la forme $\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$, puis résoudre le système triangulaire en partant de la dernière équation.}
+\renvoipreuve{R350}

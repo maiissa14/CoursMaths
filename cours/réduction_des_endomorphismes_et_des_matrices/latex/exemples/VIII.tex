@@ -1,0 +1,176 @@
+\partieannexe{VIII}{Applications de la réduction}
+
+% [R313]
+\exemple{Puissances d'une matrice de valeurs propres $-5$ et $2$}{R313}
+Soient
+\[A=\begin{pmatrix}1&2\\3&-4\end{pmatrix},\qquad P=\begin{pmatrix}1&1\\-3&\frac12\end{pmatrix},\qquad P^{-1}=\begin{pmatrix}\frac17&-\frac27\\\frac67&\frac27\end{pmatrix}.\]
+Alors
+\[D=P^{-1}AP=\begin{pmatrix}-5&0\\0&2\end{pmatrix}\qquad\text{donc}\qquad D^k=\begin{pmatrix}(-5)^k&0\\0&2^k\end{pmatrix}.\]
+La matrice $D$ étant diagonale, la matrice $A$ est diagonalisable. Calculons maintenant $A^k$. Comme $D=P^{-1}AP$, alors $A=PDP^{-1}$, donc
+\[A^k=(PDP^{-1})^k=\underbrace{(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})}_{k\text{ occurrences}}=PD^kP^{-1}.\]
+D'où
+\[A^k=\begin{pmatrix}\frac67\times2^k+\frac17\times(-5)^k&\frac27\times2^k-\frac27\times(-5)^k\\[2pt]\frac37\times2^k-\frac37\times(-5)^k&\frac17\times2^k+\frac67\times(-5)^k\end{pmatrix}.\]
+
+% [R314]
+\exemple{Puissances d'une matrice de valeurs propres $2$ et $3$}{R314}
+On note $A=\begin{pmatrix}5&-3\\2&0\end{pmatrix}\in\mathcal M_2(\R)$. Montrons que $A$ est diagonalisable dans $\mathcal M_2(\R)$, diagonalisons-la, puis calculons $A^n$ pour tout $n\in\N$.
+
+a) Le polynôme caractéristique de $A$ est
+\[\chi_A(X)=\begin{vmatrix}X-5&3\\-2&X\end{vmatrix}=X^2-5X+6=(X-2)(X-3),\]
+donc $\operatorname{Sp}_{\R}(A)=\{2,3\}$ et chaque valeur propre est d'ordre $1$. Puisque $A$ est carrée d'ordre $2$ et admet deux valeurs propres distinctes, $A$ est diagonalisable dans $\mathcal M_2(\R)$.
+
+On a, pour tout $X=\begin{pmatrix}x\\y\end{pmatrix}\in\mathcal M_{2,1}(\R)$ :
+\[X\in E_2(A)\iff AX=2X\iff\left\{\begin{aligned}5x-3y&=2x\\2x&=2y\end{aligned}\right.\iff x=y,\]
+donc $E_2(A)$ admet pour base $(V_1)$, où $V_1=\begin{pmatrix}1\\1\end{pmatrix}$ ;
+\[X\in E_3(A)\iff AX=3X\iff\left\{\begin{aligned}5x-3y&=3x\\2x&=3y\end{aligned}\right.\iff2x=3y,\]
+donc $E_3(A)$ admet pour base $(V_2)$, où $V_2=\begin{pmatrix}3\\2\end{pmatrix}$.
+
+En notant $P=\begin{pmatrix}1&3\\1&2\end{pmatrix}$ et $D=\begin{pmatrix}2&0\\0&3\end{pmatrix}$, la matrice $P$ est inversible et $A=PDP^{-1}$.
+
+b) On a, pour tout $n\in\N$ :
+\[\begin{aligned}A^n=(PDP^{-1})^n=PD^nP^{-1}&=\begin{pmatrix}1&3\\1&2\end{pmatrix}\begin{pmatrix}2^n&0\\0&3^n\end{pmatrix}\begin{pmatrix}-2&3\\1&-1\end{pmatrix}\\&=\begin{pmatrix}-2\cdot2^n+3\cdot3^n&3\cdot2^n-3\cdot3^n\\-2\cdot2^n+2\cdot3^n&3\cdot2^n-2\cdot3^n\end{pmatrix}.\end{aligned}\]
+On peut contrôler que cette formule est bien vraie pour $n=0$ et pour $n=1$.
+
+% [R315]
+\exemple{Puissances d'une matrice $3\times3$ de valeurs propres $2$ et $-1$}{R315}
+On pose $A=\begin{pmatrix}-1&3&3\\3&-1&-3\\-3&3&5\end{pmatrix}$. Alors, pour tout $k\in\N$ :
+\[A^k=\begin{pmatrix}(-1)^k&a_k&a_k\\a_k&(-1)^k&-a_k\\-a_k&a_k&2^k+a_k\end{pmatrix}\qquad\text{où }a_k=2^k-(-1)^k.\]
+En effet, $E_2(A)=\operatorname{Vect}\bigl((1,1,0),(1,0,1)\bigr)$ et $E_{-1}(A)=\operatorname{Vect}\bigl((1,-1,1)\bigr)$, donc $\dim E_2(A)+\dim E_{-1}(A)=2+1=3$, donc $A$ est diagonalisable.
+
+Posons $e_1=(1,1,0)$, $e_2=(1,0,1)$ et $e_3=(1,-1,1)$. La famille $(e_1,e_2,e_3)$ est libre en tant que réunion de familles libres de vecteurs propres de $A$ associés à des valeurs propres distinctes (propriété~\ref{e:R96}) ; c'est donc une base de $\R^3$ pour une raison de cardinal, et nous pouvons noter $P$ la matrice de $(e_1,e_2,e_3)$ dans la base canonique de $\R^3$. Après calcul :
+\[P^{-1}=\begin{pmatrix}1&0&-1\\-1&1&2\\1&-1&-1\end{pmatrix},\qquad\text{puis}\qquad A=P\begin{pmatrix}2&0&0\\0&2&0\\0&0&-1\end{pmatrix}P^{-1}\text{ par changement de base.}\]
+Finalement, pour tout $k\in\N$ :
+\[\begin{aligned}A^k&=\left(P\begin{pmatrix}2&0&0\\0&2&0\\0&0&-1\end{pmatrix}P^{-1}\right)^k=P\begin{pmatrix}2&0&0\\0&2&0\\0&0&-1\end{pmatrix}P^{-1}\times\dots\times P\begin{pmatrix}2&0&0\\0&2&0\\0&0&-1\end{pmatrix}P^{-1}\\&=P\begin{pmatrix}2&0&0\\0&2&0\\0&0&-1\end{pmatrix}^kP^{-1}=P\begin{pmatrix}2^k&0&0\\0&2^k&0\\0&0&(-1)^k\end{pmatrix}P^{-1}\\&=\begin{pmatrix}(-1)^k&a_k&a_k\\a_k&(-1)^k&-a_k\\-a_k&a_k&2^k+a_k\end{pmatrix}.\end{aligned}\]
+
+% [R316]
+\exemple{Puissances d'une matrice $3\times3$ de valeurs propres $3$ et $5$}{R316}
+Calculons $A^n$ pour $n\in\N$ avec $A=\begin{pmatrix}4&1&-1\\2&5&-2\\1&1&2\end{pmatrix}$.
+\[\chi_A(X)=\det(XI_3-A)=\begin{vmatrix}X-4&-1&1\\-2&X-5&2\\-1&-1&X-2\end{vmatrix}.\]
+L'opération $C_1\leftarrow C_1+C_3$ donne
+\[\chi_A(X)=\begin{vmatrix}X-3&-1&1\\0&X-5&2\\X-3&-1&X-2\end{vmatrix}=(X-3)\begin{vmatrix}1&-1&1\\0&X-5&2\\1&-1&X-2\end{vmatrix},\]
+puis
+\[\chi_A(X)=(X-3)\begin{vmatrix}0&0&3-X\\0&X-5&2\\1&-1&X-2\end{vmatrix}=(X-3)\begin{vmatrix}0&3-X\\X-5&2\end{vmatrix}=(X-3)^2(X-5).\]
+On a $3I_3-A=\begin{pmatrix}-1&-1&1\\-2&-2&2\\-1&-1&1\end{pmatrix}$, avec $C_1+C_3=0$ et $C_2+C_3=0$, donc
+\[E_3(A)=\operatorname{Vect}\left(\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\right).\]
+On a $5I_3-A=\begin{pmatrix}1&-1&1\\-2&0&2\\-1&-1&3\end{pmatrix}$, avec $C_1+2C_2+C_3=0$, donc $E_5(A)=\operatorname{Vect}\begin{pmatrix}1\\2\\1\end{pmatrix}$. \etapeajoutee{} La somme des dimensions vaut $3$, donc $A$ est diagonalisable sur $\R$, et $A=PDP^{-1}$ avec
+\[D=\begin{pmatrix}3&0&0\\0&3&0\\0&0&5\end{pmatrix},\qquad P=\begin{pmatrix}1&0&1\\0&1&2\\1&1&1\end{pmatrix},\qquad P^{-1}=\frac12\begin{pmatrix}1&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}.\]
+\etapeajoutee{} Alors $A^n=PD^nP^{-1}$, soit
+\[\begin{aligned}A^n&=\begin{pmatrix}1&0&1\\0&1&2\\1&1&1\end{pmatrix}\begin{pmatrix}3^n&0&0\\0&3^n&0\\0&0&5^n\end{pmatrix}\frac12\begin{pmatrix}1&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}\\&=\frac12\begin{pmatrix}3^n&0&5^n\\0&3^n&2\times5^n\\3^n&3^n&5^n\end{pmatrix}\begin{pmatrix}1&-1&1\\-2&0&2\\1&1&-1\end{pmatrix}\\&=\frac12\begin{pmatrix}3^n+5^n&5^n-3^n&3^n-5^n\\-2\times3^n+2\times5^n&2\times5^n&2\times3^n-2\times5^n\\-3^n+5^n&5^n-3^n&3\times3^n-5^n\end{pmatrix}.\end{aligned}\]
+\etapeajoutee
+
+% [R317]
+\exemple{Puissances d'une matrice $3\times3$ de valeurs propres $0$, $-1$ et $2$}{R317}
+Calculons $A^n$ pour $A=\begin{pmatrix}0&1&0\\1&0&1\\1&1&1\end{pmatrix}$ et $n\in\N^*$.
+\begin{itemize}
+\item On a
+\[\begin{aligned}\chi_A(X)&=\begin{vmatrix}X&-1&0\\-1&X&-1\\-1&-1&X-1\end{vmatrix}\overset{C_1\leftarrow C_1-C_2}{=}\begin{vmatrix}X+1&-1&0\\-1-X&X&-1\\0&-1&X-1\end{vmatrix}=(X+1)\begin{vmatrix}1&-1&0\\-1&X&-1\\0&-1&X-1\end{vmatrix}\\&\overset{L_2\leftarrow L_2+L_1}{=}(X+1)\begin{vmatrix}1&-1&0\\0&X-1&-1\\0&-1&X-1\end{vmatrix}=X(X+1)(X-2).\end{aligned}\]
+\item $(x,y,z)\in E_0(A)\iff\left\{\begin{aligned}y&=0\\x+z&=0\\x+y+z&=0\end{aligned}\right.\iff\left\{\begin{aligned}y&=0\\x+z&=0\end{aligned}\right.$, donc $E_0(A)=\R(1,0,-1)$.
+\item $(x,y,z)\in E_{-1}(A)\iff\left\{\begin{aligned}x+y&=0\\x+y+z&=0\\x+y+2z&=0\end{aligned}\right.\iff\left\{\begin{aligned}x+y&=0\\z&=0\end{aligned}\right.$, donc $E_{-1}(A)=\R(1,-1,0)$.
+\item $(x,y,z)\in E_2(A)\iff\left\{\begin{aligned}-2x+y&=0\\x-2y+z&=0\\x+y-z&=0\end{aligned}\right.\iff\left\{\begin{aligned}y&=2x\\z&=3x\end{aligned}\right.$, donc $E_2(A)=\R(1,2,3)$.
+\item Si on pose $P=\begin{pmatrix}1&1&1\\0&-1&2\\-1&0&3\end{pmatrix}$ et $D=\begin{pmatrix}0&0&0\\0&-1&0\\0&0&2\end{pmatrix}$, alors $A=PDP^{-1}$, puis, pour tout entier naturel $n$, $A^n=PD^nP^{-1}$.
+\item On a $D^n=\begin{pmatrix}0&0&0\\0&(-1)^n&0\\0&0&2^n\end{pmatrix}$ et $P^{-1}=\begin{pmatrix}\frac12&\frac12&-\frac12\\\frac13&-\frac23&\frac13\\\frac16&\frac16&\frac16\end{pmatrix}$, donc, après calculs :
+\[\forall n\in\N^*,\quad A^n=\frac16\begin{pmatrix}2(-1)^n+2^n&-4(-1)^n+2^n&2(-1)^n+2^n\\2(-1)^{n+1}+2^{n+1}&-4(-1)^{n+1}+2^{n+1}&2(-1)^{n+1}+2^{n+1}\\3\times2^n&3\times2^n&3\times2^n\end{pmatrix}.\]
+\end{itemize}
+
+% [R319]
+\exemple{Puissances d'une matrice triangulaire $3\times3$}{R319}
+Soit $T=\begin{pmatrix}2&1&1\\0&2&1\\0&0&2\end{pmatrix}$. Calculons $T^n$ pour $n\in\N$.
+
+\textbf{Première méthode.}
+\[T^2=\begin{pmatrix}4&4&5\\0&4&4\\0&0&4\end{pmatrix},\qquad T^3=\begin{pmatrix}8&12&18\\0&8&12\\0&0&8\end{pmatrix}.\]
+On conjecture que $T^n=\begin{pmatrix}2^n&a_n&b_n\\0&2^n&a_n\\0&0&2^n\end{pmatrix}$. On a alors
+\[T^{n+1}=T^n\times T=\begin{pmatrix}2^{n+1}&2^n+2a_n&2^n+a_n+2b_n\\0&2^{n+1}&2^n+2a_n\\0&0&2^{n+1}\end{pmatrix}.\]
+La forme est donc conservée, avec $a_{n+1}=2^n+2a_n$, $b_{n+1}=2^n+a_n+2b_n$ et $a_0=b_0=0$. Les suites $a_n=n2^{n-1}$ et $b_n=n(n+3)2^{n-3}$ vérifient ces relations, car
+\[2^n+n2^n=(n+1)2^n\qquad\text{et}\qquad2^n+n2^{n-1}+n(n+3)2^{n-2}=(n+1)(n+4)2^{n-2}.\]
+Donc $a_n=n2^{n-1}$ et $b_n=n(n+3)2^{n-3}$ pour tout $n\in\N$. \etapeajoutee
+
+\textbf{Autre méthode.} $T=2I_3+N$ avec $N=\begin{pmatrix}0&1&1\\0&0&1\\0&0&0\end{pmatrix}$. Comme $2I_3$ et $N$ commutent,
+\[T^n=(2I_3+N)^n=\sum_{k=0}^n\binom nkN^k(2I_3)^{n-k}.\]
+Or $N^1=N$, $N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$ et $N^3=0_3$, donc $\forall k\geqslant3$, $N^k=0_3$ : $N$ est nilpotente. Donc
+\[\begin{aligned}T^n&=\sum_{k=0}^2\binom nkN^k(2I_3)^{n-k}+\sum_{k=3}^n\binom nk0_3\\&=\binom n0N^0(2I_3)^n+\binom n1N^1(2I_3)^{n-1}+\binom n2N^2(2I_3)^{n-2}\\&=2^nI_3+n2^{n-1}N+\frac{n(n-1)}2\,2^{n-2}N^2\\&=\begin{pmatrix}2^n&n2^{n-1}&n2^{n-1}+\frac{n(n-1)}2\,2^{n-2}\\0&2^n&n2^{n-1}\\0&0&2^n\end{pmatrix}=\begin{pmatrix}2^n&n2^{n-1}&n(n+3)2^{n-3}\\0&2^n&n2^{n-1}\\0&0&2^n\end{pmatrix}.\end{aligned}\]
+\etapeajoutee
+
+% [R326]
+\exemple{Commutant de $\operatorname{diag}(1,1,2)$}{R326}
+Déterminons le commutant de la matrice $A=\begin{pmatrix}1&0&0\\0&1&0\\0&0&2\end{pmatrix}$ dans $\mathcal M_3(\R)$. La matrice $A$ est déjà diagonale.
+
+Soit $M\in\mathcal M_3(\R)$. Décomposons $M$ en blocs : $M=\begin{pmatrix}X&Y\\Z&T\end{pmatrix}$, où $X\in\mathcal M_2(\R)$, $Y\in\mathcal M_{2,1}(\R)$, $Z\in\mathcal M_{1,2}(\R)$, $T\in\mathcal M_1(\R)$. On a :
+\[\begin{aligned}AM=MA&\iff\begin{pmatrix}I_2&0\\0&2\end{pmatrix}\begin{pmatrix}X&Y\\Z&T\end{pmatrix}=\begin{pmatrix}X&Y\\Z&T\end{pmatrix}\begin{pmatrix}I_2&0\\0&2\end{pmatrix}\\&\iff\begin{pmatrix}X&Y\\2Z&2T\end{pmatrix}=\begin{pmatrix}X&2Y\\Z&2T\end{pmatrix}\iff\left\{\begin{aligned}Y&=0\\Z&=0.\end{aligned}\right.\end{aligned}\]
+On conclut que le commutant de $A$ dans $\mathcal M_3(\R)$ est
+\[\left\{\begin{pmatrix}X&0\\0&T\end{pmatrix};\ X\in\mathcal M_2(\R),\ T\in\mathcal M_1(\R)\right\},\]
+ou encore
+\[\left\{\begin{pmatrix}a&b&0\\c&d&0\\0&0&t\end{pmatrix};\ (a,b,c,d,t)\in\R^5\right\}.\]
+
+% [R330]
+\exemple{Racines carrées d'une matrice $2\times2$}{R330}
+Trouvons toutes les matrices $B\in\mathcal M_2(\R)$ telles que $B^2=A$, où $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$.
+
+a) \textbf{Réduction de $A$.} La matrice $A$ est triangulaire (supérieure), donc ses valeurs propres se lisent sur la diagonale : ce sont $1$ et $2$. Puisque $A$ est carrée d'ordre $2$ et admet deux valeurs propres distinctes, $A$ est diagonalisable dans $\mathcal M_2(\R)$. On a, pour tout $X=\begin{pmatrix}x\\y\end{pmatrix}\in\mathcal M_{2,1}(\R)$ :
+\[X\in E_1(A)\iff AX=X\iff\left\{\begin{aligned}x+y&=x\\2y&=y\end{aligned}\right.\iff y=0,\]
+donc $E_1(A)$ admet pour base $(V_1)$, où $V_1=\begin{pmatrix}1\\0\end{pmatrix}$ ;
+\[X\in E_2(A)\iff AX=2X\iff\left\{\begin{aligned}x+y&=2x\\2y&=2y\end{aligned}\right.\iff x=y,\]
+donc $E_2(A)$ admet pour base $(V_2)$, où $V_2=\begin{pmatrix}1\\1\end{pmatrix}$. En notant $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ et $D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$, la matrice $P$ est inversible et $A=PDP^{-1}$.
+
+b) \textbf{Transformation de l'équation.} Pour toute matrice $B\in\mathcal M_2(\R)$, en notant $E=P^{-1}BP$, de sorte que $B=PEP^{-1}$, on a :
+\[B^2=A\iff(PEP^{-1})^2=PDP^{-1}\iff PE^2P^{-1}=PDP^{-1}\iff E^2=D.\]
+
+c) \textbf{Utilisation d'une commutation.} Si une matrice $E$ de $\mathcal M_2(\R)$ vérifie $E^2=D$, alors $E$ commute avec $D$, car $DE=E^2E=E^3=EE^2=ED$. En notant $E=\begin{pmatrix}x&y\\z&t\end{pmatrix}$, on a :
+\[DE=ED\iff\begin{pmatrix}1&0\\0&2\end{pmatrix}\begin{pmatrix}x&y\\z&t\end{pmatrix}=\begin{pmatrix}x&y\\z&t\end{pmatrix}\begin{pmatrix}1&0\\0&2\end{pmatrix}\iff\left\{\begin{aligned}y&=0\\z&=0.\end{aligned}\right.\]
+On a donc $E=\begin{pmatrix}x&0\\0&t\end{pmatrix}$, où $(x,t)\in\R^2$, c'est-à-dire que $E$ est diagonale. On a alors :
+\[E^2=D\iff\begin{pmatrix}x^2&0\\0&t^2\end{pmatrix}=\begin{pmatrix}1&0\\0&2\end{pmatrix}\iff\left\{\begin{aligned}x^2&=1\\y^2&=2\end{aligned}\right.\iff\left\{\begin{aligned}x&=\pm1\\t&=\pm\sqrt2,\end{aligned}\right.\]
+où les deux $\pm$ sont indépendants.
+
+d) \textbf{Résolution de l'équation proposée.} Les solutions de l'équation $B^2=A$, d'inconnue $B$, sont les $B=PEP^{-1}$, où $P$ a été définie plus haut et où $E$ est l'une des quatre matrices diagonales de termes diagonaux $\pm1$ et $\pm\sqrt2$. L'équation admet exactement quatre solutions ; l'une d'elles est par exemple
+\[B_1=PE_1P^{-1}=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&\sqrt2\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}1&\sqrt2-1\\0&\sqrt2\end{pmatrix}.\]
+On peut contrôler : $B_1^2=\begin{pmatrix}1&\sqrt2-1\\0&\sqrt2\end{pmatrix}^2=\begin{pmatrix}1&1\\0&2\end{pmatrix}=A$.
+
+% [R332]
+\exemple{Matrice réelle vérifiant $A^2=-I_n$}{R332}
+Soient $n\in\N^*$ et $A\in\mathcal M_n(\R)$ telle que $A^2=-I_n$. Montrons que $n$ est pair, $\operatorname{tr}(A)=0$ et $\det(A)=1$.
+
+Soient $\lambda\in\operatorname{Sp}_{\C}(A)$ et $X\neq0$ tel que $AX=\lambda X$. Alors $A^2X=\lambda^2X$, et $A^2X=-X$, donc $\lambda^2=-1$. Ainsi $\operatorname{Sp}_{\C}(A)\subset\{-i,i\}$.
+
+Comme $A$ est réelle, $\chi_A$ est à coefficients réels : les valeurs propres complexes $i$ et $-i$ de $A$ ont le même ordre de multiplicité $p$ (proposition~\ref{e:R192}). Comme $\chi_A$ est scindé sur $\C$, on en déduit que $n$ est pair, $n=2p$ avec $p\in\N^*$, et que
+\[\chi_A(X)=(X-i)^p(X+i)^p=(X^2+1)^p.\]
+La matrice $A$ est trigonalisable dans $\mathcal M_n(\C)$ (corollaire~\ref{e:R283}), et sa forme triangulaire a pour termes diagonaux $i$ ($p$ fois) et $-i$ ($p$ fois). On déduit (proposition~\ref{e:R201}) :
+\[\operatorname{tr}(A)=pi+p(-i)=0\qquad\text{et}\qquad\det(A)=i^p(-i)^p=(-i^2)^p=1^p=1.\]
+\etapeajoutee
+
+% [R336]
+\exemple{La suite $u_{n+2}-3u_{n+1}+2u_n=5$}{R336}
+Trouvons toutes les suites numériques $(u_n)_{n\in\N}$ telles que
+\[\forall n\in\N,\quad u_{n+2}-3u_{n+1}+2u_n=5.\]
+\textbf{Recherchons d'abord} les suites $(u_n)_{n\in\N}$ telles que $\forall n\in\N$, $u_{n+2}-3u_{n+1}+2u_n=0$. Posons $U_n=\begin{pmatrix}u_n\\u_{n+1}\end{pmatrix}$ et $A=\begin{pmatrix}0&1\\-2&3\end{pmatrix}$. On a $U_{n+1}=AU_n$, d'où $U_n=A^nU_0$. De plus $\chi_A(X)=(X-2)(X-1)$,
+\[(x,y)\in E_1(A)\iff x-y=0,\quad\text{donc }E_1(A)=\R(1,1),\]
+\[(x,y)\in E_2(A)\iff-2x+y=0,\quad\text{donc }E_2(A)=\R(1,2).\]
+Posons $P=\begin{pmatrix}1&1\\1&2\end{pmatrix}$. On a $D=\begin{pmatrix}1&0\\0&2\end{pmatrix}=P^{-1}AP$, d'où $A^n=PD^nP^{-1}$, avec
+\[D^n=\begin{pmatrix}1&0\\0&2^n\end{pmatrix}\qquad\text{et}\qquad P^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.\]
+Donc
+\[A^n=\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}1&0\\0&2^n\end{pmatrix}\begin{pmatrix}2&-1\\-1&1\end{pmatrix}=\begin{pmatrix}2-2^n&2^n-1\\2-2^{n+1}&2^{n+1}-1\end{pmatrix}.\]
+Ainsi
+\[U_n=\begin{pmatrix}u_n\\u_{n+1}\end{pmatrix}=\begin{pmatrix}2-2^n&2^n-1\\2-2^{n+1}&2^{n+1}-1\end{pmatrix}\begin{pmatrix}u_0\\u_1\end{pmatrix},\]
+et par suite $u_n=(2-2^n)u_0+(2^n-1)u_1$. L'ensemble des suites vérifiant $\forall n\in\N$, $u_{n+2}-3u_{n+1}+2u_n=0$ est
+\[\Bigl\{\bigl(\alpha(2-2^n)+\beta(2^n-1)\bigr)_{n\in\N},\ (\alpha,\beta)\in\R^2\Bigr\}.\]
+\textbf{Recherchons maintenant une suite particulière} vérifiant $\forall n\in\N$, $u_{n+2}-3u_{n+1}+2u_n=5$. Il n'y a aucune suite constante satisfaisante. Cherchons une suite linéaire $(Cn)_{n\in\N}$ qui soit solution : on trouve facilement $C=-5$.
+
+Finalement, l'ensemble des suites vérifiant $\forall n\in\N$, $u_{n+2}-3u_{n+1}+2u_n=5$ est
+\[\Bigl\{\bigl(-5n+\alpha(2-2^n)+\beta(2^n-1)\bigr)_{n\in\N},\ (\alpha,\beta)\in\R^2\Bigr\}.\]
+
+% [R340]
+\exemple{Trois suites récurrentes simultanées}{R340}
+Soit $f$ l'endomorphisme de $\R^3$ défini par $f(x,y,z)=(2y-z,\,3x-2y,\,-2x+2y+z)$.
+\begin{enumerate}
+\item Déterminer ses éléments propres (valeurs propres, sous-espaces propres).
+\item En déduire une base $\mathcal B$ de $\R^3$ formée de vecteurs propres de $f$. Donner $D=\operatorname{Mat}_{\mathcal B}(f)$.
+\item Expliciter $u_n,v_n,w_n$ vérifiant $(u_0,v_0,w_0)=(1,0,0)$ et $(u_{n+1},v_{n+1},w_{n+1})=f(u_n,v_n,w_n)$.
+\end{enumerate}
+\textbf{Correction.} 1. La matrice de $f$ dans la base canonique est $A=\begin{pmatrix}0&2&-1\\3&-2&0\\-2&2&1\end{pmatrix}$, et
+\[\chi_A(X)=\begin{vmatrix}X&-2&1\\-3&X+2&0\\2&-2&X-1\end{vmatrix}=X^3+X^2-10X+8=(X-1)(X-2)(X+4).\]
+Les valeurs propres sont donc $1$, $2$ et $-4$. En résolvant $AX=\lambda X$ :
+\[E_1(f)=\operatorname{Vect}\bigl((1,1,1)\bigr),\quad E_2(f)=\operatorname{Vect}\bigl((4,3,-2)\bigr),\quad E_{-4}(f)=\operatorname{Vect}\bigl((2,-3,2)\bigr).\]
+
+2. Les trois valeurs propres sont distinctes, donc $\mathcal B=\bigl((1,1,1),(4,3,-2),(2,-3,2)\bigr)$ est une base de vecteurs propres de $f$, et $D=\operatorname{diag}(1,2,-4)$.
+
+3. On a $(1,0,0)=\frac16(4,3,-2)+\frac16(2,-3,2)$. Comme $(u_n,v_n,w_n)=f^n(1,0,0)$, on obtient
+\[\forall n\in\N,\quad(u_n,v_n,w_n)=\frac{2^n(4,3,-2)+(-4)^n(2,-3,2)}6.\]
+\etapeajoutee

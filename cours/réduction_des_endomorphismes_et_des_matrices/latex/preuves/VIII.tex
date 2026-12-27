@@ -1,0 +1,117 @@
+\partieannexe{VIII}{Applications de la réduction}
+
+% [R312]
+\preuve{Théorème~\ref{e:R312}}{R312}
+\textbf{Première preuve.} Soit $A$ une matrice diagonalisable : il existe $P\in\mathrm{GL}_n(\K)$ et $D$ diagonale telles que $A=PDP^{-1}$. On raisonne par récurrence sur $k$.
+
+Initialisation : $k=0$. D'une part $A^0=I_n$. D'autre part $PD^0P^{-1}=PI_nP^{-1}=PP^{-1}=I_n$.
+
+Hérédité : soit $k\in\N$. Supposons que $A^k=PD^kP^{-1}$. Démontrons que $A^{k+1}=PD^{k+1}P^{-1}$. On a
+\[A^{k+1}=A^k\times A=PD^kP^{-1}\times PDP^{-1}=PD^kDP^{-1}=PD^{k+1}P^{-1}.\]
+Donc la propriété est héréditaire, et donc $\forall k\in\N$, $A^k=PD^kP^{-1}$.
+
+% [R312]
+\textbf{Deuxième preuve.} Pour $k\in\N^*$,
+\[A^k=(PDP^{-1})^k=\underbrace{(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})}_{k\text{ occurrences}}=PD^kP^{-1}.\]
+\finpreuve
+
+% [R320]
+\preuve{Proposition~\ref{e:R320}}{R320}
+L'endomorphisme $u$ est diagonalisable, donc $E=\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u)$. Soit $\lambda\in\operatorname{Sp}(u)$.
+
+$E_\lambda(u)$ étant stable par $v$ (proposition~\ref{e:R86}), introduisons $v_\lambda$, l'endomorphisme induit par $v$ sur $E_\lambda(u)$.
+\begin{itemize}
+\item $v_\lambda$ est, tout comme $v$, diagonalisable (proposition~\ref{e:R239}). Il est alors possible de considérer une base de $E_\lambda(u)$ constituée de vecteurs propres de $v_\lambda$, donc de $v$ (et de toute évidence, ce sont aussi des vecteurs propres de $u$).
+\item En concaténant les bases obtenues pour chaque sous-espace propre $E_\lambda(u)$, on obtient une base de diagonalisation commune à $u$ et $v$.
+\end{itemize}
+\finpreuve
+
+% [R321]
+\preuve{Corollaire~\ref{e:R321}}{R321}
+On raisonne par récurrence sur $p$, la propriété portant sur tous les espaces $E$ de dimension finie. Pour $p=1$, c'est la définition d'un endomorphisme diagonalisable.
+
+Supposons la propriété vraie au rang $p$, et soient $u_1,\dots,u_{p+1}$ diagonalisables, commutant deux à deux. Comme $u_{p+1}$ est diagonalisable, $E=\bigoplus_{\lambda\in\operatorname{Sp}(u_{p+1})}E_\lambda(u_{p+1})$. Soit $\lambda\in\operatorname{Sp}(u_{p+1})$. Pour tout $i\in\intn{1}{p}$, $u_i$ commute avec $u_{p+1}$, donc $E_\lambda(u_{p+1})$ est stable par $u_i$ (proposition~\ref{e:R86}). Les endomorphismes induits par $u_1,\dots,u_p$ sur $E_\lambda(u_{p+1})$ sont diagonalisables (proposition~\ref{e:R239}) et commutent deux à deux. Par hypothèse de récurrence, ils admettent une base de diagonalisation commune de $E_\lambda(u_{p+1})$, dont les vecteurs sont aussi des vecteurs propres de $u_{p+1}$. En concaténant ces bases, on obtient une base de diagonalisation de $E$ commune à $u_1,\dots,u_{p+1}$. \etapeajoutee
+\finpreuve
+
+% [R324]
+\preuve{Proposition~\ref{e:R324}}{R324}
+On a $\mathcal C(u)\subset\mathcal L(E)$ et $\operatorname{id}_E\in\mathcal C(u)$. Soient $v,w\in\mathcal C(u)$ et $\alpha,\beta\in\K$. Par linéarité de $u$,
+\[u\circ(\alpha v+\beta w)=\alpha\,u\circ v+\beta\,u\circ w=\alpha\,v\circ u+\beta\,w\circ u=(\alpha v+\beta w)\circ u,\]
+et
+\[u\circ(v\circ w)=(u\circ v)\circ w=(v\circ u)\circ w=v\circ(u\circ w)=v\circ(w\circ u)=(v\circ w)\circ u.\]
+Donc $\alpha v+\beta w\in\mathcal C(u)$ et $v\circ w\in\mathcal C(u)$ : $\mathcal C(u)$ est une sous-algèbre de $\mathcal L(E)$. \etapeajoutee
+\finpreuve
+
+% [R325]
+\preuve{Propriété~\ref{e:R325}}{R325}
+$(\mathcal C(u),+,\cdot)$ est en particulier un sous-espace vectoriel de $\mathcal L(E)$, dont on va préciser la dimension. Pour ce faire, cherchons tous les endomorphismes $v$ de $E$ qui commutent avec $u$. Dans une base $\mathcal B$ adaptée à $E=\bigoplus_{i=1}^rE_{\lambda_i}(u)$, en notant $v_i$ l'endomorphisme induit par $v$ sur $E_{\lambda_i}(u)$,
+\[V=\operatorname{Mat}_{\mathcal B}(v)=\begin{pmatrix}\operatorname{Mat}(v_1)&&\\&\ddots&\\&&\operatorname{Mat}(v_r)\end{pmatrix}\quad\text{et}\quad U=\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}\lambda_1I_{m_1}&&\\&\ddots&\\&&\lambda_rI_{m_r}\end{pmatrix}.\]
+Réciproquement, toute matrice de la forme de $V$ commute avec $U$. La dimension de $\mathcal C(u)$ est donc $\sum_{i=1}^rm_i^2$, où $m_i$ représente l'ordre de multiplicité de la valeur propre $\lambda_i$.
+\finpreuve
+
+% [R329]
+\preuve{Propriété~\ref{e:R329}}{R329}
+\textbf{Cas $\lambda\neq0$.} Pour tout $\theta$,
+\[\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}^2=I_2.\]
+Soit $\mu\in\C$ tel que $\mu^2=\lambda$, et soit $V_\theta$ la matrice diagonale par blocs formée de $\mu$ fois la matrice précédente et de $\mu I_{n-2}$. Alors $V_\theta^2=\mu^2I_n=\lambda I_n$, et les matrices $V_\theta$, pour $\theta\in[0,2\pi[$, sont deux à deux distinctes : il y a une infinité de solutions. \etapeajoutee
+
+\textbf{Cas $\lambda=0$.} Pour $t\in\C$, soit $N_t$ la matrice de $\mathcal M_n(\C)$ dont le coefficient d'indice $(1,2)$ vaut $t$ et dont tous les autres sont nuls. Alors $N_t^2=0$, et les matrices $N_t$ sont deux à deux distinctes : il y a une infinité de solutions. \etapeajoutee
+\finpreuve
+
+% [R337]
+\preuve{Théorème~\ref{e:R337}}{R337}
+Notons $E_p$ l'ensemble des suites de $\K^{\N}$ qui vérifient la relation $(\ast)$.
+\begin{itemize}
+\item Montrons tout d'abord que $E_p$ est un espace vectoriel. La suite nulle vérifie bien la relation de récurrence $(\ast)$. Soient $(u_n)_{n\in\N}$ et $(v_n)_{n\in\N}$ deux suites de $E_p$ et $\lambda\in\K$. On pose $w_n=\lambda u_n+v_n$ pour tout $n\in\N$. Montrons que $(w_n)_{n\in\N}\in E_p$. On a pour tout $n\in\N$,
+\[\begin{aligned}u_{n+p}&=a_{p-1}u_{n+p-1}+a_{p-2}u_{n+p-2}+\dots+a_0u_n\,;\\v_{n+p}&=a_{p-1}v_{n+p-1}+a_{p-2}v_{n+p-2}+\dots+a_0v_n.\end{aligned}\]
+Donc pour tout $n\in\N$,
+\[\begin{aligned}w_{n+p}=\lambda u_{n+p}+v_{n+p}&=a_{p-1}(\lambda u_{n+p-1}+v_{n+p-1})+\dots+a_0(\lambda u_n+v_n)\\&=a_{p-1}w_{n+p-1}+a_{p-2}w_{n+p-2}+\dots+a_0w_n.\end{aligned}\]
+\item Montrons maintenant que $E_p$ est de dimension $p$ en établissant un isomorphisme entre $E_p$ et $\K^p$. Considérons l'application $\varphi:E_p\to\K^p$ définie par $\varphi\bigl((u_n)_{n\in\N}\bigr)=(u_0,\dots,u_{p-1})$. C'est l'application qui à une suite de $E_p$ associe ses $p$ premières valeurs. Cette application est bien linéaire, et toute suite de $E_p$ est entièrement définie par la donnée de $p$ conditions initiales. Donc $\varphi$ est un isomorphisme d'espaces vectoriels, ce qui montre que $E_p$ est de dimension $p$.
+\end{itemize}
+Pour $p=2$, on retrouve le résultat de l'ordre 2 (théorème~\ref{e:R334}).
+\finpreuve
+
+% [R339]
+\preuve{Propriété~\ref{e:R339}}{R339}
+L'idée consiste à transformer la relation de récurrence scalaire d'ordre $p$ en une récurrence vectorielle d'ordre 1. Posons pour cela
+\[X_n=\begin{pmatrix}u_{n+p-1}\\u_{n+p-2}\\\vdots\\u_n\end{pmatrix}\in\K^p.\]
+Comme $X_{n+1}=AX_n$ pour tout entier $n$, on trouve $X_n=A^nX_0$. Ceci nous invite à réduire $A$ pour calculer $A^n$. On remarquera que le polynôme caractéristique de $A$ n'est rien d'autre que $X^p-a_{p-1}X^{p-1}-\dots-a_1X-a_0$. Puisque $A$ admet $p$ valeurs propres simples, $A$ est diagonalisable. Il existe donc $\lambda_1,\dots,\lambda_n\in\K$ et $P\in\mathrm{GL}_p(\K)$ tels que
+\[\begin{pmatrix}u_{n+p-1}\\u_{n+p-2}\\\vdots\\u_n\end{pmatrix}=P\begin{pmatrix}\lambda_1^n&&\\&\ddots&\\&&\lambda_p^n\end{pmatrix}P^{-1}\begin{pmatrix}u_{p-1}\\u_{p-2}\\\vdots\\u_0\end{pmatrix}.\]
+$u_n$ est donc une combinaison linéaire des $\lambda_i^n$, et l'ensemble des suites vérifiant la relation $(\ast)$ est
+\[\operatorname{Vect}\bigl(n\mapsto\lambda_1^n,\dots,n\mapsto\lambda_p^n\bigr).\]
+En effet, $E_p$ est inclus dans ce sous-espace, de dimension au plus $p=\dim E_p$ (théorème~\ref{e:R337}) : ils sont donc égaux. \etapeajoutee{} Comme la famille est génératrice et qu'elle comporte $p=\dim E_p$ vecteurs, c'est bien une base de $E_p$.
+\finpreuve
+
+% [R343]
+\preuve{Théorème~\ref{e:R343}}{R343}
+Soient $P\in\mathrm{GL}_n(\K)$ telle que $D=P^{-1}AP=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$. On a
+\[X'=AX\iff X'=PDP^{-1}X\iff P^{-1}X'=DP^{-1}X\iff Y'=DY\quad\text{avec }Y=P^{-1}X.\]
+Ainsi, pour tout $i\in\intn{1}{n}$, $y_i'(t)=\lambda_iy_i(t)$, donc $y_i(t)=C_i\mathrm e^{\lambda_it}$ avec $C_i\in\K$. D'où
+\[X(t)=PY(t)=P\begin{pmatrix}C_1\mathrm e^{\lambda_1t}\\\vdots\\C_n\mathrm e^{\lambda_nt}\end{pmatrix}=C_1\mathrm e^{\lambda_1t}X_1+\dots+C_n\mathrm e^{\lambda_nt}X_n.\]
+Les solutions s'écrivent comme des combinaisons linéaires des solutions $t\mapsto\mathrm e^{\lambda t}X$, où $X$ est un vecteur propre associé à la valeur propre $\lambda$.
+\finpreuve
+
+% [R348]
+\preuve{Propriété~\ref{e:R348}}{R348}
+$A$ admet deux valeurs propres réelles distinctes, donc $A$ est diagonalisable. Il existe alors $P\in\mathrm{GL}_2(\R)$ telle que $A=PDP^{-1}$ avec $D=\operatorname{diag}(\lambda_1,\lambda_2)$, et
+\[X(t)=\begin{pmatrix}x(t)\\x'(t)\end{pmatrix}=C_1\mathrm e^{\lambda_1t}X_1+C_2\mathrm e^{\lambda_2t}X_2.\]
+$x$ est donc combinaison linéaire de $t\mapsto\mathrm e^{\lambda_1t}$ et de $t\mapsto\mathrm e^{\lambda_2t}$.
+\finpreuve
+
+% [R349]
+\preuve{Propriété~\ref{e:R349}}{R349}
+$A$ est diagonalisable. On peut donc écrire $x(t)=C_1\mathrm e^{\lambda t}+C_2\mathrm e^{\overline\lambda t}$ avec $(C_1,C_2)\in\C^2$, où $\lambda=\alpha+i\beta$ avec $\beta\neq0$. Comme les solutions recherchées sont réelles, on a en particulier
+\[x(0)=C_1+C_2\in\R\,;\qquad x\Bigl(\frac{\pi}{2\beta}\Bigr)=i\,\mathrm e^{\frac{\alpha\pi}{2\beta}}(C_1-C_2)\in\R.\]
+Ce qui conduit à $C=C_1=\overline{C_2}$, puis
+\[\begin{aligned}x(t)&=\mathrm e^{\alpha t}\bigl(C\mathrm e^{i\beta t}+\overline{C\mathrm e^{i\beta t}}\bigr)=2\,\mathrm e^{\alpha t}\operatorname{Re}\bigl(C\mathrm e^{i\beta t}\bigr)\\&=\mathrm e^{\alpha t}\bigl(c_1\cos(\beta t)+c_2\sin(\beta t)\bigr),\qquad(c_1,c_2)\in\R^2.\end{aligned}\]
+$x$ est ainsi une combinaison linéaire (à coefficients réels) de $t\mapsto\mathrm e^{\alpha t}\cos(\beta t)$ et $t\mapsto\mathrm e^{\alpha t}\sin(\beta t)$.
+\finpreuve
+
+% [R350]
+\preuve{Propriété~\ref{e:R350}}{R350}
+$A$ n'est pas diagonalisable : en effet, $A$ serait alors semblable, donc égale, à $\lambda I_2$, ce qui n'est pas possible au vu de la forme de $A$. Elle est cependant trigonalisable ! Il existe même $P\in\mathrm{GL}_2(\R)$ telle que $T=P^{-1}AP$ avec $T=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$. On a
+\[X'=AX\iff X'=PTP^{-1}X\iff P^{-1}X'=TP^{-1}X\iff Y'=TY\quad\text{avec }Y=P^{-1}X.\]
+Le nouveau système est alors de la forme
+\[\left\{\begin{aligned}y_1'(t)&=\lambda y_1(t)+y_2(t)\\y_2'(t)&=\lambda y_2(t).\end{aligned}\right.\]
+On trouve alors $y_2(t)=c_1\mathrm e^{\lambda t}$, puis $y_1'(t)=\lambda y_1(t)+c_1\mathrm e^{\lambda t}$, donc $y_1(t)=(c_1t+c_2)\mathrm e^{\lambda t}$. En conclusion, $x$ est une combinaison linéaire de $t\mapsto\mathrm e^{\lambda t}$ et $t\mapsto t\mathrm e^{\lambda t}$.
+\finpreuve

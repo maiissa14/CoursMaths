@@ -1,0 +1,137 @@
+\partieannexe{VIII}{Applications de la réduction}
+
+% [R318]
+\begin{methode}{Puissances par trigonalisation}{R318}
+\seraccrocheA{VIII.A.2}
+\Pour calculer $A^p$, où $A\in\mathcal M_n(\K)$ est trigonalisable et $p\in\N^*$.
+
+On trouve une matrice $P\in\mathrm{GL}_n(\K)$ telle que $P^{-1}AP$ soit diagonale, à défaut triangulaire :
+\[T=P^{-1}AP=\begin{pmatrix}\lambda_1&\times&\times\\0&\ddots&\times\\0&0&\lambda_n\end{pmatrix}.\]
+Alors (par une récurrence facile) $A^p=(PTP^{-1})^p=PT^pP^{-1}$. Le calcul de $T^p$ est cependant plus délicat que dans le cas diagonal.
+
+On écrit $T=D+N$ avec $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ et $N$ triangulaire supérieure à diagonale nulle. $N$ est nilpotente, donc $N^p$ se calcule aisément, tout comme $D^p$. À condition que $N$ et $D$ commutent, on peut utiliser la formule du binôme.
+
+Lorsque $n=2$ ou $n=3$, on cherche généralement $T$ sous la forme
+\[\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\qquad\text{ou}\qquad\begin{pmatrix}\lambda&0&0\\0&\mu&1\\0&0&\mu\end{pmatrix}.\]
+Les puissances de $T$ peuvent alors se calculer facilement.
+\end{methode}
+
+% [R325]
+\begin{methode}{Étudier le commutant d'une matrice}{R325}
+\seraccrocheA{VIII.B.2}
+\Pour étudier le commutant d'une matrice $A$ de $\mathcal M_n(\K)$.
+
+Lorsque $A$ est diagonale ou diagonalisable, essayer de se ramener à des calculs sur les éléments ou à des calculs par blocs.
+\end{methode}
+
+% [R327]
+\begin{methode}{Racines carrées d'un endomorphisme diagonalisable}{R327}
+\seraccrocheA{VIII.B.3}
+\Pour trouver les $v\in\mathcal L(E)$ tels que $v^2=u$, avec $u\in\mathcal L(E)$ diagonalisable (ou les matrices $B$ telles que $B^2=A$).
+
+\begin{enumerate}
+\item Si une solution $v$ existe, alors $u$ et $v$ commutent.
+\item On travaille dans une base $\mathcal B$ adaptée à $E=\bigoplus_{i=1}^rE_{\lambda_i}(u)$, et on note $v_i$ l'endomorphisme induit par $v$ sur $E_{\lambda_i}(u)$ :
+\[\operatorname{Mat}_{\mathcal B}(v)=\begin{pmatrix}\operatorname{Mat}(v_1)&&\\&\ddots&\\&&\operatorname{Mat}(v_r)\end{pmatrix},\qquad\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}\lambda_1I_{m_1}&&\\&\ddots&\\&&\lambda_rI_{m_r}\end{pmatrix}.\]
+\item La question revient donc à trouver $v_i\in\mathcal L(E_{\lambda_i}(u))$ tel que $v_i^2=u_i=\lambda_i\operatorname{id}_{E_{\lambda_i}(u)}$, où $u_i$ est l'endomorphisme induit par $u$.
+\end{enumerate}
+En version matricielle, lorsque les valeurs propres et les vecteurs propres de $A$ sont calculables, on applique la condition nécessaire et suffisante de diagonalisabilité. On essaie d'utiliser une diagonalisation de $A$ pour se ramener à une équation $C^2=D$, où $D$ est diagonale et $C$ inconnue. Avant de résoudre $C^2=D$, on peut souvent préciser la forme de $C$, en utilisant le fait que $C$ et $D$ commutent.
+\end{methode}
+
+% [R331]
+\begin{methode}{Passer par $\C$ puis revenir à $\R$}{R331}
+\seraccrocheA{VIII.B.3}
+\Pour étudier une matrice $A$ de $\mathcal M_n(\R)$ vérifiant une équation polynomiale dont le polynôme n'est pas scindé sur $\R$.
+
+Essayer d'utiliser une diagonalisation ou une trigonalisation de $A$ dans $\mathcal M_n(\C)$, puis revenir aux réels.
+\end{methode}
+
+% [R333]
+\begin{methode}{Suites récurrentes d'ordre 2 par les matrices}{R333}
+\seraccrocheA{VIII.C.1}
+\Pour exprimer $u_n$ en fonction de $n$, où $au_{n+2}+bu_{n+1}+cu_n=0$ avec $a,b,c\in\R$, $a\neq0$ et $u_0,u_1\in\R$.
+
+Posons $X_n=\begin{pmatrix}u_{n+1}\\u_n\end{pmatrix}$. Alors
+\[X_{n+1}=\begin{pmatrix}u_{n+2}\\u_{n+1}\end{pmatrix}=\begin{pmatrix}-\frac bau_{n+1}-\frac cau_n\\u_{n+1}\end{pmatrix}=\begin{pmatrix}-\frac ba&-\frac ca\\1&0\end{pmatrix}X_n=AX_n\quad\text{avec }A=\begin{pmatrix}-\frac ba&-\frac ca\\1&0\end{pmatrix}.\]
+Par récurrence, $X_n=AX_{n-1}=A^2X_{n-2}=\dots=A^nX_0=A^n\begin{pmatrix}u_1\\u_0\end{pmatrix}$. On réduit $A$ pour déterminer $A^n$ :
+\[\chi_A(X)=\begin{vmatrix}X+\frac ba&\frac ca\\-1&X\end{vmatrix}=X^2+\frac baX+\frac ca\quad\text{donc}\quad\chi_A(X)=0\iff aX^2+bX+c=0.\]
+Il y a deux possibilités.
+
+(i) $A$ admet deux valeurs propres simples $\lambda_1$ et $\lambda_2$. $A$ est diagonalisable et $A=P\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}P^{-1}$. Donc $X_n=P\begin{pmatrix}\lambda_1^n&0\\0&\lambda_2^n\end{pmatrix}P^{-1}X_0$. Ainsi, il existe $\alpha,\beta\in\C$ tels que pour tout $n\in\N$, $u_n=\alpha\lambda_1^n+\beta\lambda_2^n$. Lorsque les racines ne sont pas réelles, elles sont conjuguées :
+\[\exists(\alpha,\beta)\in\C^2,\quad u_n=\alpha\lambda^n+\beta\overline\lambda^n.\]
+Comme $u_n\in\R$, $u_n=\overline{u_n}$ conduit à $\beta=\overline\alpha$. En posant $\lambda=\rho\mathrm e^{i\theta}$,
+\[\forall n\in\N,\quad u_n=\rho^n\bigl(\alpha\mathrm e^{in\theta}+\overline{\alpha\mathrm e^{in\theta}}\bigr)=2\rho^n\operatorname{Re}(\alpha\mathrm e^{in\theta})=\rho^n\bigl(A\cos(n\theta)+B\sin(n\theta)\bigr)\quad\text{avec }A,B\in\R.\]
+
+(ii) $A$ admet une valeur propre double $\lambda$, supposée non nulle. \etapeajoutee{} Comme $A\neq\lambda I_2$, $A=P\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}P^{-1}$. Donc
+\[\begin{pmatrix}u_{n+1}\\u_n\end{pmatrix}=X_n=P\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}P^{-1}X_0.\]
+Il existe $\alpha,\beta\in\R$ tels que pour tout $n\in\N$, $u_n=(\alpha+n\beta)\lambda^n$.
+\end{methode}
+
+% [R335]
+\begin{methode}{Récurrence d'ordre 2 avec second membre constant}{R335}
+\seraccrocheA{VIII.C.1}
+\Pour trouver toutes les suites numériques $(u_n)_{n\in\N}$ telles que $\forall n\in\N$, $u_{n+2}+au_{n+1}+bu_n=k$.
+
+L'application $\varphi$ de l'ensemble des suites numériques dans lui-même, associant à la suite $u=(u_n)_{n\in\N}$ la suite $v=(v_n)_{n\in\N}$ telle que
+\[\forall n\in\N,\quad v_n=u_{n+2}+au_{n+1}+bu_n,\]
+est une application linéaire, donc le problème est l'équation linéaire $\varphi(u)=k$.
+\begin{enumerate}
+\item On résout l'équation homogène $\varphi(u)=\tilde0$, où $\tilde0$ désigne la suite nulle. Si $(u_n)$ est solution, pour tout $n$ :
+\[\begin{pmatrix}u_{n+1}\\u_{n+2}\end{pmatrix}=\begin{pmatrix}0&1\\-b&-a\end{pmatrix}\begin{pmatrix}u_n\\u_{n+1}\end{pmatrix}.\]
+Si on pose $A=\begin{pmatrix}0&1\\-b&-a\end{pmatrix}$ et $U_n=\begin{pmatrix}u_n\\u_{n+1}\end{pmatrix}$, alors $U_{n+1}=AU_n$, puis (par une récurrence facile) $U_n=A^nU_0$, et on est ramené au calcul des puissances de $A$.
+\item On cherche ensuite une solution particulière de $\varphi(u)=k$ parmi les suites constantes, puis, en cas d'échec, parmi les suites linéaires $(Cn)_{n\in\N}$ et, en dernier recours, parmi les suites $(Q(n))_{n\in\N}$, où $Q$ est un polynôme de petit degré.
+\item Les suites cherchées sont les sommes de la solution particulière et des solutions de l'équation homogène.
+\end{enumerate}
+\end{methode}
+
+% [R338]
+\begin{methode}{Suites récurrentes d'ordre $p$ par les matrices}{R338}
+\seraccrocheA{VIII.C.2}
+\Pour étudier une suite $(u_n)_{n\geqslant n_0}$ vérifiant une relation de récurrence linéaire d'ordre $p$ à coefficients constants : il existe $(a_0,a_1,\dots,a_{p-1})\in\K^p$ tel que
+\[\forall n\geqslant n_0,\quad u_{n+p}=a_{p-1}u_{n+p-1}+a_{p-2}u_{n+p-2}+\dots+a_1u_{n+1}+a_0u_n.\qquad(\star)\]
+\begin{itemize}
+\item On pose
+\[A=\begin{pmatrix}0&1&0&\cdots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\\vdots&&\ddots&1&0\\0&\cdots&\cdots&0&1\\a_0&\cdots&\cdots&a_{p-2}&a_{p-1}\end{pmatrix}\quad\text{et}\quad\forall n\geqslant n_0,\ U_n=\begin{pmatrix}u_n\\u_{n+1}\\\vdots\\u_{n+p-2}\\u_{n+p-1}\end{pmatrix}.\]
+La suite $(u_n)_{n\geqslant n_0}$ vérifie $(\star)$ si, et seulement si, pour tout $n\geqslant n_0$, $U_{n+1}=AU_n$. Ce qui équivaut à : pour tout $n\geqslant n_0$, $U_n=A^{n-n_0}U_{n_0}$. On est ramené au calcul des puissances de $A$.
+\item On étudie la réduction de la matrice $A$. Pour calculer
+\[\chi_A(X)=\begin{vmatrix}X&-1&0&\cdots&0\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&-1&0\\0&\cdots&0&X&-1\\-a_0&\cdots&\cdots&-a_{p-2}&X-a_{p-1}\end{vmatrix},\]
+on effectue de proche en proche les opérations élémentaires $C_j\leftarrow C_j+XC_{j+1}$, pour $j$ variant de $p-1$ à $1$. On obtient, en développant par rapport à la première colonne,
+\[\chi_A(X)=\begin{vmatrix}0&-1&0&\cdots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\\vdots&&\ddots&-1&0\\0&\cdots&\cdots&0&-1\\P(X)&\cdots&\cdots&X^2-a_{p-1}X-a_{p-2}&X-a_{p-1}\end{vmatrix}=P(X),\]
+où $P(X)=X^p-\sum_{j=0}^{p-1}a_jX^j$. On retiendra ce résultat et la méthode utilisée pour l'obtenir.
+\item L'équation $P(X)=0$ est l'\textbf{équation caractéristique} de la récurrence linéaire $(\star)$ d'ordre $p$.
+\end{itemize}
+\end{methode}
+
+% [R342]
+\begin{methode}{Résoudre $X'=AX$ lorsque $A$ est diagonalisable}{R342}
+\seraccrocheA{VIII.D.1}
+\Pour résoudre le système $X'=AX$.
+
+\begin{enumerate}
+\item On diagonalise : $D=P^{-1}AP=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ avec $P\in\mathrm{GL}_n(\K)$.
+\item On pose $Y=P^{-1}X$ : le système devient $Y'=DY$, c'est-à-dire $y_i'=\lambda_iy_i$, donc $y_i(t)=C_i\mathrm e^{\lambda_it}$.
+\item On revient à $X=PY$ :
+\[X(t)=C_1\mathrm e^{\lambda_1t}X_1+\dots+C_n\mathrm e^{\lambda_nt}X_n,\]
+où $X_1,\dots,X_n$ sont les colonnes de $P$, vecteurs propres de $A$.
+\end{enumerate}
+\end{methode}
+
+% [R345]
+\begin{methode}{Résoudre $X'=AX$ lorsque $A$ est trigonalisable}{R345}
+\seraccrocheA{VIII.D.1}
+\Pour résoudre le système $X'=AX$ lorsque $A$ est trigonalisable ; cela est toujours possible, quitte à travailler dans $\mathcal M_n(\C)$.
+
+On écrit $A=PTP^{-1}$ avec $T$ triangulaire supérieure de diagonale $\lambda_1,\dots,\lambda_n$, et on pose $Y=P^{-1}X$. Alors
+\[Y'(t)=P^{-1}X'(t)=TY(t)\iff\left\{\begin{aligned}y_1'(t)&=\lambda_1y_1(t)+t_{12}y_2(t)+\dots+t_{1,n}y_n(t)\\y_2'(t)&=\lambda_2y_2(t)+\dots+t_{2,n}y_n(t)\\&\;\;\vdots\\y_n'(t)&=\lambda_ny_n(t).\end{aligned}\right.\]
+On détermine alors $y_n$, puis on remonte. On calcule ensuite $X=PY$ (il est toujours inutile de calculer $P^{-1}$).
+\end{methode}
+
+% [R347]
+\begin{methode}{Équation d'ordre 2 par les matrices}{R347}
+\seraccrocheA{VIII.D.2}
+\Pour résoudre l'équation différentielle linéaire d'ordre 2 à coefficients constants $ax''+bx'+cx=0$ ($a\neq0$).
+
+On commence par vectorialiser l'équation pour se ramener à une équation d'ordre 1 : on pose $X=\begin{pmatrix}x\\x'\end{pmatrix}$. Alors
+\[\begin{pmatrix}x'\\x''\end{pmatrix}=\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}\begin{pmatrix}x\\x'\end{pmatrix},\quad\text{soit}\quad X'=AX\quad\text{avec}\quad A=\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}.\]
+Les valeurs propres de $A$ ne sont rien d'autre que les racines de l'équation (caractéristique) $ar^2+br+c=0$. Trois cas sont envisageables : deux valeurs propres réelles distinctes (propriété~\ref{e:R348}), deux valeurs propres conjuguées non réelles (propriété~\ref{e:R349}), une valeur propre double (propriété~\ref{e:R350}).
+\end{methode}
