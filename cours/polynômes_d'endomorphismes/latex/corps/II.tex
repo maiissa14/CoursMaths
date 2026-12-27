@@ -1,0 +1,263 @@
+\section{Polynômes annulateurs et polynôme minimal}
+
+On étudie les polynômes $P$ tels que $P(u)$ soit nul, le plus petit d'entre eux, leur lien avec les valeurs propres et les calculs qu'ils permettent.
+
+\subsection{Polynômes annulateurs}
+
+\subsubsection{Définition et exemples}
+
+% [R40]
+\begin{defn}{Polynôme annulateur (hors programme PTSI et PT)}{R40}
+Soient $u\in\mathcal{L}(E)$ et $P\in\K[X]$. On dit que $P$ est un \textbf{polynôme annulateur} de $u$ lorsque $P(u)=0_{\mathcal{L}(E)}$.
+
+De même, pour $A\in\mathcal{M}_n(\K)$, on dit que $P$ est un polynôme annulateur de $A$ lorsque $P(A)=0$.
+\end{defn}
+
+% [R41]
+Les homothéties, les projections et les symétries ont des polynômes annulateurs très simples.
+\renvoiexemple{R41}{homothétie, projection, symétrie}
+
+% [R42]
+\begin{prop}{Annulateur d'une matrice triangulaire (hors programme PTSI et PT)}{R42}
+Soit $A=(a_{ij})\in\mathcal{M}_n(\K)$ une matrice triangulaire. Alors le polynôme $\displaystyle\prod_{k=1}^{n}(X-a_{kk})$ est un polynôme annulateur de $A$.
+\end{prop}
+\principe{On traite une matrice triangulaire supérieure avec les sous-espaces $F_k=\mathrm{Vect}(e_1,\ldots,e_k)$ ; chaque facteur $A-a_{kk}I_n$ envoie $F_k$ dans $F_{k-1}$ ; on compose les facteurs ; le cas inférieur s'en déduit par transposition.}
+\renvoipreuve{R42}
+
+\subsubsection{Existence en dimension finie}
+
+% [R43]
+\begin{lemme}{Existence d'un annulateur non nul (hors programme PTSI et PT)}{R43}
+Soit $u\in\mathcal{L}(E)$. Si $E$ est de dimension finie, alors il existe $P\in\K[X]$ non nul tel que $P(u)=0_{\mathcal{L}(E)}$.
+\end{lemme}
+\principe{$\mathcal{L}(E)$ est de dimension $n^2$ ; la famille $(\mathrm{id}_E,u,\ldots,u^{n^2})$ est donc liée ; une relation de liaison fournit le polynôme.}
+\renvoipreuve{R43}
+
+% [R44]
+\begin{encadre}{Remarque}
+(Hors programme PTSI et PT.) En dimension $n$, il existe donc toujours un polynôme annulateur non nul de degré au plus $n^2$. On fera nettement mieux : voir le résultat~\ref{e:R86}.
+\end{encadre}
+
+\subsubsection{Multiples, pgcd et idéal annulateur}
+
+% [R45]
+\begin{prop}{Multiples d'un annulateur (hors programme PTSI et PT)}{R45}
+Soient $u\in\mathcal{L}(E)$ et $P\in\K[X]$ un polynôme annulateur de $u$. Alors, pour tout $Q\in\K[X]$, le polynôme $PQ$ annule $u$. En particulier, en dimension finie, $u$ possède une infinité de polynômes annulateurs.
+\end{prop}
+\principe{On écrit $(PQ)(u)=Q(u)\circ P(u)$ ; en dimension finie, on prend tous les multiples d'un annulateur non nul.}
+\renvoipreuve{R45}
+
+% [R46]
+\begin{prop}{Pgcd de deux annulateurs (hors programme PTSI et PT)}{R46}
+Soient $u\in\mathcal{L}(E)$ et $P,Q\in\K[X]$ deux polynômes annulateurs de $u$. Alors $\mathrm{pgcd}(P,Q)$ est un polynôme annulateur de $u$.
+\end{prop}
+\principe{Le théorème de Bézout écrit le pgcd sous la forme $AP+BQ$ ; on évalue en $u$.}
+\renvoipreuve{R46}
+
+% [R47]
+\begin{defn}{Idéal annulateur (hors programme PTSI et PT)}{R47}
+Soit $u\in\mathcal{L}(E)$. Le noyau du morphisme d'algèbres $P\mapsto P(u)$, de $\K[X]$ dans $\mathcal{L}(E)$, est un idéal de $\K[X]$. On l'appelle l'\textbf{idéal annulateur} de $u$ : ses éléments sont les polynômes annulateurs de $u$.
+
+Lorsque $u$ possède un polynôme minimal (résultat~\ref{e:R49}), cet idéal est engendré par lui.
+\end{defn}
+
+\subsection{Polynôme minimal}
+
+\subsubsection{Existence, unicité et divisibilité}
+
+% [R48]
+\begin{propriete}{Rappel : division euclidienne des polynômes}{R48}
+Soient $P,Q\in\K[X]$ avec $Q\neq0$. Alors il existe un unique couple $(B,R)$ de polynômes de $\K[X]$ tel que
+\[P=BQ+R\quad\text{et}\quad\deg R<\deg Q.\]
+Le polynôme $R$ peut être nul ; de plus, $R=0$ si, et seulement si, $Q$ divise $P$.
+\end{propriete}
+
+% [R49]
+\begin{thm}{Polynôme minimal (hors programme PTSI et PT)}{R49}
+Soient $E$ un espace vectoriel non nul de dimension finie et $u\in\mathcal{L}(E)$. Alors il existe un unique polynôme unitaire $\pi_u\in\K[X]$ qui annule $u$ et qui divise tous les polynômes annulateurs de $u$. C'est aussi l'unique polynôme unitaire de plus petit degré qui annule $u$. On l'appelle le \textbf{polynôme minimal} de $u$.
+
+De même, toute matrice $A\in\mathcal{M}_n(\K)$, avec $n\geqslant1$, possède un polynôme minimal, noté $\pi_A$.
+\end{thm}
+\principe{Parmi les annulateurs non nuls, on en prend un de degré minimal, qu'on rend unitaire ; la division euclidienne montre qu'il divise tous les annulateurs ; deux tels polynômes unitaires sont égaux.}
+\renvoipreuve{R49}
+
+% [R50]
+\begin{prop}{Caractérisation des annulateurs (hors programme PTSI et PT)}{R50}
+Soient $E$ un espace vectoriel non nul de dimension finie, $u\in\mathcal{L}(E)$ et $P\in\K[X]$. Alors
+\[P(u)=0\iff\pi_u\mid P\iff P\equiv0\ [\pi_u].\]
+\end{prop}
+\principe{Le sens direct vient de la définition de $\pi_u$ ; réciproquement, un multiple d'un annulateur est annulateur.}
+\renvoipreuve{R50}
+
+% [R51]
+\begin{encadre}{Mise en garde}
+(Hors programme PTSI et PT.) En dimension infinie, un endomorphisme n'admet pas toujours de polynôme minimal.
+\end{encadre}
+\renvoiexemple{R51}{la dérivation sur $\K[X]$}
+
+\subsubsection{Premiers calculs}
+
+% [R52]
+Les deux cas les plus simples sont l'identité et l'endomorphisme nul.
+\renvoiexemple{R52}{identité et matrice nulle}
+
+% [R53]
+Pour vérifier qu'un polynôme est le polynôme minimal, on montre qu'il annule la matrice et qu'aucun polynôme de degré plus petit ne le fait.
+\renvoiexemple{R53}{une matrice de taille $3$}
+
+% [R54]
+On peut aussi partir d'un annulateur et éliminer ses diviseurs.
+\renvoiexemple{R54}{la matrice remplie de $1$}
+
+% [R55]
+\begin{prop}{Polynômes minimaux classiques (hors programme PTSI et PT)}{R55}
+Soient $E$ un espace vectoriel non nul de dimension finie et $u\in\mathcal{L}(E)$.
+\begin{enumerate}
+\item Le polynôme $\pi_u$ est de degré $1$ si, et seulement si, $u$ est une homothétie ; si $u=\lambda\,\mathrm{id}_E$, alors $\pi_u=X-\lambda$.
+\item Si $u$ est une projection, alors $\pi_u=X$ lorsque $u=0$, $\pi_u=X-1$ lorsque $u=\mathrm{id}_E$, et $\pi_u=X^2-X$ sinon.
+\item Si $u$ est une symétrie, alors $\pi_u=X-1$ lorsque $u=\mathrm{id}_E$, $\pi_u=X+1$ lorsque $u=-\mathrm{id}_E$, et $\pi_u=X^2-1$ sinon.
+\item Si $u$ est nilpotent d'indice $p$ (le plus petit $p\in\N^*$ tel que $u^p=0$), alors $\pi_u=X^p$.
+\end{enumerate}
+\end{prop}
+\principe{On trouve un annulateur, puis on examine ses diviseurs unitaires.}
+\renvoipreuve{R55}
+
+% [R56]
+\begin{prop}{Polynôme minimal d'une matrice diagonale (hors programme PTSI et PT)}{R56}
+Soit $D\in\mathcal{M}_n(\K)$ une matrice diagonale et soient $\lambda_1,\ldots,\lambda_r$ ses coefficients diagonaux distincts (comptés sans multiplicité). Alors
+\[\pi_D=\prod_{i=1}^{r}(X-\lambda_i).\]
+\end{prop}
+\principe{$P(D)$ est diagonale de coefficients les images par $P$ des coefficients de $D$ ; donc $P$ annule $D$ si, et seulement si, chaque $\lambda_i$ est racine de $P$.}
+\renvoipreuve{R56}
+\renvoiexemple{R56}{une matrice diagonale de taille $3$}
+
+\subsubsection{Matrices semblables et endomorphisme induit}
+
+% [R57]
+\begin{prop}{Matrices semblables (hors programme PTSI et PT)}{R57}
+Deux matrices semblables de $\mathcal{M}_n(\K)$ ont le même polynôme minimal.
+\end{prop}
+\principe{Deux matrices semblables ont le même ensemble de polynômes annulateurs.}
+\renvoipreuve{R57}
+
+% [R58]
+Pour une matrice non diagonale, on peut découper en blocs.
+\renvoiexemple{R58}{une matrice triangulaire de taille $3$}
+
+% [R59]
+\begin{prop}{Matrice diagonale par blocs (hors programme PTSI et PT)}{R59}
+Soient $B_1,\ldots,B_r$ des matrices carrées à coefficients dans $\K$ et $B$ la matrice diagonale par blocs de blocs $B_1,\ldots,B_r$. Alors
+\[\pi_B=\mathrm{ppcm}(\pi_{B_1},\ldots,\pi_{B_r}).\]
+\end{prop}
+\principe{$P(B)$ est diagonale par blocs, de blocs $P(B_i)$ ; donc $P$ annule $B$ si, et seulement si, chaque $\pi_{B_i}$ divise $P$.}
+\renvoipreuve{R59}
+
+% [R60]
+\begin{prop}{Polynôme minimal d'un endomorphisme induit (hors programme PTSI et PT)}{R60}
+Soient $E$ un espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$, non réduit à $\{0_E\}$ et stable par $u$. Alors le polynôme minimal $\pi_{u_F}$ de l'endomorphisme induit divise $\pi_u$.
+\end{prop}
+\principe{Tout annulateur de $u$ annule $u_F$, en particulier $\pi_u$.}
+\renvoipreuve{R60}
+
+\subsubsection{Base et dimension de \texorpdfstring{$\K[u]$}{K[u]}}
+
+% [R61]
+\begin{prop}{Base de \texorpdfstring{$\K[u]$}{K[u]} (hors programme PTSI et PT)}{R61}
+Soient $E$ un espace vectoriel non nul de dimension finie, $u\in\mathcal{L}(E)$ et $d=\deg\pi_u$. Alors la famille $(u^k)_{0\leqslant k\leqslant d-1}$ est une base de $\K[u]$. En particulier, $\dim\K[u]=\deg\pi_u$.
+\end{prop}
+\principe{La division euclidienne par $\pi_u$ montre que la famille engendre $\K[u]$ ; la minimalité de $d$ montre qu'elle est libre.}
+\renvoipreuve{R61}
+
+\subsection{Polynômes annulateurs et valeurs propres}
+
+\subsubsection{Valeurs propres et racines d'un annulateur}
+
+% [R62]
+\begin{prop}{Action d'un polynôme sur un vecteur propre (hors programme PTSI et PT)}{R62}
+Soient $u\in\mathcal{L}(E)$, $P\in\K[X]$ et $\lambda\in\K$. Si $x\in E$ vérifie $u(x)=\lambda x$, alors $P(u)(x)=P(\lambda)x$.
+
+De même, soient $A\in\mathcal{M}_n(\K)$ et $Y\in\mathcal{M}_{n,1}(\K)$. Si $AY=\lambda Y$, alors $P(A)Y=P(\lambda)Y$.
+\end{prop}
+\principe{On montre que $u^k(x)=\lambda^kx$ pour tout $k\in\N$, puis on conclut par linéarité en $P$.}
+\renvoipreuve{R62}
+
+% [R63]
+\begin{propriete}{Valeurs propres de \texorpdfstring{$P(u)$}{P(u)} (hors programme PTSI et PT)}{R63}
+Soient $u\in\mathcal{L}(E)$ et $P\in\K[X]$. Si $\lambda$ est valeur propre de $u$, alors $P(\lambda)$ est valeur propre de $P(u)$.
+\end{propriete}
+\principe{Un vecteur propre de $u$ pour $\lambda$ est vecteur propre de $P(u)$ pour $P(\lambda)$.}
+\renvoipreuve{R63}
+
+% [R64]
+\begin{thm}{Valeurs propres et annulateurs (hors programme PTSI et PT)}{R64}
+Soient $u\in\mathcal{L}(E)$ et $P\in\K[X]$ un polynôme annulateur de $u$. Alors toute valeur propre de $u$ est racine de $P$ :
+\[\mathrm{Sp}(u)\subset\{\text{racines de }P\}.\]
+On a le même résultat pour une matrice $A\in\mathcal{M}_n(\K)$.
+\end{thm}
+\principe{On applique $P(u)$ à un vecteur propre $x$ : $0=P(\lambda)x$, avec $x\neq0$.}
+\renvoipreuve{R64}
+
+% [R65]
+\begin{encadre}{Mise en garde}
+(Hors programme PTSI et PT.) Toutes les valeurs propres de $u$ sont racines d'un polynôme annulateur $P$, mais certaines racines de $P$ peuvent ne pas être valeurs propres de $u$ : en général, l'ensemble des racines de $P$ n'est pas le spectre de $u$.
+\end{encadre}
+\renvoiexemple{R65}{$X^2-X$ et l'identité}
+
+% [R66]
+\renvoiexemple{R66}{racines en trop : $I_n$ et les symétries}
+
+% [R67]
+\renvoiexemple{R67}{$u^2=5u-6\,\mathrm{id}_E$}
+
+% [R68]
+\renvoiexemple{R68}{spectre d'un projecteur et d'une symétrie}
+
+% [R69]
+\renvoiexemple{R69}{une matrice de permutation circulaire}
+
+% [R70]
+\renvoimethode{R70}{chercher les valeurs propres avec un annulateur}
+
+\subsubsection{Racines du polynôme minimal}
+
+% [R71]
+\begin{thm}{Racines du polynôme minimal (hors programme PTSI et PT)}{R71}
+Soient $E$ un espace vectoriel et $u\in\mathcal{L}(E)$ un endomorphisme admettant un polynôme minimal $\pi_u$ (c'est le cas si $E$ est non nul de dimension finie). Alors les valeurs propres de $u$ sont exactement les racines de $\pi_u$ : pour tout $\lambda\in\K$,
+\[\lambda\in\mathrm{Sp}(u)\iff\pi_u(\lambda)=0.\]
+On a le même résultat pour une matrice $A\in\mathcal{M}_n(\K)$.
+\end{thm}
+\principe{Toute valeur propre est racine de l'annulateur $\pi_u$ ; réciproquement, si $\mu$ est racine, on écrit $\pi_u=(X-\mu)P$ et on prend $x$ tel que $P(u)(x)\neq0$.}
+\renvoipreuve{R71}
+
+\subsection{Calculs avec un polynôme annulateur}
+
+\subsubsection{Puissances}
+
+% [R72]
+\begin{encadre}{Remarque}
+(Hors programme PTSI et PT.) Il est très utile de connaître un polynôme annulateur non nul d'une matrice $A$. Cela permet de justifier l'utilisation d'un résultat du cours (par exemple, s'il est scindé, $A$ est trigonalisable), mais aussi de faciliter certains calculs : on peut par exemple s'en servir, pour une matrice $M\in\mathrm{GL}_n(\K)$, pour calculer les puissances successives et l'inverse.
+\end{encadre}
+
+% [R73]
+\renvoimethode{R73}{puissances par division euclidienne}
+
+% [R74]
+\renvoiexemple{R74}{puissances de la matrice remplie de $1$}
+
+% [R75]
+\renvoiexemple{R75}{puissances de $u$ si $u^2=5u-6\,\mathrm{id}_E$}
+
+\subsubsection{Inverse}
+
+% [R76]
+\renvoimethode{R76}{inverse à l'aide d'un annulateur}
+
+% [R77]
+\renvoiexemple{R77}{inverse de $u$ si $u^2=5u-6\,\mathrm{id}_E$}
+
+% [R78]
+\begin{prop}{L'inverse est un polynôme en \texorpdfstring{$A$}{A} (hors programme PTSI et PT)}{R78}
+Soit $A\in\mathrm{GL}_n(\K)$. Alors $A^{-1}\in\K[A]$ : il existe $T\in\K[X]$ tel que $A^{-1}=T(A)$.
+\end{prop}
+\principe{$A$ étant inversible, $0$ n'est pas racine de $\pi_A$ ; on isole $I_n$ dans $\pi_A(A)=0$ et on factorise par $A$.}
+\renvoipreuve{R78}

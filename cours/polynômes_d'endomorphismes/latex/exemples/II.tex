@@ -1,0 +1,105 @@
+\partieannexe{II}{Polynômes annulateurs et polynôme minimal}
+
+% [R41]
+\exemple{Homothétie, projection, symétrie (hors programme PTSI et PT)}{R41}
+\begin{itemize}
+\item Le polynôme $X-\lambda$ annule l'homothétie $\lambda\,\mathrm{id}_E$.
+\item Le polynôme $X^2-X$ annule toute projection vectorielle : si $p^2=p$, alors $X^2-X$ est un polynôme annulateur de $p$.
+\item Le polynôme $X^2-1$ annule toute symétrie vectorielle : si $s^2=\mathrm{id}_E$, alors $X^2-1$ est un polynôme annulateur de $s$.
+\end{itemize}
+
+% [R51]
+\exemple{La dérivation sur $\K[X]$ (hors programme PTSI et PT)}{R51}
+\etapeajoutee{} Ici $\K=\Q$, $\R$ ou $\C$. Soit $D:P\mapsto P'$, endomorphisme de $\K[X]$. Soit $Q=\sum_{k=0}^{m}a_kX^k$ avec $a_m\neq0$. Dans $Q(D)(X^m)=\sum_{k=0}^{m}a_kD^k(X^m)$, les termes d'indice $k<m$ sont de degré $m-k>0$ (ou nuls) et le terme d'indice $m$ vaut $a_m\,m!$. Le coefficient constant de $Q(D)(X^m)$ est donc $a_m\,m!\neq0$ : $Q(D)\neq0$. Aucun polynôme non nul n'annule $D$, qui n'a donc pas de polynôme minimal.
+
+% [R52]
+\exemple{Identité et matrice nulle (hors programme PTSI et PT)}{R52}
+Le polynôme minimal de la matrice identité $I_n$ est $X-1$ (quel que soit $n\geqslant1$). Le polynôme minimal de la matrice nulle est $X$.
+
+% [R53]
+\exemple{Un polynôme minimal égal à $X^2-X$ (hors programme PTSI et PT)}{R53}
+Soit
+\[A=\begin{pmatrix}0&-1&1\\1&2&-1\\1&1&0\end{pmatrix}\in\mathcal{M}_3(\R).\]
+Montrons que $\pi_A=X^2-X$.
+\begin{itemize}
+\item On vérifie que $A^2-A=0$ :
+\[A^2=\begin{pmatrix}0&-1&1\\1&2&-1\\1&1&0\end{pmatrix}=A,\]
+\etapeajoutee{} donc le polynôme $X^2-X$ annule $A$.
+\item On vérifie que $A-\lambda I_3$ n'est jamais la matrice nulle (quel que soit $\lambda\in\R$). Donc aucun polynôme de degré $1$ n'annule $A$.
+\item Le polynôme $X^2-X$ est donc le polynôme unitaire de plus petit degré annulant $A$.
+\end{itemize}
+Conclusion : $\pi_A=X^2-X$.
+
+% [R54]
+\exemple{La matrice de taille $3$ remplie de $1$ (hors programme PTSI et PT)}{R54}
+Soit $A$ la matrice de $\mathcal{M}_3(\K)$ dont tous les coefficients valent $1$. Par un calcul facile :
+\[A^2=\begin{pmatrix}3&3&3\\3&3&3\\3&3&3\end{pmatrix}=3A.\]
+Donc le polynôme minimal de $A$ divise $X^2-3X=X(X-3)$. Comme $A\neq0$ et $A\neq3I_3$, on en déduit que le polynôme minimal est $X^2-3X$.
+
+% [R56]
+\exemple{Une matrice diagonale (hors programme PTSI et PT)}{R56}
+Soit
+\[D=\begin{pmatrix}2&0&0\\0&2&0\\0&0&-5\end{pmatrix}.\]
+Les coefficients diagonaux sont $2$, $2$ et $-5$, donc $\mathrm{Sp}(D)=\{2,-5\}$. Le polynôme minimal est $\pi_D=(X-2)(X+5)$. Le polynôme caractéristique, quant à lui, est $\chi_D=(X-2)^2(X+5)$.
+
+% [R58]
+\exemple{Une matrice triangulaire de taille $3$ (hors programme PTSI et PT)}{R58}
+Soient $\alpha,\beta\in\C$ et
+\[T=\begin{pmatrix}\alpha&1&0\\0&\alpha&0\\0&0&\beta\end{pmatrix}.\]
+\etapeajoutee{} La matrice $T$ est diagonale par blocs, de blocs $B_1=\begin{pmatrix}\alpha&1\\0&\alpha\end{pmatrix}$ et $B_2=(\beta)$. On a $(B_1-\alpha I_2)^2=0$ et $B_1-\alpha I_2\neq0$, donc $\pi_{B_1}=(X-\alpha)^2$ ; de plus $\pi_{B_2}=X-\beta$. Par la proposition~\ref{e:R59}, $\pi_T=\mathrm{ppcm}\bigl((X-\alpha)^2,X-\beta\bigr)$, soit
+\[\pi_T=(X-\alpha)^2(X-\beta)\ \text{ si }\alpha\neq\beta,\qquad\pi_T=(X-\alpha)^2\ \text{ si }\alpha=\beta.\]
+
+% [R65]
+\exemple{Une racine qui n'est pas valeur propre (hors programme PTSI et PT)}{R65}
+Le polynôme $X^2-X=X(X-1)$ est un polynôme annulateur de tout projecteur, dont $\mathrm{id}_E$, alors que $0$ n'est pas valeur propre de l'identité.
+
+% [R66]
+\exemple{Plus de racines que de valeurs propres (hors programme PTSI et PT)}{R66}
+\begin{itemize}
+\item Le polynôme $X(X-1)(X-2)$ annule $I_n$, mais seul $1$ est valeur propre.
+\item Le polynôme $X^2-1$ annule toute symétrie vectorielle $s$, mais on peut avoir $\mathrm{Sp}(s)=\{1\}$ ou $\mathrm{Sp}(s)=\{-1\}$.
+\end{itemize}
+
+% [R67]
+\exemple{Valeurs propres quand $u^2=5u-6\,\mathrm{id}_E$ (hors programme PTSI et PT)}{R67}
+Supposons $u^2=5u-6\,\mathrm{id}_E$, et soient $\lambda$ une valeur propre de $u$ et $x$ un vecteur propre associé. Il vient
+\[u^2(x)-5u(x)+6x=(\lambda^2-5\lambda+6)x=0_E.\]
+Donc, $x$ étant non nul, $\lambda^2-5\lambda+6=(\lambda-3)(\lambda-2)=0$. Ainsi, $\mathrm{Sp}(u)\subset\{2,3\}$. Tous les cas de figure sont possibles : $\mathrm{Sp}(u)=\{2\}$, $\mathrm{Sp}(u)=\{3\}$ ou $\mathrm{Sp}(u)=\{2,3\}$.
+
+% [R68]
+\exemple{Spectre d'un projecteur et d'une symétrie (hors programme PTSI et PT)}{R68}
+Le spectre d'un projecteur $p$ est inclus dans $\{0,1\}$, puisque $p$ est annulé par le polynôme $X^2-X$. De même, une symétrie admet $X^2-1$ comme polynôme annulateur, donc son spectre est inclus dans $\{-1,1\}$.
+
+% [R69]
+\exemple{Une matrice de permutation circulaire (hors programme PTSI et PT)}{R69}
+La matrice
+\[A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\]
+vérifie $A^3=I_3$. En effet, son endomorphisme canoniquement associé permute circulairement les trois vecteurs de la base canonique de $\K^3$. Ainsi, ses valeurs propres sont racines du polynôme $X^3-1$. Donc
+\[\mathrm{Sp}_{\R}(A)\subset\{1\}\qquad\text{et}\qquad\mathrm{Sp}_{\C}(A)\subset\{1,j,j^2\}.\]
+Ce sont en fait des égalités, comme on le voit en exhibant des vecteurs propres associés. Dans le cas complexe :
+\[X_0=\begin{pmatrix}1\\1\\1\end{pmatrix}\in E_1(A),\quad X_1=\begin{pmatrix}1\\j^2\\j\end{pmatrix}\in E_j(A),\quad X_2=\begin{pmatrix}1\\j\\j^2\end{pmatrix}\in E_{j^2}(A).\]
+Et, $X_0$ étant réel, il convient pour le cas réel.
+
+% [R74]
+\exemple{Puissances de la matrice remplie de $1$ (hors programme PTSI et PT)}{R74}
+Soit $J=(1)_{1\leqslant i,j\leqslant n}\in\mathcal{M}_n(\K)$. Calculons les puissances successives de $J$.
+
+Un calcul facile montre que $J^2=nJ$. Le polynôme $P=X^2-nX$ annule $J$. Pour $k\in\N^*$, notons $Q_k$ et $R_k$ le quotient et le reste de la division euclidienne de $X^k$ par $P$. Alors $X^k=PQ_k+R_k$, donc $R_k(0)=0^k=0$ et $R_k(n)=n^k$. Comme $\deg R_k<\deg P=2$, il vient $R_k=n^{k-1}X$. Par conséquent,
+\[\forall k\in\N^*,\quad J^k=R_k(J)=n^{k-1}J.\]
+
+% [R75]
+\exemple{Puissances quand $u^2=5u-6\,\mathrm{id}_E$ (hors programme PTSI et PT)}{R75}
+Supposons $u^2=5u-6\,\mathrm{id}_E$. Alors $u^2\in\mathrm{Vect}(\mathrm{id}_E,u)$. On montre par récurrence que, pour tout $k\in\N$, $u^k\in\mathrm{Vect}(\mathrm{id}_E,u)$, et on peut même exprimer $u^k$ explicitement :
+\[u^k=(3^k-2^k)\,u+(3\times2^k-2\times3^k)\,\mathrm{id}_E.\]
+\etapeajoutee{} La formule est vraie pour $k=0$. Si elle est vraie au rang $k$, alors
+\[\begin{aligned}
+u^{k+1}&=(3^k-2^k)\,u^2+(3\times2^k-2\times3^k)\,u\\
+&=(3^k-2^k)(5u-6\,\mathrm{id}_E)+(3\times2^k-2\times3^k)\,u\\
+&=(3^{k+1}-2^{k+1})\,u+(3\times2^{k+1}-2\times3^{k+1})\,\mathrm{id}_E.
+\end{aligned}\]
+
+% [R77]
+\exemple{Inverse quand $u^2=5u-6\,\mathrm{id}_E$ (hors programme PTSI et PT)}{R77}
+Supposons $u^2=5u-6\,\mathrm{id}_E$. Alors
+\[-\frac16\,u\circ(u-5\,\mathrm{id}_E)=\mathrm{id}_E,\]
+donc $u$ est bijective et $u^{-1}=\dfrac16(5\,\mathrm{id}_E-u)$.

@@ -1,0 +1,31 @@
+\partieannexe{II}{Polynômes annulateurs et polynôme minimal}
+
+% [R70]
+\begin{methode}{Chercher les valeurs propres avec un polynôme annulateur (hors programme PTSI et PT)}{R70}
+\seraccrocheA{II.C.1}
+\Pour déterminer les valeurs propres d'un endomorphisme $u$, en dimension quelconque :
+\begin{itemize}
+\item on ne peut que revenir à la définition : $\lambda$ est une valeur propre de $u\in\mathcal{L}(E)$ si, et seulement si, il existe un vecteur non nul $x$ de $E$ tel que $u(x)=\lambda x$ ;
+\item si l'on dispose d'un polynôme annulateur de $u$, le champ des recherches est réduit à l'ensemble des racines de ce polynôme.
+\end{itemize}
+\end{methode}
+
+% [R73]
+\begin{methode}{Puissances d'une matrice à l'aide d'un annulateur (hors programme PTSI et PT)}{R73}
+\seraccrocheA{II.D.1}
+\Pour calculer $A^k$, avec $A\in\mathcal{M}_n(\K)$, lorsque l'on connaît un polynôme $P\in\K[X]$ non nul annulateur de $A$ :
+\begin{itemize}
+\item déterminer le reste $R_k$ de la division euclidienne de $X^k$ par $P$ ;
+\item utiliser le fait qu'alors $A^k=R_k(A)$.
+\end{itemize}
+\end{methode}
+
+% [R76]
+\begin{methode}{Inverse d'une matrice à l'aide d'un annulateur (hors programme PTSI et PT)}{R76}
+\seraccrocheA{II.D.2}
+\Pour étudier l'inversibilité d'une matrice carrée $A$ dont on dispose d'un polynôme annulateur $P$ non nul :
+\begin{itemize}
+\item si $0$ n'est pas racine de $P$, la relation $P(A)=0$ peut se mettre sous la forme $AA'=I_n$. Cela prouve que $A$ est inversible et fournit $A^{-1}=A'$ ;
+\item si $0$ est racine de $P$, la relation $P(A)=0$ peut se mettre sous la forme $AQ(A)=0$, où $Q=P/X$. Donc, si $Q(A)\neq0$, alors $A$, \og diviseur de zéro \fg{}, n'est pas inversible.
+\end{itemize}
+\end{methode}

@@ -1,0 +1,147 @@
+\partieannexe{II}{Polynômes annulateurs et polynôme minimal}
+
+% [R42]
+\preuve{Proposition~\ref{e:R42}}{R42}
+\etapeajoutee
+
+Supposons d'abord $A$ triangulaire supérieure. Notons $(e_1,\ldots,e_n)$ la base canonique de $\K^n$, $u$ l'endomorphisme de $\K^n$ canoniquement associé à $A$, $F_0=\{0\}$ et, pour tout $k\in\intn{1}{n}$, $F_k=\mathrm{Vect}(e_1,\ldots,e_k)$.
+
+Soit $k\in\intn{1}{n}$. Montrons que $(u-a_{kk}\mathrm{id})(F_k)\subset F_{k-1}$. Pour $j<k$, $u(e_j)\in F_j\subset F_{k-1}$ et $a_{kk}e_j\in F_{k-1}$, donc $u(e_j)-a_{kk}e_j\in F_{k-1}$. Pour $j=k$, $u(e_k)=\sum_{i=1}^{k}a_{ik}e_i$, donc $u(e_k)-a_{kk}e_k=\sum_{i=1}^{k-1}a_{ik}e_i\in F_{k-1}$.
+
+Posons $P=\prod_{k=1}^{n}(X-a_{kk})$. Les polynômes en $u$ commutent (résultat~\ref{e:R9}), donc $P(u)=(u-a_{11}\mathrm{id})\circ\cdots\circ(u-a_{nn}\mathrm{id})$. On applique d'abord $u-a_{nn}\mathrm{id}$, qui envoie $\K^n=F_n$ dans $F_{n-1}$, puis $u-a_{n-1,n-1}\mathrm{id}$, qui envoie $F_{n-1}$ dans $F_{n-2}$, et ainsi de suite jusqu'à $u-a_{11}\mathrm{id}$, qui envoie $F_1$ dans $F_0=\{0\}$. Donc $P(u)=0$, c'est-à-dire $P(A)=0$.
+
+Si $A$ est triangulaire inférieure, alors $A^\top$ est triangulaire supérieure, de même diagonale, donc $P(A^\top)=0$. Or $P(A^\top)=P(A)^\top$, donc $P(A)=0$.
+\finpreuve
+
+% [R43]
+\preuve{Lemme~\ref{e:R43}}{R43}
+Notons $n$ la dimension de $E$. L'espace $\mathcal{L}(E)$ étant de dimension $n^2$, la famille $(\mathrm{id}_E,u,\ldots,u^{n^2})$, qui comporte $n^2+1$ vecteurs, est nécessairement liée. Il existe donc $a_0,\ldots,a_{n^2}\in\K$ non tous nuls tels que
+\[a_0\,\mathrm{id}_E+\cdots+a_{n^2}u^{n^2}=0_{\mathcal{L}(E)}.\]
+Ainsi, le polynôme $a_0+\cdots+a_{n^2}X^{n^2}$ est non nul et annule $u$.
+\finpreuve
+
+% [R45]
+\preuve{Proposition~\ref{e:R45}}{R45}
+Si $P(u)=0_{\mathcal{L}(E)}$, alors, pour tout $Q\in\K[X]$,
+\[(PQ)(u)=Q(u)\circ P(u)=0_{\mathcal{L}(E)}.\]
+En dimension finie, il existe donc une infinité de polynômes annulateurs : on a au moins tous les multiples d'un polynôme annulateur non nul donné.
+\finpreuve
+
+% [R46]
+\preuve{Proposition~\ref{e:R46}}{R46}
+Posons $D=\mathrm{pgcd}(P,Q)$. Le théorème de Bézout pour les polynômes donne : il existe $A,B\in\K[X]$ tels que $D=AP+BQ$. Donc
+\[D(u)=A(u)\circ P(u)+B(u)\circ Q(u)=0_{\mathcal{L}(E)}.\]
+\finpreuve
+
+% [R49]
+\preuve{Théorème~\ref{e:R49}}{R49}
+Comme $E$ est de dimension finie, l'ensemble $\{\deg P\mid P\in\K[X]\text{ non nul et }P(u)=0_{\mathcal{L}(E)}\}$ est une partie non vide de $\N$ (lemme~\ref{e:R43}). Elle admet donc un plus petit élément, que l'on note $d$.
+
+Soit $\pi_u$ un polynôme annulateur de $u$ de degré $d$, que l'on suppose de plus unitaire. Soit $P$ un polynôme annulateur quelconque de $u$. Par division euclidienne, il existe $Q,R\in\K[X]$ tels que
+\[P=Q\,\pi_u+R\quad\text{avec}\quad\deg R<d.\]
+De plus, $R(u)=P(u)-Q(u)\circ\pi_u(u)=0_{\mathcal{L}(E)}$. Comme $R$ annule $u$ et est de degré strictement inférieur au degré minimal $d$, $R=0$. Ainsi $P=Q\,\pi_u$ : le polynôme $\pi_u$ divise tous les annulateurs de $u$.
+
+Unicité. \etapeajoutee{} Soit $\pi'$ un polynôme unitaire annulateur de $u$ qui divise tous les annulateurs de $u$, ou qui est de degré $d$. Dans le premier cas, $\pi'$ et $\pi_u$ se divisent l'un l'autre ; dans le second, $\pi_u$ divise $\pi'$ et les deux ont le même degré. Dans les deux cas, les deux polynômes étant unitaires, $\pi'=\pi_u$.
+
+Ce qui est vrai pour un endomorphisme en dimension finie reste vrai pour une matrice.
+\finpreuve
+
+% [R50]
+\preuve{Proposition~\ref{e:R50}}{R50}
+Si $P(u)=0$, alors $\pi_u$ divise $P$ (théorème~\ref{e:R49}). Réciproquement, si $P=B\,\pi_u$ avec $B\in\K[X]$, alors $P(u)=B(u)\circ\pi_u(u)=0$, car $\pi_u(u)=0$. Enfin, $\pi_u\mid P$ s'écrit aussi $P\equiv0\ [\pi_u]$.
+\finpreuve
+
+% [R55]
+\preuve{Proposition~\ref{e:R55}}{R55}
+\etapeajoutee
+
+Un polynôme constant non nul $c$ n'annule pas $u$, car $c\,\mathrm{id}_E\neq0$ ($E$ est non nul) : donc $\deg\pi_u\geqslant1$.
+\begin{enumerate}
+\item Si $\pi_u=X-\lambda$, alors $u-\lambda\,\mathrm{id}_E=0$, donc $u$ est une homothétie. Réciproquement, si $u=\lambda\,\mathrm{id}_E$, alors $X-\lambda$ annule $u$, donc $\pi_u$ divise $X-\lambda$ ; comme $\deg\pi_u\geqslant1$, $\pi_u=X-\lambda$.
+\item Si $u$ est une projection, $X^2-X=X(X-1)$ annule $u$, donc $\pi_u\in\{X,\ X-1,\ X^2-X\}$. Or $\pi_u=X$ si, et seulement si, $u=0$, et $\pi_u=X-1$ si, et seulement si, $u=\mathrm{id}_E$. Sinon, $\pi_u=X^2-X$.
+\item Si $u$ est une symétrie, $X^2-1=(X-1)(X+1)$ annule $u$, donc $\pi_u\in\{X-1,\ X+1,\ X^2-1\}$. Or $\pi_u=X-1$ si, et seulement si, $u=\mathrm{id}_E$, et $\pi_u=X+1$ si, et seulement si, $u=-\mathrm{id}_E$. Sinon, $\pi_u=X^2-1$.
+\item Le polynôme $X^p$ annule $u$, donc $\pi_u$ divise $X^p$ : $\pi_u=X^k$ avec $1\leqslant k\leqslant p$. Alors $u^k=0$, donc $k\geqslant p$ par définition de l'indice. Ainsi $\pi_u=X^p$.
+\end{enumerate}
+\finpreuve
+
+% [R56]
+\preuve{Proposition~\ref{e:R56}}{R56}
+\etapeajoutee
+
+Notons $\alpha_1,\ldots,\alpha_n$ les coefficients diagonaux de $D$. Pour tout $P\in\K[X]$, $P(D)$ est la matrice diagonale de coefficients $P(\alpha_1),\ldots,P(\alpha_n)$ (résultat~\ref{e:R11}). Donc $P(D)=0$ si, et seulement si, chaque $\lambda_i$ est racine de $P$, c'est-à-dire, les $\lambda_i$ étant distincts, si, et seulement si, $\prod_{i=1}^{r}(X-\lambda_i)$ divise $P$. Les annulateurs de $D$ sont donc les multiples de ce polynôme unitaire : c'est $\pi_D$.
+\finpreuve
+
+% [R57]
+\preuve{Proposition~\ref{e:R57}}{R57}
+Soient $A,B\in\mathcal{M}_n(\K)$ semblables : $B=S^{-1}AS$ avec $S\in\mathrm{GL}_n(\K)$. Pour tout $P\in\K[X]$, $P(B)=S^{-1}P(A)S$ (résultat~\ref{e:R13}). Donc $P(B)=0$ si, et seulement si, $P(A)=0$. Les matrices $A$ et $B$ ont le même ensemble de polynômes annulateurs, donc le même polynôme minimal.
+\finpreuve
+
+% [R59]
+\preuve{Proposition~\ref{e:R59}}{R59}
+\etapeajoutee
+
+Pour tout $P\in\K[X]$, $P(B)$ est la matrice diagonale par blocs de blocs $P(B_1),\ldots,P(B_r)$, car les puissances et les combinaisons linéaires se calculent bloc par bloc. Donc $P(B)=0$ si, et seulement si, pour tout $i\in\intn{1}{r}$, $P(B_i)=0$, c'est-à-dire $\pi_{B_i}$ divise $P$ ; c'est encore équivalent à : $\mathrm{ppcm}(\pi_{B_1},\ldots,\pi_{B_r})$ divise $P$. Les annulateurs de $B$ sont donc les multiples de ce ppcm, qui est unitaire : c'est $\pi_B$.
+\finpreuve
+
+% [R60]
+\preuve{Proposition~\ref{e:R60}}{R60}
+Les polynômes annulateurs de $u$ annulent $u_F$. En effet, si $P$ annule $u$, alors
+\[\forall x\in F,\quad P(u_F)(x)=P(u)(x)=0_E.\]
+Le polynôme $\pi_{u_F}$ divisant tous les polynômes annulateurs de $u_F$, il divise tous ceux de $u$, et en particulier $\pi_u$.
+\finpreuve
+
+% [R61]
+\preuve{Proposition~\ref{e:R61}}{R61}
+Notons $d=\deg\pi_u$ ; on a $d\geqslant1$. Montrons que la famille $(u^k)_{0\leqslant k\leqslant d-1}$ est génératrice de $\K[u]$, par double inclusion.
+
+$\supset$ On a $\underset{0\leqslant k\leqslant d-1}{\mathrm{Vect}}(u^k)\subset\underset{m\in\N}{\mathrm{Vect}}(u^m)=\K[u]$.
+
+$\subset$ Soit $P\in\K[X]$. Par division euclidienne, il existe $Q,R\in\K[X]$ tels que $P=Q\,\pi_u+R$ avec $\deg R<d$. Donc $P(u)=R(u)\in\underset{0\leqslant k\leqslant d-1}{\mathrm{Vect}}(u^k)$.
+
+La famille $(u^k)_{0\leqslant k\leqslant d-1}$ est libre : s'il existait $a_0,\ldots,a_{d-1}$ non tous nuls tels que $\sum_{k=0}^{d-1}a_ku^k=0_{\mathcal{L}(E)}$, il existerait un polynôme annulateur non nul de degré strictement inférieur à celui de $\pi_u$ : contradiction. C'est donc une base de $\K[u]$, d'où la dimension.
+\finpreuve
+
+% [R62]
+\preuve{Proposition~\ref{e:R62}}{R62}
+% [R62]
+\textbf{Première preuve.} Supposons $u(x)=\lambda x$. On établit par récurrence que
+\[\forall k\in\N,\quad u^k(x)=\lambda^kx.\qquad(\star)\]
+C'est vrai pour $k=0$ ; si $u^k(x)=\lambda^kx$, alors $u^{k+1}(x)=u(\lambda^kx)=\lambda^ku(x)=\lambda^{k+1}x$ \etapeajoutee. Les deux applications $P\mapsto P(u)(x)$ et $P\mapsto P(\lambda)x$ sont linéaires de $\K[X]$ dans $E$. La relation $(\star)$ montre qu'elles coïncident sur la base canonique de $\K[X]$, donc elles sont égales.
+
+Pour les matrices, la démonstration est similaire : si $AY=\lambda Y$, alors, pour tout $k\in\N$, $A^kY=\lambda^kY$ (par récurrence : $A^{k+1}Y=A(\lambda^kY)=\lambda^{k+1}Y$), et les applications linéaires $P\mapsto P(A)Y$ et $P\mapsto P(\lambda)Y$ coïncident sur la base canonique de $\K[X]$ \etapeajoutee.
+
+% [R62]
+\textbf{Deuxième preuve.} Soient $P=\sum_{k=0}^{+\infty}a_kX^k$ (les $a_k$ étant nuls à partir d'un certain rang) et $x$ tel que $u(x)=\lambda x$. Alors
+\[P(u)(x)=\sum_{k=0}^{+\infty}a_ku^k(x)=\Bigl(\sum_{k=0}^{+\infty}a_k\lambda^k\Bigr)x=P(\lambda)x.\]
+\finpreuve
+
+% [R63]
+\preuve{Propriété~\ref{e:R63}}{R63}
+Soient $\lambda$ une valeur propre de $u$ et $x$ un vecteur propre associé, de sorte que $u(x)=\lambda x$. Alors, pour tout $k\geqslant0$, $u^k(x)=\lambda^kx$, et plus généralement $P(u)(x)=P(\lambda)x$ (proposition~\ref{e:R62}). Comme $x\neq0$, $P(\lambda)$ est valeur propre de $P(u)$.
+\finpreuve
+
+% [R64]
+\preuve{Théorème~\ref{e:R64}}{R64}
+Soient $\lambda$ une valeur propre de $u$ et $x$ un vecteur propre associé, donc $x\neq0$. D'après la proposition~\ref{e:R62}, $P(\lambda)x=P(u)(x)=0$, donc $P(\lambda)=0$ puisque $x\neq0$. Il en va de même pour une matrice.
+\finpreuve
+
+% [R71]
+\preuve{Théorème~\ref{e:R71}}{R71}
+On sait, d'après le théorème~\ref{e:R64}, que toute valeur propre de $u$ est racine de $\pi_u$.
+
+Réciproquement, soit $\mu$ une racine de $\pi_u$. On peut écrire $\pi_u=(X-\mu)P$, avec $0\leqslant\deg P<\deg\pi_u$. Par minimalité de $\pi_u$, le polynôme $P$ n'est pas annulateur de $u$, donc $P(u)\neq0$ et il existe $x\in E$ tel que $y=P(u)(x)\neq0$. Alors
+\[u(y)-\mu y=(u-\mu\,\mathrm{id}_E)\bigl(P(u)(x)\bigr)=\pi_u(u)(x)=0,\]
+ce qui prouve que $\mu$ est valeur propre de $u$.
+\finpreuve
+
+% [R78]
+\preuve{Proposition~\ref{e:R78}}{R78}
+Notons $\pi_A=X^d+a_{d-1}X^{d-1}+\cdots+a_1X+a_0$, avec les $a_i\in\K$, le polynôme minimal de $A$. Comme $A\in\mathrm{GL}_n(\K)$, $0$ n'est pas valeur propre de $A$, et $a_0=\pi_A(0)$ est non nul (théorème~\ref{e:R71}). Or
+\[0=\pi_A(A)=A^d+a_{d-1}A^{d-1}+\cdots+a_1A+a_0I_n,\]
+donc
+\[\begin{aligned}
+I_n&=-\frac{1}{a_0}\bigl(A^d+a_{d-1}A^{d-1}+\cdots+a_1A\bigr)\\
+&=-\frac{1}{a_0}\bigl(A^{d-1}+a_{d-1}A^{d-2}+\cdots+a_1I_n\bigr)A.
+\end{aligned}\]
+Ainsi, le polynôme $T=-\dfrac{1}{a_0}\bigl(X^{d-1}+a_{d-1}X^{d-2}+\cdots+a_1\bigr)$ vérifie $A^{-1}=T(A)$.
+\finpreuve
