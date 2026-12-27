@@ -1,5 +1,6 @@
-Notions : 149 ; traitées : 0 ; hors programme : 119 ; figures : 0
-BLOQUANT : NOTIONS MANQUANTES : toutes (rien n'est encore rédigé)
-BLOQUANT : cours/polynômes_d'endomorphismes/latex/attendus.tex est vide
+Notions : 149 ; traitées : 149 ; hors programme : 119 ; figures : 0
+Avis : cours/polynômes_d'endomorphismes/latex/corps/IV.tex:54 formule dans un titre sans \texorpdfstring
+Avis : cours/polynômes_d'endomorphismes/latex/corps/IV.tex:160 formule dans un titre sans \texorpdfstring
+Avis : cours/polynômes_d'endomorphismes/latex/corps/V.tex:74 formule dans un titre sans \texorpdfstring
 Avis : 1 question(s) pour l'utilisatrice, en tête du bilan
-RÉSULTAT : À CORRIGER
+RÉSULTAT : OK
