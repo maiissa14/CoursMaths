@@ -1,0 +1,166 @@
+\partieannexe{IV}{Polynôme caractéristique}
+
+% [R149]
+\exemple{Deux matrices non semblables}{R149}
+Les matrices $I_2$ et $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont le même polynôme caractéristique $(X-1)^2$. Elles ne sont pourtant pas semblables, car la seule matrice semblable à $I_2$ est $I_2$ (résultat~\ref{e:R22}). \etapeajoutee
+
+% [R159]
+\exemple{Sous-espace stable de dimension 1 ou 2}{R159}
+Soit $A\in\mathcal M_n(\R)$, avec $n\geq1$. Alors $A$ possède un sous-espace stable de dimension $1$ ou $2$.
+
+En effet, considérons $A$ comme une matrice de $\mathcal M_n(\C)$. Alors $A$ possède une valeur propre $\lambda=a+\mathrm ib\in\C$ ($a$, $b$ réels) et un vecteur propre associé $Z=X+\mathrm iY\in\C^n\setminus\{0\}$, où $X,Y\in\R^n$. Alors
+\[
+\begin{aligned}
+AZ=\lambda Z&\implies A(X+\mathrm iY)=(a+\mathrm ib)(X+\mathrm iY)\\
+&\implies AX+\mathrm iAY=(aX-bY)+\mathrm i(bX+aY)\\
+&\implies\begin{cases}AX=aX-bY\\AY=bX+aY.\end{cases}
+\end{aligned}
+\]
+En particulier, $AX$ et $AY$ appartiennent à $\operatorname{Vect}(X,Y)$, donc le sous-espace (réel) $\operatorname{Vect}(X,Y)$ est stable par $A$. Or $X$ ou $Y$ n'est pas nul, donc $\operatorname{Vect}(X,Y)$ est de dimension $1$ ou $2$.
+
+% [R161]
+\exemple{Matrice diagonale}{R161}
+Soit
+\[
+D=\begin{pmatrix}\lambda_1&0&\cdots&0\\ 0&\lambda_2&\ddots&\vdots\\ \vdots&\ddots&\ddots&0\\ 0&\cdots&0&\lambda_n\end{pmatrix}.
+\]
+Alors $\chi_D(X)=(X-\lambda_1)\cdots(X-\lambda_n)$. Les $\lambda_i$ sont donc les racines de $\chi_D$, et aussi les valeurs propres de $D$.
+
+% [R168]
+\exemple{Matrice de permutation circulaire}{R168}
+Soit
+\[
+A=\begin{pmatrix}0&\cdots&\cdots&0&1\\ 1&\ddots&&\vdots&0\\ 0&\ddots&\ddots&\vdots&\vdots\\ \vdots&\ddots&\ddots&0&\vdots\\ 0&\cdots&0&1&0\end{pmatrix}\in\mathcal M_n(\C).
+\]
+C'est une matrice compagnon (théorème~\ref{e:R165}), donc $\chi_A(X)=X^n-1$. Les valeurs propres de $A$ sont donc les racines $n$-ièmes de l'unité.
+
+% [R171]
+\exemple{Matrice en équerre}{R171}
+Soient $n\geq2$, $\alpha_1,\dots,\alpha_{n-1}\in\K$ et
+\[
+A=\left(\begin{array}{ccc|c}&&&\alpha_1\\&0&&\vdots\\&&&\alpha_{n-1}\\ \hline\alpha_1&\cdots&\alpha_{n-1}&0\end{array}\right).
+\]
+Cette matrice est de rang au plus $2$, donc son polynôme caractéristique est de la forme $\chi_A=X^{n-2}(X^2+aX+b)$ (propriété~\ref{e:R170}). Comme la trace de $A$ est nulle, on en déduit $a=0$, mais la valeur de $b$ n'est pas facile à trouver de cette façon. Nous allons donc procéder autrement.
+
+Supposons les $\alpha_i$ non tous nuls (sinon, $A=0$ et $\chi_A=X^n$). Notons $(e_1,\dots,e_n)$ la base canonique de $\K^n$ et $u$ l'endomorphisme canoniquement associé à $A$. Une base de l'image de $u$ est donnée par les vecteurs $e_n$ et $e_0=u(e_n)=\displaystyle\sum_{i=1}^{n-1}\alpha_ie_i$. Complétons $(e_n,e_0)$ en une base $\mathcal B$ de $\K^n$. On a
+\[
+u(e_0)=\sum_{i=1}^{n-1}\alpha_iu(e_i)=\sum_{i=1}^{n-1}\alpha_i^2\,e_n,
+\]
+donc, en posant $\beta=\displaystyle\sum_{i=1}^{n-1}\alpha_i^2$, la matrice de $u$ dans $\mathcal B$ est de la forme
+\[
+M=\left(\begin{array}{cc|c}0&\beta&*\\1&0&\\ \hline&0&0\end{array}\right).
+\]
+On a donc $\chi_A=\chi_u=\chi_M=X^{n-2}(X^2-\beta)$.
+
+% [R172]
+\exemple{Un endomorphisme de $\R^3$}{R172}
+Soit $u:\R^3\to\R^3$, $(x,y,z)\mapsto(2x,\;x+3y+z,\;2x+8y+z)$. Calculons le polynôme caractéristique de $u$, puis ses valeurs propres.
+
+La matrice de $u$ dans la base canonique de $\R^3$ est $M=\begin{pmatrix}2&0&0\\1&3&1\\2&8&1\end{pmatrix}$, et
+\[
+XI_3-M=\begin{pmatrix}X-2&0&0\\-1&X-3&-1\\-2&-8&X-1\end{pmatrix}.
+\]
+Donc
+\[
+\begin{aligned}
+\chi_u(X)=\det(XI_3-M)&=(X-2)\begin{vmatrix}X-3&-1\\-8&X-1\end{vmatrix}\\
+&=(X-2)\bigl[(X-1)(X-3)-8\bigr]=(X-2)(X^2-4X-5)\\
+&=(X-2)(X-5)(X+1).
+\end{aligned}
+\]
+Donc $\operatorname{Sp}(u)=\{-1,2,5\}$ : ce sont trois racines simples, $m(-1)=m(2)=m(5)=1$.
+
+% [R173]
+\exemple{Spectre réel et spectre complexe}{R173}
+Soit $v:\R^3\to\R^3$, $(x,y,z)\mapsto(-y+z,\;x-z,\;z)$. Sa matrice dans la base canonique est $M=\begin{pmatrix}0&-1&1\\1&0&-1\\0&0&1\end{pmatrix}$, et
+\[
+XI_3-M=\begin{pmatrix}X&1&-1\\-1&X&1\\0&0&X-1\end{pmatrix}.
+\]
+Donc
+\[
+\chi_v(X)=\det(XI_3-M)=(X-1)\begin{vmatrix}X&1\\-1&X\end{vmatrix}=(X-1)(X^2+1)=(X-1)(X+\mathrm i)(X-\mathrm i).
+\]
+Sur $\R$, $\operatorname{Sp}(v)=\{1\}$, et $1$ est une racine simple. Sur $\C$, le spectre de $M$ est $\operatorname{Sp}_{\C}(M)=\{1,\mathrm i,-\mathrm i\}$.
+
+% [R174]
+\exemple{Éléments propres d'un endomorphisme de $\R^3$}{R174}
+Soit $u$ défini sur $\R^3$ par $u(x,y,z)=(2y-z,\;3x-2y,\;-2x+2y+z)$. Déterminons ses éléments propres. La matrice de $u$ dans la base canonique est $M=\begin{pmatrix}0&2&-1\\3&-2&0\\-2&2&1\end{pmatrix}$.
+
+Calculons $\chi_M$. L'opération $C_1\leftarrow C_1+C_2+C_3$ fait apparaître le facteur $X-1$, puis on effectue $L_2\leftarrow L_2-L_1$ et $L_3\leftarrow L_3-L_1$ :
+\[
+\begin{aligned}
+\chi_M(X)&=\begin{vmatrix}X&-2&1\\-3&X+2&0\\2&-2&X-1\end{vmatrix}=(X-1)\begin{vmatrix}1&-2&1\\1&X+2&0\\1&-2&X-1\end{vmatrix}\\
+&=(X-1)\begin{vmatrix}1&-2&1\\0&X+4&-1\\0&0&X-2\end{vmatrix}=(X-1)(X-2)(X+4).
+\end{aligned}
+\]
+\etapeajoutee\ Donc $\operatorname{Sp}(M)=\{1,2,-4\}$.
+
+On résout $MX=\lambda X$ pour chacune des valeurs propres, avec $X=(x,y,z)$ :
+\begin{itemize}
+\item $\lambda=1$ : $-x+2y-z=0$, $3x-3y=0$, $-2x+2y=0$, soit $x=y=z$ ;
+\item $\lambda=2$ : $-2x+2y-z=0$, $3x-4y=0$, soit $x=\frac43y$ et $z=-\frac23y$ ;
+\item $\lambda=-4$ : $4x+2y-z=0$, $3x+2y=0$, $-2x+2y+5z=0$, soit $y=-\frac32x$ et $z=x$.
+\end{itemize}
+\etapeajoutee\ Ainsi $E_1=\operatorname{Vect}((1,1,1))$, $E_2=\operatorname{Vect}((4,3,-2))$ et $E_{-4}=\operatorname{Vect}((2,-3,2))$. Les sous-espaces propres sont des droites vectorielles.
+
+On obtient par concaténation une base de $\R^3$. La matrice de $u$ dans cette base est $\operatorname{diag}(1,2,-4)$. \etapeajoutee
+
+% [R175]
+\exemple{Spectre d'une matrice $3\times3$ en factorisant}{R175}
+Déterminons le spectre de $A=\begin{pmatrix}3&5&-6\\4&7&-9\\3&6&-7\end{pmatrix}$.
+
+Commençons par remarquer que $A\begin{pmatrix}1\\1\\1\end{pmatrix}=2\begin{pmatrix}1\\1\\1\end{pmatrix}$, ce qui montre que $2$ est valeur propre et que la somme des colonnes de $A-2I_3$ est nulle. Cela incite, dans le calcul du polynôme caractéristique, à ajouter à une colonne la somme des autres.
+
+Soit $\lambda\in\C$. Ajoutons à la dernière colonne de $A-\lambda I_3$ la somme des deux autres, pour pouvoir factoriser par $2-\lambda$ :
+\[
+\det(A-\lambda I_3)=\begin{vmatrix}3-\lambda&5&2-\lambda\\4&7-\lambda&2-\lambda\\3&6&2-\lambda\end{vmatrix}=(2-\lambda)\begin{vmatrix}3-\lambda&5&1\\4&7-\lambda&1\\3&6&1\end{vmatrix}.
+\]
+Les opérations élémentaires $L_1\leftarrow L_1-L_3$ et $L_2\leftarrow L_2-L_3$ donnent ensuite
+\[
+\det(A-\lambda I_3)=(2-\lambda)\begin{vmatrix}-\lambda&-1&0\\1&1-\lambda&0\\3&6&1\end{vmatrix}=(2-\lambda)\begin{vmatrix}-\lambda&-1\\1&1-\lambda\end{vmatrix}=(2-\lambda)(\lambda^2-\lambda+1).
+\]
+On a donc $\operatorname{Sp}_{\C}(A)=\{2,-\mathrm j,-\mathrm j^2\}$ et $\operatorname{Sp}_{\R}(A)=\{2\}$, où $\mathrm j=\mathrm e^{2\mathrm i\pi/3}$.
+
+% [R176]
+\exemple{Rotation du plan}{R176}
+Soit $\theta\in\R$ et $A=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$, matrice dans la base canonique de la rotation d'angle $\theta$ du plan euclidien $\R^2$. Alors
+\[
+\chi_A(X)=\begin{vmatrix}X-\cos\theta&\sin\theta\\-\sin\theta&X-\cos\theta\end{vmatrix}=X^2-2X\cos\theta+1=(X-\mathrm e^{\mathrm i\theta})(X-\mathrm e^{-\mathrm i\theta}).
+\]
+Sur $\C$, les valeurs propres sont $\mathrm e^{\mathrm i\theta}$ et $\mathrm e^{-\mathrm i\theta}$.
+
+Si $\theta\not\equiv0\ [\pi]$, ces racines sont non réelles : $\chi_A$ n'est pas scindé sur $\R$, et la rotation n'a ni valeur propre ni vecteur propre réel (elle ne stabilise aucune droite).
+
+Si $\theta\equiv0\ [\pi]$, alors $A=(\cos\theta)I_2$ avec $\cos\theta=\pm1$ : $\operatorname{Sp}_{\R}(A)=\{\cos\theta\}$ et tout vecteur non nul est vecteur propre. \etapeajoutee
+
+% [R177]
+\exemple{Éléments propres de $M\mapsto TM$}{R177}
+Soit $T=\begin{pmatrix}1&3\\0&2\end{pmatrix}$. Déterminons les éléments propres de l'endomorphisme $u$ de $\mathcal M_2(\R)$ défini par $u(M)=TM$ pour tout $M\in\mathcal M_2(\R)$.
+
+Notons $\mathcal B=(E_{11},E_{12},E_{21},E_{22})$ la base canonique de $\mathcal M_2(\R)$. On a
+\[
+\begin{aligned}
+u(E_{11})&=E_{11},&u(E_{21})&=\begin{pmatrix}3&0\\2&0\end{pmatrix}=3E_{11}+2E_{21},\\
+u(E_{12})&=E_{12},&u(E_{22})&=\begin{pmatrix}0&3\\0&2\end{pmatrix}=3E_{12}+2E_{22}.
+\end{aligned}
+\]
+On en déduit que la matrice de $u$ dans $\mathcal B$ est
+\[
+A=\begin{pmatrix}1&0&3&0\\0&1&0&3\\0&0&2&0\\0&0&0&2\end{pmatrix}.
+\]
+Puisque $A$ est triangulaire, on a $\chi_u(X)=(X-1)^2(X-2)^2$. Les valeurs propres de $u$ sont $1$ et $2$.
+
+\textit{Base de $E_1(u)$.} La matrice
+\[
+A-I_4=\begin{pmatrix}0&0&3&0\\0&0&0&3\\0&0&1&0\\0&0&0&1\end{pmatrix}
+\]
+est de rang $2$, donc d'après le théorème du rang, $E_1(A)=\operatorname{Ker}(A-I_4)$ est de dimension $2$. Or $E_{11}$ et $E_{12}$ sont des vecteurs propres de $u$ associés à la valeur propre $1$ ; la famille $(E_{11},E_{12})$ étant libre, c'est une base de $E_1(u)$ : $E_1(u)=\operatorname{Vect}(E_{11},E_{12})$.
+
+\textit{Base de $E_2(u)$.} On a
+\[
+(A-2I_4)\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=0\iff\begin{pmatrix}-1&0&3&0\\0&-1&0&3\\0&0&0&0\\0&0&0&0\end{pmatrix}\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=0\iff\begin{cases}-x+3z=0\\-y+3t=0.\end{cases}
+\]
+On en déduit que $E_2(A)$ est de dimension $2$. De plus, en posant $X_1=\begin{pmatrix}3\\0\\1\\0\end{pmatrix}$ et $X_2=\begin{pmatrix}0\\3\\0\\1\end{pmatrix}$, on définit une famille libre, donc une base, de $E_2(A)$. Ainsi
+\[
+E_2(u)=\operatorname{Vect}(3E_{11}+E_{21},\,3E_{12}+E_{22})=\operatorname{Vect}\left(\begin{pmatrix}3&0\\1&0\end{pmatrix},\begin{pmatrix}0&3\\0&1\end{pmatrix}\right).
+\]

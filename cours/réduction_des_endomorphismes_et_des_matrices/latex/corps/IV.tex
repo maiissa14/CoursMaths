@@ -1,0 +1,296 @@
+\section{Polynôme caractéristique}
+
+Le polynôme caractéristique ramène la recherche des valeurs propres en dimension finie à celle des racines d'un polynôme.
+
+\subsection{Définition et premières propriétés}
+
+\subsubsection{Polynôme caractéristique d'une matrice}
+
+% [R135]
+\begin{defn}{Polynôme caractéristique d'une matrice}{R135}
+Soit $A\in\mathcal M_n(\K)$. On appelle \textbf{polynôme caractéristique} de $A$, et l'on note $\chi_A$, l'unique polynôme de $\K[X]$ tel que
+\[
+\forall\lambda\in\K,\qquad\chi_A(\lambda)=\det(\lambda I_n-A).
+\]
+On écrit $\chi_A(X)=\det(XI_n-A)$.
+\end{defn}
+
+% [R136]
+\begin{propriete}{Le déterminant de $XI_n-A$ est un polynôme}{R136}
+Soit $A\in\mathcal M_n(\K)$. La fonction $\lambda\mapsto\det(\lambda I_n-A)$ est polynomiale sur $\K$ : $\det(XI_n-A)\in\K[X]$.
+\end{propriete}
+\principe{Le déterminant est une fonction polynomiale des coefficients de la matrice, et les coefficients de $\lambda I_n-A$ sont polynomiaux en $\lambda$.}
+\renvoipreuve{R136}
+
+% [R137]
+\begin{encadre}{Remarque}
+Un tel polynôme est bien unique. En effet, $\K$ étant un sous-corps de $\C$, il contient $\Q$, qui est infini, et donc deux polynômes ayant la même fonction polynomiale associée sont égaux.
+\end{encadre}
+
+% [R138]
+\begin{encadre}{Notation}
+Par abus, on note $\chi_A(X)=\det(XI_n-A)$, que l'on peut considérer comme le déterminant d'une matrice à coefficients dans le corps $\K(X)$ des fractions rationnelles : la théorie du déterminant exposée sur le corps $\K$ reste valable dans $\K(X)$. Il s'agit d'un léger abus dans le cadre du programme, qui ne définit le déterminant que pour les matrices à coefficients dans un sous-corps de $\C$.
+\end{encadre}
+
+% [R139]
+\begin{encadre}{Vocabulaire}
+Certains auteurs définissent le polynôme caractéristique par $\det(A-XI_n)$. On passe d'une convention à l'autre par la relation
+\[
+\forall\lambda\in\K,\qquad\det(A-\lambda I_n)=(-1)^n\det(\lambda I_n-A)=(-1)^n\chi_A(\lambda).
+\]
+Dans les calculs, il est parfois plus intéressant de calculer $\det(A-\lambda I_n)=(-1)^n\chi_A(\lambda)$ plutôt que $\det(\lambda I_n-A)=\chi_A(\lambda)$.
+\end{encadre}
+
+% [R140]
+\begin{encadre}{Remarque}
+Si $A\in\mathcal M_n(\R)$, son polynôme caractéristique $\chi_A$ est le même, que l'on considère $A$ comme une matrice réelle ou comme une matrice complexe.
+\end{encadre}
+
+\subsubsection{Polynôme caractéristique d'un endomorphisme}
+
+% [R141]
+\begin{defn}{Polynôme caractéristique d'un endomorphisme}{R141}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$ et $u\in\mathcal L(E)$. On appelle \textbf{polynôme caractéristique} de $u$, et l'on note $\chi_u$, l'unique polynôme vérifiant
+\[
+\forall\lambda\in\K,\qquad\chi_u(\lambda)=\det(\lambda\operatorname{id}_E-u).
+\]
+C'est le polynôme caractéristique de la matrice $A=\operatorname{Mat}_{\mathcal B}(u)$ dans n'importe quelle base $\mathcal B$ de $E$ : $\chi_u(X)=\det(X\operatorname{id}_E-u)=\det(XI_n-A)$. Il ne dépend pas de la base $\mathcal B$ (en pratique, on choisit souvent la base canonique).
+
+En particulier, si $u$ est l'endomorphisme canoniquement associé à la matrice $A$, alors $\chi_u=\chi_A$.
+\end{defn}
+\principe{Deux matrices de $u$ dans deux bases de $E$ sont semblables, et des matrices semblables ont le même déterminant de $XI_n-A$.}
+\renvoipreuve{R141}
+
+% [R142]
+\begin{encadre}{Mise en garde}
+La notion de polynôme caractéristique d'un endomorphisme n'a aucun sens si $E$ n'est pas de dimension finie.
+\end{encadre}
+
+\subsubsection{Coefficients}
+
+% [R143,R144]
+\begin{thm}{Degré, trace et déterminant}{R143}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$, $u\in\mathcal L(E)$ et $A\in\mathcal M_n(\K)$ la matrice de $u$ dans une base de $E$. Le polynôme $\chi_u=\chi_A$ est unitaire, de degré $n$, et
+\[
+\chi_A(X)=X^n-(\operatorname{tr}A)X^{n-1}+\dots+(-1)^n\det A,
+\]
+c'est-à-dire $\chi_u(X)=X^n-(\operatorname{tr}u)X^{n-1}+\dots+(-1)^n\det u$.
+\end{thm}
+\principe{On développe le déterminant. Seul le produit des coefficients diagonaux $(X-a_{1,1})\cdots(X-a_{n,n})$ donne des termes de degré $n$ et $n-1$. Le terme constant est $\chi_A(0)=\det(-A)$.}
+\renvoipreuve{R143}
+
+% [R145]
+\begin{propriete}{Cas de la dimension 2}{R145}
+Si $A\in\mathcal M_2(\K)$, alors $\chi_A=X^2-(\operatorname{tr}A)X+\det A$. De même, si $\dim E=2$ et $u\in\mathcal L(E)$, alors $\chi_u=X^2-(\operatorname{tr}u)X+\det u$.
+\end{propriete}
+\renvoipreuve{R145}
+
+% [R146]
+\begin{encadre}{Remarque}
+Lorsque $n\geq3$, les autres coefficients du polynôme caractéristique n'ont pas été explicités, car ils n'ont pas d'expression aussi simple.
+
+Par convention, un déterminant de taille nulle est égal à $1$. Pour $n=0$, on a donc $\chi_A=1$, et il s'agit bien d'un polynôme unitaire de degré $0$.
+\end{encadre}
+
+\subsubsection{Matrices semblables, transposée et produit}
+
+% [R147]
+\begin{prop}{Matrices semblables}{R147}
+Deux matrices semblables de $\mathcal M_n(\K)$ ont le même polynôme caractéristique.
+\end{prop}
+\principe{Si $B=P^{-1}AP$, alors $XI_n-B=P^{-1}(XI_n-A)P$, et l'on prend le déterminant.}
+\renvoipreuve{R147}
+
+% [R148]
+\begin{corol}{Invariants de similitude}{R148}
+Deux matrices semblables ont les mêmes valeurs propres avec les mêmes multiplicités, et par conséquent le même spectre, la même trace et le même déterminant.
+\end{corol}
+
+% [R149]
+\begin{encadre}{Mise en garde}
+Deux matrices ayant le même polynôme caractéristique ne sont pas nécessairement semblables.
+\end{encadre}
+\renvoiexemple{R149}{deux matrices non semblables}
+
+% [R150]
+\begin{propriete}{Polynôme caractéristique de la transposée}{R150}
+Pour toute matrice $A\in\mathcal M_n(\K)$, $\chi_{A^{\mathsf T}}=\chi_A$.
+\end{propriete}
+\renvoipreuve{R150}
+
+% [R151]
+\begin{corol}{Spectre de la transposée}{R151}
+Pour toute matrice $A\in\mathcal M_n(\K)$, $\operatorname{Sp}(A^{\mathsf T})=\operatorname{Sp}(A)$.
+\end{corol}
+\renvoipreuve{R151}
+
+% [R152]
+\begin{propriete}{Polynômes caractéristiques de $AB$ et $BA$}{R152}
+Pour toutes matrices $A,B\in\mathcal M_n(\K)$, $\chi_{AB}=\chi_{BA}$.
+\end{propriete}
+\principe{Si $A$ est inversible, $AB$ et $BA$ sont semblables. Sinon, on remplace $A$ par $A-tI_n$, inversible pour une infinité de $t$, puis on conclut par un argument polynomial en $t$.}
+\renvoipreuve{R152}
+
+\subsection{Polynôme caractéristique et valeurs propres}
+
+\subsubsection{Racines du polynôme caractéristique}
+
+% [R153]
+\begin{thm}{Valeurs propres et racines du polynôme caractéristique}{R153}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$, $u\in\mathcal L(E)$ et $\lambda\in\K$. Alors
+\[
+\lambda\in\operatorname{Sp}(u)\iff\chi_u(\lambda)=0.
+\]
+De même, pour $A\in\mathcal M_n(\K)$, $\lambda$ est une valeur propre de $A$ si et seulement si $\lambda$ est racine de $\chi_A$.
+
+On appelle \textbf{multiplicité} d'une valeur propre $\lambda$ sa multiplicité comme racine du polynôme caractéristique.
+\end{thm}
+\principe{$\lambda$ est valeur propre si et seulement si $u-\lambda\operatorname{id}_E$ n'est pas injectif, donc pas bijectif (dimension finie), c'est-à-dire si et seulement si $\det(\lambda\operatorname{id}_E-u)=0$.}
+\renvoipreuve{R153}
+% [R154]
+\renvoimethode{R154}{trouver les éléments propres en dimension finie}
+
+\subsubsection{Existence et nombre de valeurs propres}
+
+% [R155]
+\begin{corol}{Au plus $n$ valeurs propres}{R155}
+Un endomorphisme d'un $\K$-espace vectoriel de dimension finie $n$ admet au plus $n$ valeurs propres distinctes. De même, une matrice de $\mathcal M_n(\K)$ admet au plus $n$ valeurs propres distinctes.
+\end{corol}
+\renvoipreuve{R155}
+
+% [R156]
+\begin{thm}{Existence d'une valeur propre sur \texorpdfstring{$\C$}{C}}{R156}
+Soient $E$ un $\C$-espace vectoriel de dimension finie non nulle et $u\in\mathcal L(E)$. Alors $\operatorname{Sp}(u)\neq\emptyset$. De même, toute matrice $A\in\mathcal M_n(\C)$, avec $n\geq1$, admet au moins une valeur propre.
+\end{thm}
+\principe{Le polynôme caractéristique est un polynôme complexe non constant : il admet une racine d'après le théorème de d'Alembert-Gauss.}
+\renvoipreuve{R156}
+
+% [R157]
+\begin{encadre}{Mise en garde}
+En dimension infinie, un endomorphisme d'un $\C$-espace vectoriel n'admet pas nécessairement de valeur propre.
+\end{encadre}
+
+% [R158]
+\begin{propriete}{Cas réel en dimension impaire}{R158}
+Soit $n$ un entier impair. Tout endomorphisme d'un $\R$-espace vectoriel de dimension $n$ admet au moins une valeur propre réelle. De même, toute matrice $A\in\mathcal M_n(\R)$ admet au moins une valeur propre réelle.
+\end{propriete}
+\principe{Le polynôme caractéristique est réel et de degré impair : on applique le théorème des valeurs intermédiaires.}
+\renvoipreuve{R158}
+
+% [R159]
+\renvoiexemple{R159}{sous-espace stable de dimension 1 ou 2 d'une matrice réelle}
+
+\subsection{Calculs de polynômes caractéristiques}
+
+\subsubsection{Méthodes}
+
+% [R160]
+Pour exploiter le théorème~\ref{e:R153}, il importe d'obtenir, dans la mesure du possible, le polynôme caractéristique sous forme factorisée.
+\renvoimethode{R160}{calculer un polynôme caractéristique sous forme factorisée}
+
+\subsubsection{Matrices diagonales, triangulaires, par blocs}
+
+% [R161]
+\renvoiexemple{R161}{matrice diagonale}
+
+% [R162]
+\begin{prop}{Matrice triangulaire}{R162}
+Si $A=(a_{i,j})\in\mathcal M_n(\K)$ est triangulaire (supérieure ou inférieure), alors
+\[
+\chi_A(X)=\prod_{i=1}^{n}(X-a_{i,i}),
+\]
+et les valeurs propres de $A$ sont exactement ses coefficients diagonaux : $\operatorname{Sp}(A)=\{a_{1,1},\dots,a_{n,n}\}$.
+\end{prop}
+\principe{On développe par rapport à la première colonne, puis on raisonne par récurrence.}
+\renvoipreuve{R162}
+
+% [R163]
+\begin{propriete}{Matrice triangulaire par blocs}{R163}
+Soient $A\in\mathcal M_p(\K)$, $D\in\mathcal M_q(\K)$, $C\in\mathcal M_{p,q}(\K)$ et $M=\begin{pmatrix}A&C\\0&D\end{pmatrix}$. Alors $\chi_M=\chi_A\,\chi_D$.
+
+Ce résultat se généralise à toute matrice triangulaire (supérieure ou inférieure) par blocs : le polynôme caractéristique est le produit des polynômes caractéristiques des blocs diagonaux.
+\end{propriete}
+\principe{La matrice $\lambda I_{p+q}-M$ est elle-même triangulaire par blocs.}
+\renvoipreuve{R163}
+
+% [R164]
+\begin{propriete}{Homothétie, projecteur, symétrie}{R164}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$ et $\lambda\in\K$.
+\begin{itemize}
+\item Pour l'homothétie $\lambda\operatorname{id}_E$ : $\chi_{\lambda\operatorname{id}_E}=(X-\lambda)^n$.
+\item Soient $E=F\oplus G$ avec $\dim F=r$, $p$ le projecteur sur $F$ parallèlement à $G$ et $s$ la symétrie par rapport à $F$ parallèlement à $G$. Alors
+\[
+\chi_p=(X-1)^r\,X^{n-r}\qquad\text{et}\qquad\chi_s=(X-1)^r\,(X+1)^{n-r}.
+\]
+\end{itemize}
+Si de plus $F\neq\{0\}$ et $G\neq\{0\}$ \etapeajoutee, alors $\operatorname{Sp}(p)=\{0,1\}$ et $\operatorname{Sp}(s)=\{-1,1\}$, avec $E_1(p)=E_1(s)=F$, $E_0(p)=E_{-1}(s)=G$ ; la multiplicité de $1$ est $r$, celle de $0$ (pour $p$) et de $-1$ (pour $s$) est $n-r$.
+\end{propriete}
+\principe{On écrit la matrice dans une base adaptée à la décomposition : elle est diagonale.}
+\renvoipreuve{R164}
+
+\subsubsection{Matrices compagnons}
+
+Tout polynôme unitaire est-il le polynôme caractéristique d'une matrice ? La réponse est oui.
+
+% [R165,R166]
+\begin{thm}{Polynôme caractéristique d'une matrice compagnon}{R165}
+Soient $n\geq1$, $(a_0,\dots,a_{n-1})\in\K^n$ et
+\[
+A=\begin{pmatrix}0&\cdots&\cdots&0&a_0\\ 1&\ddots&&\vdots&a_1\\ 0&\ddots&\ddots&\vdots&\vdots\\ \vdots&\ddots&\ddots&0&a_{n-2}\\ 0&\cdots&0&1&a_{n-1}\end{pmatrix}\in\mathcal M_n(\K),
+\]
+appelée \textbf{matrice compagnon}. Alors
+\[
+\chi_A=X^n-a_{n-1}X^{n-1}-\dots-a_1X-a_0.
+\]
+Autrement dit, si $P=X^n+c_{n-1}X^{n-1}+\dots+c_1X+c_0\in\K[X]$ et si $A$ est la matrice compagnon de $P$, dont la dernière colonne est formée de $-c_0,\dots,-c_{n-1}$, alors $\chi_A=P$.
+\end{thm}
+\principe{On ajoute à la première ligne une combinaison des autres pour n'y laisser qu'un coefficient, puis on développe suivant cette ligne. On peut aussi raisonner par récurrence sur $n$.}
+\renvoipreuve{R165}
+
+% [R167]
+\begin{propriete}{Coefficients en dernière ligne}{R167}
+Soient $n\geq2$, $(a_0,\dots,a_{n-1})\in\K^n$ et
+\[
+A=\begin{pmatrix}0&1&0&\cdots&0\\ \vdots&\ddots&\ddots&\ddots&\vdots\\ \vdots&&\ddots&1&0\\ 0&\cdots&\cdots&0&1\\ a_0&\cdots&\cdots&a_{n-2}&a_{n-1}\end{pmatrix}.
+\]
+Alors $\chi_A=X^n-\displaystyle\sum_{j=0}^{n-1}a_jX^j$.
+\end{propriete}
+\principe{Des opérations sur les colonnes ne laissent qu'un coefficient non nul dans la première colonne.}
+\renvoipreuve{R167}
+
+% [R168]
+\renvoiexemple{R168}{matrice de permutation circulaire}
+
+\subsubsection{Endomorphismes de petit rang}
+
+% [R169]
+\begin{propriete}{Endomorphisme de rang 1}{R169}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$ et $u\in\mathcal L(E)$ de rang $1$. Alors $\chi_u=X^{n-1}(X-\operatorname{tr}u)$.
+\end{propriete}
+\principe{On complète une base de $\operatorname{Im}u$ en une base de $E$ : la matrice de $u$ est triangulaire.}
+\renvoipreuve{R169}
+
+% [R170]
+\begin{propriete}{Rang au plus $r$}{R170}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$, $u\in\mathcal L(E)$ et $r\leq n$. Si $\operatorname{rg}u\leq r$, alors $X^{n-r}$ divise $\chi_u$.
+\end{propriete}
+\principe{Le noyau $\operatorname{Ker}u=E_0(u)$ est de dimension au moins $n-r$.}
+\renvoipreuve{R170}
+
+% [R171]
+\renvoiexemple{R171}{matrice en équerre}
+
+\subsubsection{Exemples numériques}
+
+% [R172]
+\renvoiexemple{R172}{un endomorphisme de $\R^3$, polynôme caractéristique et valeurs propres}
+% [R173]
+\renvoiexemple{R173}{spectre réel et spectre complexe}
+% [R174]
+\renvoiexemple{R174}{éléments propres d'un endomorphisme de $\R^3$}
+% [R175]
+\renvoiexemple{R175}{spectre d'une matrice $3\times3$ en factorisant}
+% [R176]
+\renvoiexemple{R176}{rotation du plan}
+% [R177]
+\renvoiexemple{R177}{éléments propres de $M\mapsto TM$}

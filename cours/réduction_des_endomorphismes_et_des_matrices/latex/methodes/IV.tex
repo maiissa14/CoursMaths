@@ -1,0 +1,28 @@
+\partieannexe{IV}{Polynôme caractéristique}
+
+% [R154]
+\begin{methode}{Trouver les éléments propres en dimension finie}{R154}
+\seraccrocheA{IV.B.1}
+\Pour déterminer les éléments propres de $u\in\mathcal L(E)$, où $E$ est un $\K$-espace vectoriel de dimension $n$ :
+\begin{enumerate}
+\item on détermine la matrice $A$ de $u$ dans une base de $E$ ;
+\item on calcule le polynôme caractéristique de $u$ : $\chi_u(X)=\det(XI_n-A)$ ;
+\item on détermine ses racines dans $\K$ ;
+\item pour chaque valeur propre $\lambda$ de $u$, on détermine une base de $E_\lambda(u)=\operatorname{Ker}(u-\lambda\operatorname{id}_E)$.
+\end{enumerate}
+\end{methode}
+
+% [R160]
+\begin{methode}{Calculer un polynôme caractéristique sous forme factorisée}{R160}
+\seraccrocheA{IV.C.1}
+\Pour calculer un polynôme caractéristique sous forme factorisée, on calcule le déterminant de $XI_n-A$ (ou de $A-\lambda I_n$) par opérations élémentaires afin, suivant les cas :
+\begin{itemize}
+\item de faire apparaître des facteurs communs dans les lignes ou les colonnes ;
+\item de se ramener à une matrice triangulaire (au moins en partie).
+\end{itemize}
+En pratique :
+\begin{enumerate}
+\item On cherche à remplacer par $0$ un des coefficients, mais pas un coefficient contenant $X$. On choisit donc deux coefficients d'une même ligne ou d'une même colonne, et l'on cherche une combinaison linéaire qui annule l'un d'eux, de façon que les deux coefficients restants qui contiennent $X$ soient proportionnels : on factorise alors la ligne ou la colonne par $X-\alpha$, où $\alpha$ est un scalaire. On commence par les coefficients $1$ ou $-1$, c'est plus facile.
+\item Dans la ligne ou la colonne qui contient un $0$ et deux scalaires, on cherche à remplacer l'un des deux scalaires par $0$, pour finir par un développement selon la ligne ou la colonne qui contient désormais deux $0$.
+\end{enumerate}
+\end{methode}
