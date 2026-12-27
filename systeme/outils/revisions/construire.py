@@ -22,6 +22,7 @@ def arg(s,i):
 def tex(t):
     while "\\texorpdfstring" in t:
         i=t.index("\\texorpdfstring");a,j=arg(t,i+15);_,j=arg(t,j);t=t[:i]+a+t[j:]
+    t=re.sub(r"\\textbullet(\{\})?","•",t)
     # une suite de calculs alignés écrite dans la ligne déborde sur téléphone : on la met à part (elle défile)
     return re.sub(r"\$\\begin\{aligned\}\[t\](.*?)\\end\{aligned\}\$",lambda m:"\\[\\begin{aligned}"+m[1]+"\\end{aligned}\\]",t,flags=re.S)
 def macros(L):
@@ -30,6 +31,7 @@ def macros(L):
         b=arg(t,m.end())[0]
         if len(b)<120 and not re.search(r"\\(par|vspace|color|textcolor|needspace|noindent|orig|hfill|textbf|draw|tcb)",b) and m[1] not in("og","fg","le","ge","leq","geq"): o["\\"+m[1]]=b
     return o
+def majuscule(titre): return titre[:1].upper()+titre[1:]
 def lire(nom):
     """Tout le cours, rangé : énoncés, corps dans l'ordre, cartes."""
     conf=json.loads((ICI/"cours"/nom/"cours.json").read_text());L=RACINE/"cours"/conf["source"]/"latex";img={}
@@ -111,14 +113,14 @@ def lire(nom):
     liens=[tuple(l) for q in seq.values() for o in q for l in o.get("l",[])]
     for k,d in (("preuve","Preuves"),("exemple","Exemples"),("methode","Méthodes")):
         v={r for a,r in liens if a==k};(v-par[d]) and print(d,": liens cassés",sorted(v-par[d]))
-    D.update(slug=nom,titre=conf["livre"],mac=macros(L),img={k:"figures/"+v for k,v in img.items()})
+    D.update(slug=nom,titre=majuscule(conf["livre"]),mac=macros(L),img={k:"figures/"+v for k,v in img.items()})
     return D,conf,L
 
 def page(nom):
     D,conf,L=lire(nom);d=ICI/"cours"/nom
     js=(ICI/"outils.js").read_text()+"".join(f.read_text() for f in sorted(d.glob("*.js"),key=lambda f:int(f.stem)))+(ICI/"fin.js").read_text()
     faites={u for u in D["img"] if 'FG["'+u+'"]' in js}
-    h=(ICI/"modele.html").read_text().replace("/*TITRE*/",conf["livre"]).replace("/*ANIMS*/",js).replace("/*DATA*/",json.dumps(D,ensure_ascii=False).replace("<","\\u003c"))
+    h=(ICI/"modele.html").read_text().replace("/*TITRE*/",majuscule(conf["livre"])).replace("/*ANIMS*/",js).replace("/*DATA*/",json.dumps(D,ensure_ascii=False).replace("<","\\u003c"))
     o=SITE/nom;shutil.rmtree(o,ignore_errors=True);o.mkdir(parents=True);(o/"index.html").write_text(h)
     reste=sorted(set(D["img"])-faites)
     for u in reste:
@@ -152,4 +154,4 @@ if __name__=="__main__":
             # un cours en erreur garde sa page précédente et n'empêche pas les autres
             try: page(nom)
             except Exception as e: print("ERREUR",nom,":",repr(e)[:300])
-        (SITE/"cours.json").write_text(json.dumps({c["livre"]:n for n,c in conf.items() if c["publie"]},ensure_ascii=False)+"\n")
+        (SITE/"cours.json").write_text(json.dumps({majuscule(c["livre"]):n for n,c in conf.items() if c["publie"]},ensure_ascii=False)+"\n")
