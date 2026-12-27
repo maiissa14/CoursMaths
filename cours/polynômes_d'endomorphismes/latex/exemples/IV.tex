@@ -1,0 +1,78 @@
+\partieannexe{IV}{Lemme des noyaux et diagonalisation}
+
+% [R104]
+\exemple{Multiplicités des racines}{R104}
+\begin{itemize}
+\item Le polynôme $P(X)=(X-2)^3(X^2+X+1)\in\R[X]$ admet $2$ comme racine, et sa multiplicité est $3$.
+\item Le même polynôme, considéré cette fois dans $\C[X]$, s'écrit
+\[
+P(X)=(X-2)^3\Bigl(X+\frac12+\mathrm{i}\frac{\sqrt3}{2}\Bigr)\Bigl(X+\frac12-\mathrm{i}\frac{\sqrt3}{2}\Bigr).
+\]
+Les racines complexes $-\dfrac12\pm\mathrm{i}\dfrac{\sqrt3}{2}$ sont chacune de multiplicité $1$.
+\item Si $\lambda_1,\ldots,\lambda_r$ sont deux à deux distincts et si $P(X)=(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}$, alors, pour tout $i\in\intn{1}{r}$, $m_i$ est la multiplicité de $\lambda_i$ dans $P$.
+\end{itemize}
+
+% [R106]
+\exemple{Polynômes scindés ou non}{R106}
+\begin{itemize}
+\item Le polynôme $P(X)=(X-2)^3(X^2+X+1)\in\R[X]$ n'est pas scindé sur $\R$, car $X^2+X+1$ n'a pas de racine réelle. En revanche, il est scindé sur $\C$ (propriété~\ref{e:R107}).
+\item Le polynôme $P(X)=X^2+4X-3$ est scindé sur $\R$, car ses racines sont les réels $\lambda_1=-2-\sqrt7$ et $\lambda_2=-2+\sqrt7$. Il s'écrit donc $P(X)=(X-\lambda_1)(X-\lambda_2)$.
+\end{itemize}
+
+% [R113]
+\exemple{Projecteurs et symétries (hors programme PTSI et PT)}{R113}
+On suppose $E$ de dimension finie.
+\begin{itemize}
+\item Si $p$ est un projecteur de $E$, $X(X-1)$ annule $p$. Comme ce polynôme est scindé à racines simples, $p$ est diagonalisable.
+\item Si $s$ est une symétrie de $E$, $(X-1)(X+1)$ annule $s$. Comme ce polynôme est scindé à racines simples, $s$ est diagonalisable.
+\end{itemize}
+Attention, les polynômes précédents ne sont pas toujours minimaux (mais peu importe).
+
+% [R114]
+\exemple{Une matrice non diagonalisable (hors programme PTSI et PT)}{R114}
+Soit
+\[
+A=\begin{pmatrix}2&1&-1\\-1&-1&3\\0&-1&3\end{pmatrix}.
+\]
+On a
+\[
+\chi_A(X)=\begin{vmatrix}X-2&-1&1\\1&X+1&-3\\0&1&X-3\end{vmatrix}=(X-2)(X-1)^2.
+\]
+Le polynôme minimal $\pi_A$ divise $\chi_A$ et admet les mêmes racines (résultats~\ref{e:R86} et~\ref{e:R71}) : il est donc égal à $(X-1)(X-2)$ ou à $(X-1)^2(X-2)$. Or
+\[
+(A-I_3)(A-2I_3)=\begin{pmatrix}-1&-1&1\\2&2&-2\\1&1&-1\end{pmatrix}\neq0,
+\]
+donc $\pi_A$ n'est pas $(X-1)(X-2)$. Ainsi, $\pi_A=(X-1)^2(X-2)$, et en particulier il admet une racine double. Par conséquent, d'après le corollaire~\ref{e:R110}, $A$ n'est diagonalisable ni dans $\R$ ni dans $\C$.
+
+% [R115]
+\exemple{Recherche d'un polynôme minimal (hors programme PTSI et PT)}{R115}
+Déterminons le polynôme minimal de
+\[
+A=\begin{pmatrix}7&3&-4\\-6&-2&5\\4&2&-1\end{pmatrix}.
+\]
+Le calcul du polynôme caractéristique donne $\chi_A=(X-1)^2(X-2)$. Le polynôme minimal $\pi_A$ est donc soit $(X-1)(X-2)$, soit $(X-1)^2(X-2)$. Or $\pi_A=(X-1)(X-2)$ si, et seulement si, $\pi_A$ est scindé à racines simples, ce qui équivaut à ce que la dimension de chaque sous-espace propre soit égale à la multiplicité de la valeur propre associée.
+
+Comme $2$ est de multiplicité $1$, le sous-espace propre associé à $2$ est nécessairement de dimension $1$. Il suffit donc de calculer la dimension du sous-espace propre associé à $1$. Le système
+\[
+\left\{\begin{aligned}7x+3y-4z&=x\\-6x-2y+5z&=y\\4x+2y-z&=z\end{aligned}\right.
+\quad\text{équivaut à}\quad
+\left\{\begin{aligned}6x+3y-4z&=0\\-6x-3y+5z&=0\\4x+2y-2z&=0.\end{aligned}\right.
+\]
+Ce système est de rang $2$, puisque les équations ne sont pas proportionnelles. On en déduit que le sous-espace propre est de dimension $1$ (c'est la droite dirigée par $(1,-2,0)$, mais il est inutile de la calculer). La matrice $A$ n'est donc pas diagonalisable. Son polynôme minimal étant scindé, il n'est pas à racines simples. Finalement,
+\[
+\pi_A=\chi_A=(X-1)^2(X-2).
+\]
+
+% [R117]
+\exemple{Matrices de permutation (hors programme PTSI et PT)}{R117}
+Soit $\sigma\in S_n$. Considérons la matrice $A_\sigma\in\mathcal{M}_n(\C)$ dont tous les coefficients sont nuls, excepté ceux d'indices $(\sigma(j),j)$, qui sont égaux à $1$. L'endomorphisme $u_\sigma$ associé à $A_\sigma$ dans la base canonique $(e_1,\ldots,e_n)$ de $\C^n$ vérifie
+\[
+\forall j\in\intn{1}{n},\quad u_\sigma(e_j)=e_{\sigma(j)}.
+\]
+Soit $k\in\N$. Il est clair que $u_\sigma^k(e_j)=e_{\sigma^k(j)}$ pour tout $j\in\intn{1}{n}$, ce qui prouve que $u_\sigma^k=u_{\sigma^k}$. Comme $\sigma$ appartient au groupe fini $S_n$, il est d'ordre fini : il existe $N\in\N^*$ tel que $\sigma^N$ soit l'identité de $\intn{1}{n}$. Cela prouve que $u_\sigma^N=\mathrm{id}_{\C^n}$, et donc que $u_\sigma$ est annulé par le polynôme $X^N-1$, scindé à racines simples (ses racines sont les $N$ racines $N$-ièmes de l'unité). Ainsi, $u_\sigma$ est diagonalisable (théorème~\ref{e:R109}), et donc aussi $A_\sigma$.
+
+% [R118]
+\exemple{Sous-groupes finis de \texorpdfstring{$\mathrm{GL}_n(\C)$}{GLn(C)} (hors programme PTSI et PT)}{R118}
+Montrons que tous les éléments d'un sous-groupe fini $G$ de $(\mathrm{GL}_n(\C),\times)$ sont diagonalisables.
+
+Soit $A\in G$. Comme $G$ est fini, $A$ est d'ordre fini : il existe $N\in\N^*$ tel que $A^N=I_n$. Le polynôme $X^N-1$ annule donc $A$. Il est scindé à racines simples sur $\C$, puisque ses racines sont les $N$ racines $N$-ièmes de l'unité, deux à deux distinctes. D'après le théorème~\ref{e:R109}, $A$ est diagonalisable. \etapeajoutee

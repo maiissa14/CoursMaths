@@ -1,0 +1,183 @@
+\section{Lemme des noyaux et diagonalisation}
+
+Le lemme des noyaux découpe l'espace à l'aide de polynômes en $u$ ; on en tire des critères de diagonalisabilité par les polynômes annulateurs.
+
+\subsection{Lemme des noyaux}
+
+\subsubsection{Cas de deux polynômes}
+
+% [R98]
+\begin{thm}{Lemme des noyaux pour deux polynômes (hors programme PTSI et PT)}{R98}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $P_1,P_2\in\K[X]$ deux polynômes premiers entre eux. Alors :
+\[
+\operatorname{Ker}\bigl((P_1P_2)(u)\bigr)=\operatorname{Ker}\bigl(P_1(u)\bigr)\oplus\operatorname{Ker}\bigl(P_2(u)\bigr).
+\]
+Aucune hypothèse sur la dimension de $E$ n'est nécessaire.
+\end{thm}
+% [R98]
+\principe{Écrire une relation de Bézout $AP_1+BP_2=1$ et l'appliquer à $u$. Elle donne l'intersection nulle. Une inclusion est directe. Pour l'autre, on décompose $x$ en $x=AP_1(u)(x)+BP_2(u)(x)$.}
+\renvoipreuve{R98}
+
+\subsubsection{Cas général et décomposition de l'espace}
+
+% [R99]
+\begin{thm}{Lemme des noyaux, cas général (hors programme PTSI et PT)}{R99}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $P_1,\ldots,P_r\in\K[X]$ des polynômes deux à deux premiers entre eux, de produit $P=\prod_{i=1}^{r}P_i$. Alors :
+\[
+\operatorname{Ker}\bigl(P(u)\bigr)=\bigoplus_{i=1}^{r}\operatorname{Ker}\bigl(P_i(u)\bigr).
+\]
+\end{thm}
+% [R99]
+\principe{Raisonner par récurrence sur $r$ : le polynôme $P_r$ est premier avec le produit $P_1\cdots P_{r-1}$, et l'on applique le lemme pour deux polynômes.}
+\renvoipreuve{R99}
+
+% [R100]
+\begin{corol}{Décomposition de l'espace (hors programme PTSI et PT)}{R100}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $P_1,\ldots,P_r\in\K[X]$ des polynômes deux à deux premiers entre eux, de produit $P$. On suppose que $P$ annule $u$. Alors :
+\[
+E=\bigoplus_{i=1}^{r}\operatorname{Ker}\bigl(P_i(u)\bigr).
+\]
+On peut de cette façon décomposer $E$ en somme de sous-espaces stables par $u$.
+\end{corol}
+
+% [R101]
+\begin{prop}{Somme directe des sous-espaces propres (hors programme PTSI et PT)}{R101}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $\lambda_1,\ldots,\lambda_r$ des valeurs propres de $u$ deux à deux distinctes. Alors les sous-espaces propres $E_{\lambda_1}(u),\ldots,E_{\lambda_r}(u)$ sont en somme directe.
+\end{prop}
+% [R101]
+\principe{Les polynômes $X-\lambda_i$ sont deux à deux premiers entre eux : on applique le lemme des noyaux.}
+\renvoipreuve{R101}
+
+\subsubsection{Projecteurs associés}
+
+% [R102]
+\begin{propriete}{Les projecteurs sont des polynômes en $u$ (hors programme PTSI et PT)}{R102}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $P_1,\ldots,P_r\in\K[X]$ des polynômes deux à deux premiers entre eux, de produit $P$, tels que $P$ annule $u$. Alors, pour tout $i\in\intn{1}{r}$, le projecteur sur $\operatorname{Ker}\bigl(P_i(u)\bigr)$ parallèlement à $\bigoplus_{j\neq i}\operatorname{Ker}\bigl(P_j(u)\bigr)$ est un polynôme en $u$.
+\end{propriete}
+% [R102]
+\principe{Poser $Q_i=\prod_{j\neq i}P_j$, écrire une relation de Bézout $AP_i+BQ_i=1$, puis vérifier que $(BQ_i)(u)$ est le projecteur cherché.}
+\renvoipreuve{R102}
+
+\subsection{Diagonalisation par un polynôme annulateur}
+
+\subsubsection{Rappels sur les polynômes scindés}
+
+% [R103]
+\begin{defn}{Racine et multiplicité}{R103}
+Soient $P\in\K[X]$ et $\lambda\in\K$.
+\begin{itemize}
+\item On dit que $\lambda$ est une \textbf{racine} de $P$ lorsque $P(\lambda)=0$. C'est le cas si, et seulement si, $P(X)=(X-\lambda)Q(X)$ pour un polynôme $Q\in\K[X]$.
+\item On suppose $P$ non nul \etapeajoutee. La \textbf{multiplicité} de $\lambda$ dans $P$ est le plus grand entier $m$ tel que $P(X)=(X-\lambda)^mQ(X)$ pour un polynôme $Q\in\K[X]$.
+\end{itemize}
+Dans la suite, on note $m(\lambda)$ la multiplicité de $\lambda$ comme racine de $P$. Une racine de multiplicité $1$ est une \textbf{racine simple}, une racine de multiplicité $2$ est une \textbf{racine double}. Si $\lambda$ n'est pas racine de $P$, on pose $m(\lambda)=0$.
+\end{defn}
+% [R104]
+\renvoiexemple{R104}{Multiplicités des racines}
+
+% [R105]
+\begin{defn}{Polynôme scindé}{R105}
+Soit $P\in\K[X]$.
+\begin{itemize}
+\item On dit que $P$ est \textbf{scindé sur $\K$} lorsqu'il s'écrit $P(X)=a(X-\lambda_1)\cdots(X-\lambda_d)$ avec $a\in\K^*$ et $\lambda_1,\ldots,\lambda_d\in\K$.
+\item On dit que $P$ est \textbf{scindé à racines simples} sur $\K$ lorsqu'il s'écrit $P(X)=a(X-\lambda_1)\cdots(X-\lambda_r)$ avec $a\in\K^*$ et $\lambda_1,\ldots,\lambda_r\in\K$ deux à deux distincts.
+\end{itemize}
+Souvent, on regroupe les racines égales d'un polynôme scindé et l'on écrit
+\[
+P(X)=a(X-\lambda_1)^{m(\lambda_1)}\cdots(X-\lambda_r)^{m(\lambda_r)},
+\]
+avec les $\lambda_i$ deux à deux distincts et leurs multiplicités $m(\lambda_i)\geqslant 1$.
+\end{defn}
+% [R106]
+\renvoiexemple{R106}{Polynômes scindés ou non}
+
+% [R107]
+\begin{prop}{Caractérisation des polynômes scindés}{R107}
+\begin{itemize}
+\item Soit $P\in\K[X]$ non nul. Alors $P$ est scindé sur $\K$ si, et seulement si, $\displaystyle\sum_{\lambda\text{ racine de }P}m(\lambda)=\deg P$.
+\item D'après le théorème de d'Alembert-Gauss, tout polynôme non constant \etapeajoutee{} est scindé sur $\C$.
+\item Par conséquent, si $\K=\C$ et si $P$ est non nul, $\displaystyle\deg P=\sum_{\lambda\text{ racine de }P}m(\lambda)$.
+\end{itemize}
+\end{prop}
+
+\subsubsection{Critères de diagonalisabilité}
+
+% [R108]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+À lui seul, le polynôme caractéristique ne permet de montrer que $u$ est diagonalisable que s'il est scindé à racines simples. Sinon, il faut étudier en plus la dimension des sous-espaces propres. Le théorème suivant donne une condition nécessaire et suffisante de diagonalisabilité, à l'aide des polynômes annulateurs.
+\end{encadre}
+
+% [R109]
+\begin{thm}{Diagonalisabilité et polynôme annulateur (hors programme PTSI et PT)}{R109}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Alors $u$ est diagonalisable si, et seulement si, il possède un polynôme annulateur scindé à racines simples sur $\K$.
+
+On a le même résultat pour $A\in\mathcal{M}_n(\K)$.
+\end{thm}
+% [R109]
+\principe{Sens direct : montrer que $\prod_{\lambda\in\mathrm{Sp}(u)}(X-\lambda)$ annule $u$, en le vérifiant sur chaque sous-espace propre. Réciproque : appliquer le lemme des noyaux au polynôme annulateur.}
+\renvoipreuve{R109}
+
+% [R110]
+\begin{corol}{Diagonalisabilité et polynôme minimal (hors programme PTSI et PT)}{R110}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Alors $u$ est diagonalisable si, et seulement si, son polynôme minimal $\pi_u$ est scindé à racines simples sur $\K$.
+
+De même, $A\in\mathcal{M}_n(\K)$ est diagonalisable sur $\K$ si, et seulement si, $\pi_A$ est scindé à racines simples sur $\K$.
+\end{corol}
+% [R110,R111]
+\principe{Première méthode : un diviseur d'un polynôme scindé à racines simples est lui-même scindé à racines simples. Deuxième méthode : décomposer $1/\pi_A$ en éléments simples pour écrire tout vecteur comme somme de vecteurs propres.}
+\renvoipreuve{R110}
+
+% [R112]
+\begin{encadre}{Remarque (hors programme PTSI et PT)}
+Il est inutile de chercher le polynôme minimal si l'on connaît un polynôme annulateur scindé à racines simples. D'autre part, pour qu'une matrice $M$ soit diagonalisable, $\pi_M$ ne doit pas contenir de facteur de la forme $(X-\lambda)^{\alpha}$ avec $\alpha>1$.
+\end{encadre}
+
+\subsubsection{Exemples}
+
+% [R113]
+\renvoiexemple{R113}{Projecteurs et symétries}
+
+% [R114]
+\renvoiexemple{R114}{Une matrice non diagonalisable}
+
+% [R115]
+\renvoiexemple{R115}{Recherche d'un polynôme minimal}
+
+% [R116]
+\begin{prop}{Diagonalisabilité de la transposée (hors programme PTSI et PT)}{R116}
+Soit $A\in\mathcal{M}_n(\K)$. Alors $A$ est diagonalisable si, et seulement si, $A^\top$ est diagonalisable.
+\end{prop}
+% [R116]
+\principe{Un polynôme scindé à racines simples annule $A$ si, et seulement si, il annule $A^\top$.}
+\renvoipreuve{R116}
+
+% [R117]
+\renvoiexemple{R117}{Matrices de permutation}
+
+% [R118]
+\renvoiexemple{R118}{Sous-groupes finis de $\mathrm{GL}_n(\C)$}
+
+% [R119]
+\begin{propriete}{Matrices de rang $1$ (hors programme PTSI et PT)}{R119}
+Soit $M\in\mathcal{M}_n(\R)$ une matrice de rang $1$. Alors $M^2=\mathrm{tr}(M)\,M$, et $M$ est diagonalisable si, et seulement si, $\mathrm{tr}(M)\neq 0$.
+\end{propriete}
+% [R119]
+\principe{Écrire les coefficients de $M$ sous la forme d'un produit, calculer $M^2$, puis distinguer les cas $\mathrm{tr}(M)\neq0$ et $\mathrm{tr}(M)=0$.}
+\renvoipreuve{R119}
+
+\subsubsection{Endomorphisme induit et matrices par blocs}
+
+% [R120]
+\begin{corol}{Endomorphisme induit d'un diagonalisable (hors programme PTSI et PT)}{R120}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal{L}(E)$ diagonalisable et $F$ un sous-espace vectoriel de $E$, non réduit à $\{0_E\}$ et stable par $u$. Alors l'endomorphisme induit $u_F$ est diagonalisable.
+\end{corol}
+% [R120]
+\principe{Un polynôme scindé à racines simples qui annule $u$ annule aussi $u_F$.}
+\renvoipreuve{R120}
+
+% [R121]
+\begin{prop}{Matrices triangulaires par blocs (hors programme PTSI et PT)}{R121}
+Soit $M=\begin{pmatrix}A&C\\0&B\end{pmatrix}$ une matrice triangulaire par blocs, à coefficients dans $\K$, où $A$ et $B$ sont des matrices carrées. On suppose $M$ diagonalisable. Alors $A$ et $B$ sont diagonalisables.
+\end{prop}
+% [R121,R122]
+\principe{Première méthode : un polynôme annulateur de $M$ annule $A$ et $B$. Deuxième méthode : voir $A$ comme la matrice d'un endomorphisme induit, puis traiter $B$ à l'aide de la transposée.}
+\renvoipreuve{R121}

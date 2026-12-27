@@ -1,0 +1,200 @@
+\partieannexe{IV}{Lemme des noyaux et diagonalisation}
+
+% [R98]
+\preuve{Théorème~\ref{e:R98}}{R98}
+Les polynômes $P_1$ et $P_2$ étant premiers entre eux, d'après la relation de Bézout il existe $A,B\in\K[X]$ tels que $AP_1+BP_2=1$, ce qui implique
+\[
+A(u)\circ P_1(u)+B(u)\circ P_2(u)=\mathrm{id}_E. \qquad (\ast)
+\]
+
+\textbullet{} Montrons que $\operatorname{Ker}(P_1(u))\cap\operatorname{Ker}(P_2(u))=\{0_E\}$. Soit $x\in\operatorname{Ker}(P_1(u))\cap\operatorname{Ker}(P_2(u))$. D'après $(\ast)$,
+\[
+x=(AP_1)(u)(x)+(BP_2)(u)(x)=0_E.
+\]
+
+\textbullet{} Montrons que $\operatorname{Ker}(P_1(u))+\operatorname{Ker}(P_2(u))\subset\operatorname{Ker}((P_1P_2)(u))$. Il suffit de montrer que $\operatorname{Ker}(P_1(u))$ et $\operatorname{Ker}(P_2(u))$ sont tous les deux inclus dans $\operatorname{Ker}((P_1P_2)(u))$. D'une part,
+\[
+\forall x\in\operatorname{Ker}(P_1(u)),\quad (P_1P_2)(u)(x)=(P_2P_1)(u)(x)=P_2(u)(0_E)=0_E.
+\]
+D'autre part,
+\[
+\forall x\in\operatorname{Ker}(P_2(u)),\quad (P_1P_2)(u)(x)=P_1(u)\bigl(P_2(u)(x)\bigr)=P_1(u)(0_E)=0_E. \quad\etapeajoutee
+\]
+
+\textbullet{} Montrons enfin que $\operatorname{Ker}((P_1P_2)(u))\subset\operatorname{Ker}(P_1(u))+\operatorname{Ker}(P_2(u))$. Soit $x\in\operatorname{Ker}((P_1P_2)(u))$. Guidés par $(\ast)$, posons $x_1=(AP_1)(u)(x)$ et $x_2=(BP_2)(u)(x)$. On a $x=x_1+x_2$ et
+\[
+P_2(u)(x_1)=(AP_1P_2)(u)(x)=0_E\quad\text{et}\quad P_1(u)(x_2)=(BP_1P_2)(u)(x)=0_E.
+\]
+Ainsi, $x_1\in\operatorname{Ker}(P_2(u))$ et $x_2\in\operatorname{Ker}(P_1(u))$.
+\finpreuve
+
+% [R99]
+\preuve{Théorème~\ref{e:R99}}{R99}
+On raisonne par récurrence sur $r$. Le résultat est évident pour $r=1$. Soit $r\geqslant2$ ; on suppose le résultat vrai pour $r-1$ polynômes deux à deux premiers entre eux. Posons $Q=\prod_{i=1}^{r-1}P_i$.
+
+Le polynôme $P_r$ est premier avec chacun des $P_i$, $i\in\intn{1}{r-1}$, donc avec leur produit $Q$. D'après le théorème~\ref{e:R98},
+\[
+\operatorname{Ker}\bigl(P(u)\bigr)=\operatorname{Ker}\bigl((QP_r)(u)\bigr)=\operatorname{Ker}\bigl(Q(u)\bigr)\oplus\operatorname{Ker}\bigl(P_r(u)\bigr).
+\]
+Par hypothèse de récurrence, $\operatorname{Ker}(Q(u))=\bigoplus_{i=1}^{r-1}\operatorname{Ker}(P_i(u))$. Donc
+\[
+\operatorname{Ker}\bigl(P(u)\bigr)=\bigoplus_{i=1}^{r}\operatorname{Ker}\bigl(P_i(u)\bigr). \quad\etapeajoutee
+\]
+\finpreuve
+
+% [R101]
+\preuve{Proposition~\ref{e:R101}}{R101}
+Les polynômes $X-\lambda_1,\ldots,X-\lambda_r$ sont deux à deux premiers entre eux, puisqu'ils sont irréductibles, unitaires et distincts. En posant $P=(X-\lambda_1)\cdots(X-\lambda_r)$, le lemme des noyaux (théorème~\ref{e:R99}) donne
+\[
+\operatorname{Ker}\bigl(P(u)\bigr)=\bigoplus_{i=1}^{r}\operatorname{Ker}(u-\lambda_i\,\mathrm{id}_E),
+\]
+ce qui montre que les sous-espaces propres $E_{\lambda_i}(u)=\operatorname{Ker}(u-\lambda_i\,\mathrm{id}_E)$ sont en somme directe.
+\finpreuve
+
+% [R102]
+\preuve{Propriété~\ref{e:R102}}{R102}
+Soit $i\in\intn{1}{r}$. Posons $Q_i=\prod_{j\neq i}P_j$. Le polynôme $P_i$ est premier avec chacun des $P_j$, $j\neq i$, donc avec $Q_i$. D'après la relation de Bézout, il existe $A,B\in\K[X]$ tels que $AP_i+BQ_i=1$. Posons $p=(BQ_i)(u)$, qui est un polynôme en $u$.
+
+\textbullet{} Soit $x\in\operatorname{Ker}(P_i(u))$. Alors $x=(AP_i)(u)(x)+(BQ_i)(u)(x)=p(x)$.
+
+\textbullet{} Soit $j\neq i$ et soit $x\in\operatorname{Ker}(P_j(u))$. Comme $P_j$ divise $Q_i$, on a $Q_i(u)(x)=0_E$, donc $p(x)=0_E$.
+
+Puisque $P$ annule $u$, on a $E=\operatorname{Ker}(P(u))=\bigoplus_{k=1}^{r}\operatorname{Ker}(P_k(u))$ (théorème~\ref{e:R99}). L'endomorphisme $p$ est l'identité sur $\operatorname{Ker}(P_i(u))$ et il est nul sur $\bigoplus_{j\neq i}\operatorname{Ker}(P_j(u))$ : c'est le projecteur cherché. \etapeajoutee
+\finpreuve
+
+% [R109]
+\preuve{Théorème~\ref{e:R109}}{R109}
+% [R109]
+\textbf{Première preuve.}
+
+\textbullet{} Supposons $u$ diagonalisable et montrons que le polynôme $P=\prod_{\lambda\in\mathrm{Sp}(u)}(X-\lambda)$, qui est scindé à racines simples, annule $u$. Comme $E=\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda(u)$ par hypothèse, il suffit de montrer que la restriction de l'endomorphisme $v=\prod_{\lambda\in\mathrm{Sp}(u)}(u-\lambda\,\mathrm{id}_E)$ à chaque sous-espace propre est nulle. Soient $\mu\in\mathrm{Sp}(u)$ et $x\in E_\mu(u)$. On a $(u-\mu\,\mathrm{id}_E)(x)=0_E$ et, puisque
+\[
+v=\Bigl(\prod_{\lambda\neq\mu}(u-\lambda\,\mathrm{id}_E)\Bigr)\circ(u-\mu\,\mathrm{id}_E),
+\]
+on en déduit $v(x)=0_E$.
+
+\textbullet{} Supposons $u$ annulé par un polynôme $P=\prod_{i=1}^{p}(X-\lambda_i)$ scindé à racines simples ; dans la suite, $\lambda_1,\ldots,\lambda_p$ désignent les racines de $P$. Comme $P$ annule $u$, on a $\mathrm{Sp}(u)\subset\{\lambda_1,\ldots,\lambda_p\}$ (résultat~\ref{e:R64}). Comme les $\lambda_i$ sont deux à deux distincts, les polynômes $X-\lambda_i$ sont deux à deux premiers entre eux, et le lemme des noyaux (théorème~\ref{e:R99}) donne $E=\bigoplus_{i=1}^{p}\operatorname{Ker}(u-\lambda_i\,\mathrm{id}_E)$. En supprimant les $\lambda_i$ qui ne sont pas valeurs propres de $u$, pour lesquels $\operatorname{Ker}(u-\lambda_i\,\mathrm{id}_E)=\{0_E\}$, on obtient que la somme des sous-espaces propres de $u$ est égale à $E$, donc que $u$ est diagonalisable.
+
+% [R109]
+\textbf{Deuxième preuve.}
+
+\textbullet{} Supposons que $P=(X-\lambda_1)\cdots(X-\lambda_r)$ annule $u$, les $\lambda_i$ étant supposés distincts. Les facteurs sont deux à deux premiers entre eux, donc le lemme des noyaux indique que
+\[
+E=\operatorname{Ker}\bigl(P(u)\bigr)=\bigoplus_{i=1}^{r}\operatorname{Ker}(u-\lambda_i\,\mathrm{id}_E).
+\]
+Ainsi $u$ est diagonalisable. Attention, $\operatorname{Ker}(u-\lambda_i\,\mathrm{id}_E)$ n'est pas nécessairement un sous-espace propre.
+
+\textbullet{} Supposons $u$ diagonalisable et notons $\lambda_1,\ldots,\lambda_r$ ses valeurs propres distinctes. Posons $P=(X-\lambda_1)\cdots(X-\lambda_r)$. Il suffit de montrer que $P$ annule $u$. C'est bien le cas, puisque $E=\bigoplus_{i=1}^{r}E_{\lambda_i}(u)$ et que, pour tout $i\in\intn{1}{r}$ et tout $x\in E_{\lambda_i}(u)$,
+\[
+P(u)(x)=\Bigl[\prod_{\substack{k=1\\k\neq i}}^{r}(u-\lambda_k\,\mathrm{id}_E)\Bigr]\circ(u-\lambda_i\,\mathrm{id}_E)(x)=0_E.
+\]
+
+De la même manière, une matrice est diagonalisable si, et seulement si, elle est annulée par un polynôme scindé à racines simples.
+\finpreuve
+
+% [R110]
+\preuve{Corollaire~\ref{e:R110}}{R110}
+% [R110]
+\textbf{Première preuve.} Les deux conditions « il existe un polynôme scindé à racines simples annulant $u$ » et « le polynôme minimal de $u$ est scindé à racines simples » sont équivalentes, puisque tout diviseur d'un polynôme scindé à racines simples est lui-même scindé à racines simples, et que $\pi_u$ divise tout polynôme annulateur (résultat~\ref{e:R50}). On conclut avec le théorème~\ref{e:R109}.
+
+% [R111]
+\textbf{Deuxième preuve} (pour une matrice $A\in\mathcal{M}_n(\K)$).
+
+\textbullet{} Sens direct. Si $A$ est diagonalisable, $A$ est semblable à une matrice diagonale. Or deux matrices semblables ont le même polynôme minimal (résultat~\ref{e:R57}). Il suffit donc de calculer le polynôme minimal d'une matrice diagonale (résultat~\ref{e:R56}) : ce polynôme est scindé à racines simples.
+
+\textbullet{} Réciproque. On suppose que $\pi_A$ est scindé à racines simples : $\pi_A(X)=(X-\lambda_1)\cdots(X-\lambda_r)$ avec $\lambda_1,\ldots,\lambda_r\in\K$ deux à deux distincts. La décomposition en éléments simples de la fraction $\dfrac{1}{\pi_A(X)}$ donne
+\[
+\frac{1}{\pi_A(X)}=\frac{a_1}{X-\lambda_1}+\cdots+\frac{a_r}{X-\lambda_r},
+\]
+où $a_i\in\K^*$ pour tout $i\in\intn{1}{r}$. On multiplie des deux côtés par $\pi_A(X)$ :
+\[
+1=a_1\frac{\pi_A(X)}{X-\lambda_1}+\cdots+a_r\frac{\pi_A(X)}{X-\lambda_r}.
+\]
+On définit les polynômes
+\[
+Q_i(X)=\frac{\pi_A(X)}{X-\lambda_i}=\prod_{\substack{j=1\\j\neq i}}^{r}(X-\lambda_j),
+\]
+de sorte que $1=a_1Q_1(X)+\cdots+a_rQ_r(X)$. En appliquant cette égalité à la matrice $A$, on trouve
+\[
+I_n=a_1Q_1(A)+\cdots+a_rQ_r(A).
+\]
+Soit $v\in\K^n$. On a
+\[
+v=a_1Q_1(A)v+\cdots+a_rQ_r(A)v.
+\]
+Or, pour tout $i\in\intn{1}{r}$, $Q_i(A)v\in\operatorname{Ker}(A-\lambda_iI_n)$. En effet,
+\[
+(A-\lambda_iI_n)\bigl(Q_i(A)v\bigr)=\pi_A(A)v=0.
+\]
+Par conséquent, $v\in\operatorname{Ker}(A-\lambda_1I_n)+\cdots+\operatorname{Ker}(A-\lambda_rI_n)$. Ceci étant vrai quel que soit $v\in\K^n$,
+\[
+\K^n=\operatorname{Ker}(A-\lambda_1I_n)+\cdots+\operatorname{Ker}(A-\lambda_rI_n).
+\]
+D'autre part, les $\lambda_i$ étant distincts, les sous-espaces propres sont en somme directe (proposition~\ref{e:R101}). En conclusion,
+\[
+\K^n=\operatorname{Ker}(A-\lambda_1I_n)\oplus\cdots\oplus\operatorname{Ker}(A-\lambda_rI_n),
+\]
+c'est-à-dire que $A$ est diagonalisable.
+
+Pour la réciproque, on peut aussi utiliser le lemme des noyaux.
+\finpreuve
+
+% [R116]
+\preuve{Proposition~\ref{e:R116}}{R116}
+Si $A$ est diagonalisable, on peut trouver un polynôme $P$ scindé à racines simples tel que $P(A)=0$ (théorème~\ref{e:R109}). Alors $P(A^\top)=P(A)^\top=0$, ce qui prouve que $A^\top$ est diagonalisable.
+
+La réciproque s'obtient en appliquant ce résultat à $A^\top$.
+\finpreuve
+
+% [R119]
+\preuve{Propriété~\ref{e:R119}}{R119}
+La matrice $M=(m_{ij})$ étant de rang $1$, toutes ses colonnes sont colinéaires à un même vecteur non nul de $\mathcal{M}_{n,1}(\R)$. Au moins une de ses colonnes est non nulle, sinon $M$ n'est pas de rang $1$. Il existe donc deux $n$-uplets non nuls $(b_i)_{1\leqslant i\leqslant n}$ et $(a_j)_{1\leqslant j\leqslant n}$ tels que
+\[
+\forall (i,j)\in\intn{1}{n}^2,\quad m_{ij}=b_ia_j.
+\]
+Si $M^2=(c_{ij})$, alors, pour tout $(i,j)\in\intn{1}{n}^2$,
+\[
+c_{ij}=\sum_{k=1}^{n}m_{ik}m_{kj}=\sum_{k=1}^{n}b_ia_kb_ka_j=\Bigl(\sum_{k=1}^{n}b_ka_k\Bigr)b_ia_j,
+\]
+d'où $M^2=\mathrm{tr}(M)\,M$. Ainsi, $X^2-\mathrm{tr}(M)X$ est un polynôme annulateur de $M$.
+
+\textbullet{} Si $\mathrm{tr}(M)$ est non nulle, ce polynôme est scindé à racines simples, donc $M$ est diagonalisable (théorème~\ref{e:R109}).
+
+\textbullet{} Si $\mathrm{tr}(M)$ est nulle, alors $X^2$ est un polynôme annulateur de $M$, qui a donc au plus une valeur propre : $0$. Si elle n'en a pas, elle n'est pas diagonalisable. Si $0$ est la seule et si $M$ était diagonalisable, elle serait semblable à la matrice nulle, donc elle-même nulle. Or, étant de rang $1$, elle ne peut pas l'être.
+
+En conclusion, une matrice de rang $1$ est diagonalisable si, et seulement si, sa trace est non nulle.
+\finpreuve
+
+% [R120]
+\preuve{Corollaire~\ref{e:R120}}{R120}
+% [R120]
+\textbf{Première preuve.} D'après le théorème~\ref{e:R109}, $u$ admet un polynôme annulateur $P$ scindé à racines simples. On a $P(u_F)=0$, donc, d'après le même théorème, $u_F$ est diagonalisable.
+
+% [R120]
+\textbf{Deuxième preuve.} On a
+\[
+\pi_u(u)=0\implies\pi_u(u_F)=0\implies\pi_{u_F}\text{ divise }\pi_u.
+\]
+Or, $u$ étant diagonalisable, $\pi_u$ est scindé à racines simples (corollaire~\ref{e:R110}), et tous ses diviseurs le sont aussi. En particulier, $\pi_{u_F}$ est scindé à racines simples, donc $u_F$ est diagonalisable.
+\finpreuve
+
+% [R121]
+\preuve{Proposition~\ref{e:R121}}{R121}
+% [R121]
+\textbf{Première preuve.} Considérons un polynôme $P$ scindé à racines simples annulateur de $M$ (théorème~\ref{e:R109}). Par opérations par blocs, on a
+\[
+0=P(M)=\begin{pmatrix}P(A)&\ast\\0&P(B)\end{pmatrix}.
+\]
+Ainsi $A$ et $B$ sont annulées par le polynôme $P$, scindé à racines simples, donc sont diagonalisables.
+
+% [R122]
+\textbf{Deuxième preuve.} Notons $p$ la taille de $A$, de sorte que $A\in\mathcal{M}_p(\K)$, et $n$ celle de $M$.
+
+\textbullet{} La matrice $A$ représente l'endomorphisme induit, sur le sous-espace vectoriel engendré par les $p$ premiers vecteurs de la base canonique, par l'endomorphisme canoniquement associé à $M$. Donc, d'après le corollaire~\ref{e:R120}, elle est diagonalisable.
+
+\textbullet{} Pour $B$, ce n'est pas aussi facile, car elle n'est pas directement la matrice d'un endomorphisme induit. Mais on peut faire le même raisonnement avec la transposée
+\[
+M^\top=\begin{pmatrix}A^\top&0\\C^\top&B^\top\end{pmatrix},
+\]
+qui est diagonalisable (proposition~\ref{e:R116}). Les $n-p$ derniers vecteurs de la base canonique engendrent un sous-espace stable par l'endomorphisme canoniquement associé à $M^\top$, et $B^\top$ représente l'endomorphisme induit sur ce sous-espace. \etapeajoutee{} Donc $B^\top$ est diagonalisable, et l'on conclut pour $B$ avec la proposition~\ref{e:R116}.
+\finpreuve
