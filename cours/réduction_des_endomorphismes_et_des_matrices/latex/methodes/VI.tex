@@ -1,0 +1,35 @@
+\partieannexe{VI}{Diagonalisation}
+
+% [R220]
+\begin{methode}{Montrer qu'il y a assez de vecteurs propres}{R220}
+\seraccrocheA{VI.B.1}
+\Pour montrer qu'un endomorphisme d'un espace vectoriel de dimension $n$, ou une matrice de taille $n$, est diagonalisable.
+
+Il suffit de montrer que la somme des dimensions de ses sous-espaces propres est supérieure ou égale à $n$. En effet, les sous-espaces propres étant en somme directe, la somme de leurs dimensions est toujours majorée par $n$.
+\end{methode}
+
+% [R249]
+\begin{methode}{Étudier la diagonalisabilité et diagonaliser}{R249}
+\seraccrocheA{VI.D.1}
+\Pour étudier la diagonalisabilité d'une matrice $A\in\mathcal M_n(\K)$, éventuellement avec des paramètres, et la diagonaliser lorsque c'est possible. Pour un endomorphisme, on travaille avec sa matrice dans une base.
+
+\textbf{Étude de la diagonalisabilité.}
+\begin{enumerate}
+\item Calculer le polynôme caractéristique $\chi_A$ et le factoriser au maximum ; ses racines dans $\K$ sont les valeurs propres de $A$.
+\item Si $\chi_A$ n'est pas scindé sur $\K$, alors $A$ n'est pas diagonalisable (sur $\C$, il est toujours scindé).
+\item Si $\chi_A$ est scindé à racines simples, alors $A$ est diagonalisable.
+\item Sinon, pour chaque valeur propre $\lambda$ multiple, comparer $\dim E_\lambda(A)$ avec $m(\lambda)$. À ce stade, il n'est pas utile de déterminer une base de $E_\lambda(A)$ : le théorème du rang donne $\dim E_\lambda(A)=n-\operatorname{rg}(A-\lambda I_n)$. S'il existe $\lambda$ tel que $\dim E_\lambda(A)\neq m(\lambda)$, alors $A$ n'est pas diagonalisable. Sinon, elle l'est.
+\end{enumerate}
+Une matrice symétrique réelle est diagonalisable sur $\R$ (théorème spectral).
+
+\textbf{Diagonalisation, lorsqu'elle est possible.}
+\begin{enumerate}
+\item Pour chaque valeur propre $\lambda$, déterminer une base de $E_\lambda(A)=\operatorname{Ker}(A-\lambda I_n)$ en résolvant $AX=\lambda X$.
+\item La concaténation de ces bases est une base de vecteurs propres de $A$.
+\item Former la matrice $P$ dont les colonnes sont ces vecteurs propres. Alors $D=P^{-1}AP$ est diagonale : ses coefficients diagonaux sont les valeurs propres associées aux colonnes de $P$, dans le même ordre, chacune apparaissant $m(\lambda)$ fois. On a $A=PDP^{-1}$.
+\end{enumerate}
+
+\textbf{Contrôles.} On vérifie que $P$ est inversible et que $AP=PD$. Lorsque $\chi_A$ est scindé, la somme des valeurs propres, comptées avec multiplicité, est égale à $\operatorname{tr}A$.
+
+\textbf{Utilisation.} Si $A=PDP^{-1}$ avec $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, alors, pour tout $k\in\N$, $A^k=PD^kP^{-1}$ avec $D^k=\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k)$.
+\end{methode}

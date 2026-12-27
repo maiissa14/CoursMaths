@@ -1,0 +1,499 @@
+\partieannexe{VI}{Diagonalisation}
+
+% [R231]
+\exemple{L'endomorphisme $P\mapsto P(2-X)$}{R231}
+Soit $n\in\N^*$. Considérons l'endomorphisme $u$ de $\R_n[X]$ défini par $P(X)\mapsto P(2-X)$. On calcule
+\[
+u\bigl(u(P(X))\bigr)=u\bigl(P(2-X)\bigr)=P\bigl(2-(2-X)\bigr)=P(X).
+\]
+On en déduit que $u\circ u=\mathrm{id}$. Ainsi $u$ est une symétrie, donc $u$ est diagonalisable (\ref{e:R229}). Comme $u\neq\mathrm{id}$ et $u\neq-\mathrm{id}$, ses valeurs propres sont $1$ et $-1$. \etapeajoutee
+
+% [R233]
+\exemple{Matrices triangulaires à diagonale constante}{R233}
+\textbf{Cas général.} Si $A\in\mathcal M_n(\K)$ est triangulaire de termes diagonaux tous égaux à $\lambda$, alors son polynôme caractéristique est égal à $(X-\lambda)^n$. La matrice $A$ admet donc $\lambda$ pour unique valeur propre ; elle n'est par conséquent diagonalisable que si $A=\lambda I_n$ (\ref{e:R232}).
+
+En particulier, une matrice $T$ triangulaire, non diagonale, dont les coefficients diagonaux sont tous égaux à $1$, n'est pas diagonalisable.
+
+\textbf{Un bloc à $1$ sur la diagonale et la surdiagonale.} Soient $n\geq2$ et
+\[
+A=\begin{pmatrix}1&1&0&\dots&0\\0&1&1&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&1\\0&\dots&\dots&0&1\end{pmatrix}\in\mathcal M_n(\R).
+\]
+La matrice est triangulaire, donc $\chi_A=(X-1)^n$ : la seule valeur propre est $1$, de multiplicité $n$. Pour $X={}(x_1,\dots,x_n)^{\mathsf T}$, le système $(A-I_n)X=0$ s'écrit $x_2=0$, $x_3=0$, \dots, $x_n=0$. Donc $E_1(A)$ est la droite dirigée par le premier vecteur de la base canonique : $\dim E_1(A)=1<n$. La matrice $A$ n'est pas diagonalisable. \etapeajoutee
+
+% [R235]
+\exemple{La matrice dont tous les coefficients valent $1$}{R235}
+Soient $n\geq2$ et $J\in\mathcal M_n(\R)$ la matrice dont tous les coefficients valent $1$. Cette matrice est de rang $1$ et $\operatorname{tr}J=n\neq0$ : elle est donc diagonalisable (\ref{e:R234}), de valeurs propres $0$, de multiplicité $n-1$, et $n$, de multiplicité $1$, et $\chi_J=X^{n-1}(X-n)$. Notons $(e_1,\dots,e_n)$ la base canonique.
+\begin{itemize}
+\item $E_0(J)=\operatorname{Ker}J$ est l'ensemble des $X$ tels que $x_1+\dots+x_n=0$ ; une base en est $(e_2-e_1,\dots,e_n-e_1)$.
+\item $E_n(J)$ est la droite dirigée par $(1,\dots,1)^{\mathsf T}$.
+\end{itemize}
+Pour $n=3$, on obtient donc $P^{-1}JP=\operatorname{diag}(3,0,0)$ avec
+\[
+P=\begin{pmatrix}1&-1&-1\\1&1&0\\1&0&1\end{pmatrix}.
+\]
+Soit maintenant
+\[
+K=\begin{pmatrix}6&5&5\\5&6&5\\5&5&6\end{pmatrix}=I_3+5J.
+\]
+Si $X\in E_0(J)$, alors $KX=X$ ; si $X=(1,1,1)^{\mathsf T}$, alors $KX=X+15X=16X$. Ainsi $K$ est diagonalisable, $E_1(K)=E_0(J)$, $E_{16}(K)=E_3(J)$ et $P^{-1}KP=\operatorname{diag}(16,1,1)$. \etapeajoutee
+
+% [R238]
+\exemple{Somme et produit de matrices diagonalisables}{R238}
+\textbf{Somme.} Les matrices
+\[
+A=\begin{pmatrix}1&1\\0&0\end{pmatrix}\quad\text{et}\quad B=\begin{pmatrix}-1&0\\0&0\end{pmatrix}
+\]
+sont diagonalisables : $A$ a deux valeurs propres distinctes, $1$ et $0$, et $B$ est diagonale. Or
+\[
+A+B=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\]
+n'a que la valeur propre $0$ et n'est pas nulle : elle n'est pas diagonalisable (\ref{e:R232}).
+
+\textbf{Produit.} Les matrices
+\[
+A'=\begin{pmatrix}1&0\\0&0\end{pmatrix}\quad\text{et}\quad B'=\begin{pmatrix}0&1\\0&1\end{pmatrix}
+\]
+sont diagonalisables : $A'$ est diagonale et $B'$ a deux valeurs propres distinctes, $0$ et $1$. Or
+\[
+A'B'=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\]
+n'est pas diagonalisable. \etapeajoutee
+
+% [R240]
+\exemple{Blocs diagonaux d'une matrice diagonalisable}{R240}
+Soient $A\in\mathcal M_p(\K)$, $B\in\mathcal M_q(\K)$, $C\in\mathcal M_{p,q}(\K)$ et
+\[
+M=\begin{pmatrix}A&C\\0&B\end{pmatrix}.
+\]
+Montrons que si $M$ est diagonalisable, alors $A$ et $B$ sont diagonalisables.
+\begin{itemize}
+\item La matrice $A$ représente l'endomorphisme induit, sur le sous-espace vectoriel engendré par les $p$ premiers vecteurs de la base canonique, par l'endomorphisme canoniquement associé à $M$. Donc, par la proposition~\ref{e:R239}, elle est diagonalisable.
+\item Pour $B$, ce n'est pas aussi facile car elle n'est pas directement la matrice d'un endomorphisme induit. Mais on peut faire le même raisonnement que précédemment avec la transposée
+\[
+M^{\mathsf T}=\begin{pmatrix}A^{\mathsf T}&0\\C^{\mathsf T}&B^{\mathsf T}\end{pmatrix},
+\]
+diagonalisable d'après la proposition~\ref{e:R236}, pour montrer que $B^{\mathsf T}$ est diagonalisable, puis que $B$ l'est (\ref{e:R236}).
+\end{itemize}
+
+% [R243]
+\exemple{Une matrice symétrique complexe non diagonalisable}{R243}
+Soit
+\[
+A=\begin{pmatrix}1&i\\i&-1\end{pmatrix}\in\mathcal M_2(\C).
+\]
+La matrice $A$ est symétrique et $A^2=0$. Comme $\operatorname{tr}A=0$ et $\det A=0$, on a $\chi_A=X^2$ : la seule valeur propre est $0$. Or $A\neq0$, donc $A$ n'est pas diagonalisable (\ref{e:R232}). \etapeajoutee
+
+% [R244]
+\exemple{Matrices symétriques réelles d'ordre $2$}{R244}
+Montrons que toute matrice réelle symétrique
+\[
+A=\begin{pmatrix}a&b\\b&d\end{pmatrix}
+\]
+est diagonalisable sur $\R$. La trace vaut $\operatorname{tr}A=a+d$ et le déterminant vaut $\det A=ad-b^2$. On en déduit, sans calculs, le polynôme caractéristique :
+\[
+\chi_A(X)=X^2-\operatorname{tr}(A)X+\det(A)=X^2-(a+d)X+ad-b^2.
+\]
+Sans les calculer, montrons que $\chi_A$ admet deux racines réelles. On calcule le discriminant :
+\[
+\Delta=(a+d)^2-4(ad-b^2)=a^2+d^2-2ad+4b^2=(a-d)^2+4b^2.
+\]
+Cela prouve que $\Delta\geq0$. Ainsi les deux racines $\lambda_1$ et $\lambda_2$ du polynôme caractéristique sont réelles. Conclusion :
+\begin{itemize}
+\item si $\Delta>0$, ces deux racines sont réelles et distinctes. Ainsi $\chi_A=(X-\lambda_1)(X-\lambda_2)$ est scindé à racines simples, donc la matrice $A$ est diagonalisable ;
+\item si $\Delta=0$, alors, d'après l'expression de $\Delta$, on a $(a-d)^2=0$ et $b^2=0$. Donc $a=d$ et $b=0$. La matrice $A$ est diagonale, donc diagonalisable.
+\end{itemize}
+
+% [R245]
+\exemple{L'endomorphisme $P\mapsto XP'$}{R245}
+L'endomorphisme $u\colon P\mapsto XP'$ de $\K_n[X]$ est diagonalisable. Il suffit de montrer que $u$ possède $n+1$ valeurs propres distinctes. Or $u(X^k)=kX^k$ pour tout $k\in\intn{0}{n}$, donc $X^k\in E_k(u)$, donc $0,1,\dots,n$ sont valeurs propres de $u$ ; et ce sont les seules car $u$ en possède au plus $\dim\K_n[X]=n+1$.
+
+% [R246]
+\exemple{La matrice de permutation circulaire}{R246}
+Montrons que la matrice de permutation circulaire
+\[
+A=\begin{pmatrix}0&\dots&\dots&0&1\\1&0&\dots&\dots&0\\0&1&\ddots&&\vdots\\\vdots&\ddots&\ddots&\ddots&\vdots\\0&\dots&0&1&0\end{pmatrix}\in\mathcal M_n(\C)
+\]
+est diagonalisable sur $\C$. En effet :
+\begin{itemize}
+\item son polynôme caractéristique est $\chi_A(X)=X^n-1$ (matrice compagnon, théorème~\ref{e:R165}) ;
+\item les valeurs propres sont les racines $n$-ièmes de l'unité $1,e^{i\frac{2\pi}{n}},\dots,e^{i\frac{2(n-1)\pi}{n}}$ ;
+\item les racines sont simples ;
+\item le polynôme caractéristique est scindé sur $\C$ ;
+\item la matrice $A$ est donc diagonalisable (\ref{e:R227}).
+\end{itemize}
+\textbf{Une base de vecteurs propres.} Soit $\omega$ une racine $n$-ième de l'unité. Pour $X={}(x_1,\dots,x_n)^{\mathsf T}$, on a $AX=(x_n,x_1,\dots,x_{n-1})^{\mathsf T}$, donc $AX=\omega X$ s'écrit $x_n=\omega x_1$ et $x_k=\omega x_{k+1}$ pour tout $k\in\intn{1}{n-1}$. Ces dernières égalités donnent $x_k=\omega^{-(k-1)}x_1$, et la première est alors vérifiée car $\omega^n=1$. Ainsi
+\[
+V_\omega=\bigl(1,\omega^{-1},\omega^{-2},\dots,\omega^{-(n-1)}\bigr)^{\mathsf T}=\bigl(1,\omega^{n-1},\omega^{n-2},\dots,\omega\bigr)^{\mathsf T}
+\]
+est un vecteur propre associé à $\omega$. Les $n$ vecteurs $V_\omega$, associés à des valeurs propres distinctes, forment une base de $\C^n$. \etapeajoutee
+
+% [R248]
+\exemple{L'endomorphisme $M\mapsto M+\operatorname{tr}(M)I_n$}{R248}
+Soit $u\in\mathcal L\bigl(\mathcal M_n(\K)\bigr)$ défini par $u(M)=M+\operatorname{tr}(M)I_n$.
+\begin{itemize}
+\item Considérons l'hyperplan $H$, noyau de la forme linéaire trace. On a immédiatement $u_H=\mathrm{id}_H$.
+\item D'autre part, $u(I_n)=(n+1)I_n$, donc la droite $\Delta=\operatorname{Vect}(I_n)$ est stable par $u$ et $u_\Delta=(n+1)\,\mathrm{id}_\Delta$.
+\end{itemize}
+Comme $\mathcal M_n(\K)=\Delta+H$, l'endomorphisme $u$ est diagonalisable (\ref{e:R219}).
+
+% [R250]
+\exemple{Ordre $2$, valeurs propres $2$ et $3$}{R250}
+Diagonalisons la matrice
+\[
+A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}.
+\]
+On détermine ses valeurs propres :
+\[
+\chi_A(X)=\begin{vmatrix}X-4&2\\-1&X-1\end{vmatrix}=(X-4)(X-1)+2=X^2-5X+6=(X-2)(X-3).
+\]
+La matrice $A$ admet deux valeurs propres distinctes, $\lambda_1=2$ et $\lambda_2=3$ : elle est diagonalisable (\ref{e:R225}). Déterminons une base de vecteurs propres. Pour $\lambda_1=2$ :
+\[
+\begin{pmatrix}4&-2\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\2y\end{pmatrix}\iff x=y,
+\]
+d'où le vecteur propre $X_1=\begin{pmatrix}1\\1\end{pmatrix}$. Pour $\lambda_2=3$ :
+\[
+\begin{pmatrix}4&-2\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}3x\\3y\end{pmatrix}\iff x=2y,
+\]
+d'où le vecteur propre $X_2=\begin{pmatrix}2\\1\end{pmatrix}$. Dans la base $(X_1,X_2)$, la matrice s'écrit $D=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Plus précisément, $D=P^{-1}AP$, où
+\[
+P=\begin{pmatrix}1&2\\1&1\end{pmatrix}\quad\text{et}\quad P^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}.
+\]
+
+% [R251]
+\exemple{Ordre $2$, par des relations entre les colonnes}{R251}
+Diagonalisons la matrice $A=\begin{pmatrix}1&2\\-1&4\end{pmatrix}$. Son polynôme caractéristique est :
+\[
+\chi_A=X^2-\operatorname{tr}(A)X+\det(A)=X^2-5X+6=(X-2)(X-3),\quad\text{donc }\operatorname{Sp}(A)=\{2,3\}.
+\]
+\begin{itemize}
+\item Comme les colonnes de $A-2I_2=\begin{pmatrix}-1&2\\-1&2\end{pmatrix}$ vérifient la relation linéaire $2C_1+C_2=0$, un vecteur propre associé à la valeur propre $2$ est $U=\begin{pmatrix}2\\1\end{pmatrix}$.
+\item De même, $A-3I_2=\begin{pmatrix}-2&2\\-1&1\end{pmatrix}$, et $V=\begin{pmatrix}1\\1\end{pmatrix}$ est un vecteur propre associé à la valeur propre $3$.
+\end{itemize}
+La famille $(U,V)$ est libre puisque ce sont des vecteurs propres associés à des valeurs propres différentes, donc $A=PDP^{-1}$, avec
+\[
+D=\begin{pmatrix}2&0\\0&3\end{pmatrix}\quad\text{et}\quad P=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+\]
+
+% [R252]
+\exemple{Une matrice triangulaire inférieure d'ordre $3$}{R252}
+Démontrons que la matrice
+\[
+A=\begin{pmatrix}1&0&0\\5&-4&0\\6&-6&2\end{pmatrix}
+\]
+est diagonalisable et trouvons une matrice $P$ telle que $P^{-1}AP$ soit diagonale.
+\[
+\chi_A(X)=\begin{vmatrix}X-1&0&0\\-5&X+4&0\\-6&6&X-2\end{vmatrix}=(X-1)(X+4)(X-2).
+\]
+Les valeurs propres de $A$ sont les réels $\lambda_1=1$, $\lambda_2=-4$ et $\lambda_3=2$. Il y a trois valeurs propres distinctes, donc la matrice est diagonalisable (\ref{e:R225}). Déterminons des vecteurs propres associés. Pour $\lambda_2=-4$ :
+\[
+A\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}-4x\\-4y\\-4z\end{pmatrix}\iff\left\{\begin{array}{rcl}5x&=&0\\5x&=&0\\6x-6y+6z&=&0\end{array}\right.\iff\left\{\begin{array}{rcl}x&=&0\\y&=&z.\end{array}\right.
+\]
+L'ensemble des solutions est donc $\left\{(0,t,t)^{\mathsf T}\mid t\in\R\right\}$, d'où le vecteur propre $X_2=(0,1,1)^{\mathsf T}$ associé à $\lambda_2=-4$.
+
+Pour $\lambda_1=1$, le système $AX=X$ s'écrit $5x-5y=0$ et $6x-6y+z=0$, soit $y=x$ et $z=0$ : $X_1=(1,1,0)^{\mathsf T}$. Pour $\lambda_3=2$, le système $AX=2X$ donne $x=0$, puis $y=0$, et la dernière équation est alors vérifiée : $X_3=(0,0,1)^{\mathsf T}$. \etapeajoutee
+
+La base $(X_1,X_2,X_3)$ diagonalise la matrice $A$, c'est-à-dire $D=P^{-1}AP$ avec
+\[
+D=\begin{pmatrix}1&0&0\\0&-4&0\\0&0&2\end{pmatrix},\quad P=\begin{pmatrix}1&0&0\\1&1&0\\0&1&1\end{pmatrix},\quad P^{-1}=\begin{pmatrix}1&0&0\\-1&1&0\\1&-1&1\end{pmatrix}.
+\]
+
+% [R253]
+\exemple{Une matrice triangulaire à trois valeurs propres}{R253}
+La matrice
+\[
+A=\begin{pmatrix}1&2&3\\0&4&5\\0&0&6\end{pmatrix}
+\]
+est diagonalisable. En effet, son polynôme caractéristique est $(X-1)(X-4)(X-6)$, donc $A$ admet trois valeurs propres distinctes.
+
+% [R254]
+\exemple{Une matrice triangulaire supérieure d'ordre $3$}{R254}
+La matrice $A=\begin{pmatrix}1&1&1\\0&2&2\\0&0&3\end{pmatrix}$ est-elle diagonalisable dans $\mathcal M_3(\R)$, et, si oui, la diagonaliser.
+
+La matrice $A$ est triangulaire supérieure, donc ses valeurs propres se lisent sur sa diagonale : $\operatorname{Sp}_{\R}(A)=\{1,2,3\}$. Puisque $A$ est carrée d'ordre $3$ et admet trois valeurs propres deux à deux distinctes, $A$ est diagonalisable dans $\mathcal M_3(\R)$ et chaque sous-espace propre est de dimension $1$. Pour tout $X=(x,y,z)^{\mathsf T}$ :
+\[
+X\in E_1(A)\iff\left\{\begin{array}{l}x+y+z=x\\2y+2z=y\\3z=z\end{array}\right.\iff\left\{\begin{array}{l}y=0\\z=0,\end{array}\right.
+\]
+donc $E_1(A)$ admet pour base $(V_1)$, où $V_1=(1,0,0)^{\mathsf T}$.
+\[
+X\in E_2(A)\iff\left\{\begin{array}{l}x+y+z=2x\\2y+2z=2y\\3z=2z\end{array}\right.\iff\left\{\begin{array}{l}x=y\\z=0,\end{array}\right.
+\]
+donc $E_2(A)$ admet pour base $(V_2)$, où $V_2=(1,1,0)^{\mathsf T}$.
+\[
+X\in E_3(A)\iff\left\{\begin{array}{l}x+y+z=3x\\2y+2z=3y\\3z=3z\end{array}\right.\iff\left\{\begin{array}{l}2x=3z\\y=2z,\end{array}\right.
+\]
+donc $E_3(A)$ admet pour base $(V_3)$, où $V_3=(3,4,2)^{\mathsf T}$. On a donc $A=PDP^{-1}$, où
+\[
+P=\begin{pmatrix}1&1&3\\0&1&4\\0&0&2\end{pmatrix},\qquad D=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix}.
+\]
+On peut contrôler le résultat : $P$ est inversible car triangulaire à termes diagonaux tous non nuls, et les produits $AP$ et $PD$ sont égaux.
+
+% [R255]
+\exemple{Ordre $3$, valeurs propres $-1$, $1$ et $2$}{R255}
+La matrice $A=\begin{pmatrix}-4&6&-3\\-1&3&-1\\4&-4&3\end{pmatrix}$ est-elle diagonalisable dans $\mathcal M_3(\R)$ et, si oui, la diagonaliser.
+
+Formons le polynôme caractéristique de $A$ :
+\[
+\begin{aligned}
+\chi_A(X)&=\begin{vmatrix}X+4&-6&3\\1&X-3&1\\-4&4&X-3\end{vmatrix}
+\underset{C_1\leftarrow C_1+C_2}{=}\begin{vmatrix}X-2&-6&3\\X-2&X-3&1\\0&4&X-3\end{vmatrix}\\
+&\underset{L_2\leftarrow L_2-L_1}{=}\begin{vmatrix}X-2&-6&3\\0&X+3&-2\\0&4&X-3\end{vmatrix}
+=(X-2)\begin{vmatrix}X+3&-2\\4&X-3\end{vmatrix}\\
+&=(X-2)\bigl((X+3)(X-3)+8\bigr)=(X-2)(X^2-1)=(X-2)(X-1)(X+1),
+\end{aligned}
+\]
+donc $\operatorname{Sp}_{\R}(A)=\{-1,1,2\}$. Puisque $A$ admet trois valeurs propres deux à deux distinctes, $A$ est diagonalisable dans $\mathcal M_3(\R)$ et chaque sous-espace propre est de dimension $1$. On contrôle la somme des valeurs propres : $\chi_A$ étant scindé sur $\R$, la somme, égale à $2$, doit être égale à la trace de $A$, qui vaut bien $2$. Pour tout $X=(x,y,z)^{\mathsf T}$ :
+\[
+AX=-X\iff\left\{\begin{array}{l}-4x+6y-3z=-x\\-x+3y-z=-y\\4x-4y+3z=-z\end{array}\right.\iff\left\{\begin{array}{l}x-2y+z=0\\x+4y+z=0\\x-y+z=0\end{array}\right.\iff\left\{\begin{array}{l}x=-z\\y=0,\end{array}\right.
+\]
+donc $E_{-1}(A)$ admet pour base $(V_1)$, où $V_1=(1,0,-1)^{\mathsf T}$.
+\[
+AX=X\iff\left\{\begin{array}{l}-4x+6y-3z=x\\-x+3y-z=y\\4x-4y+3z=z\end{array}\right.\iff\left\{\begin{array}{l}z=-x+2y\\-2x=0\\2x=0\end{array}\right.\iff\left\{\begin{array}{l}x=0\\z=2y,\end{array}\right.
+\]
+donc $E_1(A)$ admet pour base $(V_2)$, où $V_2=(0,1,2)^{\mathsf T}$.
+\[
+AX=2X\iff\left\{\begin{array}{l}-4x+6y-3z=2x\\-x+3y-z=2y\\4x-4y+3z=2z\end{array}\right.\iff\left\{\begin{array}{l}-6x+6y-3z=0\\-x+y-z=0\\4x-4y+z=0\end{array}\right.\iff\left\{\begin{array}{l}x=y\\z=0,\end{array}\right.
+\]
+donc $E_2(A)$ admet pour base $(V_3)$, où $V_3=(1,1,0)^{\mathsf T}$. On conclut à la diagonalisation $A=PDP^{-1}$, où
+\[
+P=\begin{pmatrix}1&0&1\\0&1&1\\-1&2&0\end{pmatrix},\qquad D=\begin{pmatrix}-1&0&0\\0&1&0\\0&0&2\end{pmatrix}.
+\]
+On contrôle que $P$ est inversible et que les produits $AP$ et $PD$ sont égaux.
+
+% [R256]
+\exemple{Ordre $3$, valeurs propres $2$, $-2$ et $4$}{R256}
+Montrons que la matrice $A=\begin{pmatrix}0&3&-1\\2&1&-1\\2&-3&3\end{pmatrix}$ est diagonalisable, puis diagonalisons-la.
+\[
+\det(XI_3-A)=\begin{vmatrix}X&-3&1\\-2&X-1&1\\-2&3&X-3\end{vmatrix}
+\underset{L_2\leftarrow L_2-L_3}{=}\begin{vmatrix}X&-3&1\\0&X-4&4-X\\-2&3&X-3\end{vmatrix}
+\underset{C_2\leftarrow C_2+C_3}{=}\begin{vmatrix}X&-2&1\\0&0&4-X\\-2&X&X-3\end{vmatrix}.
+\]
+Donc
+\[
+\chi_A(X)=-(4-X)\begin{vmatrix}X&-2\\-2&X\end{vmatrix}=(X-4)(X^2-4)=(X-4)(X-2)(X+2).
+\]
+Le polynôme est scindé sur $\R$ à racines simples, donc $A$ est diagonalisable. Il y a $3$ valeurs propres simples : $1\leq\dim E_2(A)\leq m(2)$, or $m(-2)=m(2)=m(4)=1$ et $\dim E_2(A)=\dim E_2(A)=\dim E_4(A)=1$.
+
+On vérifie que
+\[
+A\begin{pmatrix}1\\1\\1\end{pmatrix}=2\begin{pmatrix}1\\1\\1\end{pmatrix},\quad A\begin{pmatrix}1\\1\\-1\end{pmatrix}=4\begin{pmatrix}1\\1\\-1\end{pmatrix},\quad A\begin{pmatrix}1\\-1\\-1\end{pmatrix}=-2\begin{pmatrix}1\\-1\\-1\end{pmatrix}.
+\]
+Ainsi $P^{-1}AP=\operatorname{diag}(2,4,-2)$ avec
+\[
+P=\begin{pmatrix}1&1&1\\1&1&-1\\1&-1&-1\end{pmatrix}.
+\]
+\etapeajoutee
+
+% [R257]
+\exemple{Ordre $3$, valeur propre double $1$}{R257}
+Démontrons que la matrice $A=\begin{pmatrix}1&0&0\\0&1&0\\1&-1&2\end{pmatrix}$ est diagonalisable sur $\R$ et trouvons une matrice $P$ telle que $P^{-1}AP$ soit diagonale.
+\[
+\chi_A(X)=\det(XI_3-A)=\begin{vmatrix}X-1&0&0\\0&X-1&0\\-1&1&X-2\end{vmatrix}=(X-1)^2(X-2).
+\]
+Les racines sont $1$, avec $m(1)=2$, et $2$, avec $m(2)=1$, et le polynôme est scindé sur $\R$. Déterminons les sous-espaces propres.
+\begin{itemize}
+\item $E_1(A)=\operatorname{Ker}(A-I_3)$. Avec $X=(x,y,z)^{\mathsf T}$ :
+\[
+X\in E_1(A)\iff AX=X\iff\left\{\begin{array}{rcl}x&=&x\\y&=&y\\x-y+2z&=&z\end{array}\right.\iff x-y+z=0.
+\]
+Donc $E_1(A)=\left\{(x,y,-x+y)^{\mathsf T}\mid x,y\in\R\right\}$ est un plan vectoriel, dont les vecteurs $X_1=(1,0,-1)^{\mathsf T}$ et $X_2=(0,1,1)^{\mathsf T}$ forment une base.
+\item $E_2(A)=\operatorname{Ker}(A-2I_3)$ :
+\[
+X\in E_2(A)\iff AX=2X\iff\left\{\begin{array}{rcl}x&=&2x\\y&=&2y\\x-y+2z&=&2z\end{array}\right.\iff x=0\text{ et }y=0.
+\]
+Donc $E_2(A)=\left\{(0,0,z)^{\mathsf T}\mid z\in\R\right\}$ est une droite vectorielle, dont le vecteur $X_3=(0,0,1)^{\mathsf T}$ est une base.
+\end{itemize}
+Les dimensions des sous-espaces propres sont égales aux multiplicités : $\dim E_1(A)=2=m(1)$ et $\dim E_2(A)=1=m(2)$. La matrice $A$ est donc diagonalisable. Dans la base $(X_1,X_2,X_3)$, l'endomorphisme représenté par $A$ (dans la base canonique) a pour matrice $D=\operatorname{diag}(1,1,2)$. Autrement dit, avec la matrice de passage
+\[
+P=\begin{pmatrix}1&0&0\\0&1&0\\-1&1&1\end{pmatrix},
+\]
+on a $P^{-1}AP=D$.
+
+% [R258]
+\exemple{Ordre $3$, valeurs propres $-1$ et $1$ (double)}{R258}
+La matrice $A=\begin{pmatrix}3&-6&-2\\0&1&0\\4&-12&-3\end{pmatrix}$ est-elle diagonalisable dans $\mathcal M_3(\R)$ et, si oui, la diagonaliser.
+
+Formons le polynôme caractéristique de $A$, en développant par rapport à la deuxième ligne :
+\[
+\begin{aligned}
+\chi_A(X)&=\begin{vmatrix}X-3&6&2\\0&X-1&0\\-4&12&X+3\end{vmatrix}=(X-1)\begin{vmatrix}X-3&2\\-4&X+3\end{vmatrix}\\
+&=(X-1)\bigl((X-3)(X+3)+8\bigr)=(X-1)(X^2-1)=(X+1)(X-1)^2,
+\end{aligned}
+\]
+donc les valeurs propres de $A$ sont $-1$ (d'ordre $1$) et $1$ (d'ordre $2$). Contrôle : $\chi_A$ étant scindé sur $\R$, la somme des valeurs propres comptées avec multiplicité, égale à $1$, doit être la trace de $A$, qui vaut bien $1$. Pour tout $X=(x,y,z)^{\mathsf T}$ :
+\[
+AX=-X\iff\left\{\begin{array}{l}3x-6y-2z=-x\\y=-y\\4x-12y-3z=-z\end{array}\right.\iff\left\{\begin{array}{l}y=0\\z=2x,\end{array}\right.
+\]
+donc $E_{-1}(A)$ admet pour base $(V_1)$, où $V_1=(1,0,2)^{\mathsf T}$.
+\[
+AX=X\iff\left\{\begin{array}{l}3x-6y-2z=x\\y=y\\4x-12y-3z=z\end{array}\right.\iff x=3y+z,
+\]
+donc $E_1(A)$ admet pour base $(V_2,V_3)$, où, par exemple, $V_2=(3,1,0)^{\mathsf T}$ et $V_3=(1,0,1)^{\mathsf T}$. Puisque $\chi_A$ est scindé sur $\R$ et que, pour chaque valeur propre, la dimension du sous-espace propre est égale à l'ordre de multiplicité, $A$ est diagonalisable dans $\mathcal M_3(\R)$, et $A=PDP^{-1}$ avec
+\[
+P=\begin{pmatrix}1&3&1\\0&1&0\\2&0&1\end{pmatrix},\qquad D=\begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+On contrôle que $P$ est inversible et que les produits $AP$ et $PD$ sont égaux.
+
+% [R259]
+\exemple{Ordre $3$, valeur propre double $-1$}{R259}
+Justifions que la matrice $A=\begin{pmatrix}5&2&4\\12&3&8\\-12&-4&-9\end{pmatrix}$ est diagonalisable, puis diagonalisons-la.
+\[
+\begin{aligned}
+\chi_A(X)&=\begin{vmatrix}X-5&-2&-4\\-12&X-3&-8\\12&4&X+9\end{vmatrix}
+\underset{L_3\leftarrow L_3+L_2}{=}(X+1)\begin{vmatrix}X-5&-2&-4\\-12&X-3&-8\\0&1&1\end{vmatrix}\\
+&\underset{C_2\leftarrow C_2-C_3}{=}(X+1)\begin{vmatrix}X-5&2&-4\\-12&X+5&-8\\0&0&1\end{vmatrix}
+=(X+1)\bigl((X-5)(X+5)+24\bigr)\\
+&=(X+1)(X^2-1)=(X-1)(X+1)^2.
+\end{aligned}
+\]
+$\chi_A$ est scindé sur $\R$. Les valeurs propres de $A$ sont $1$ et $-1$, avec $m(1)=1$ et $m(-1)=2$. Puisque $m(1)=1$, $E_1(A)$ est de dimension $1$. Recherchons la dimension de $E_{-1}(A)=\operatorname{Ker}(A+I_3)$ :
+\[
+\operatorname{rg}(A+I_3)=\operatorname{rg}\begin{pmatrix}6&2&4\\12&4&8\\-12&-4&-8\end{pmatrix}=1,
+\]
+toutes les colonnes étant proportionnelles. D'après le théorème du rang, $\dim E_{-1}(A)=3-1=2$. La matrice $A$ est donc diagonalisable.
+
+Recherche d'une base de $E_{-1}(A)$ :
+\[
+X\in E_{-1}(A)\iff(A+I_3)X=0\iff3x+y+2z=0.
+\]
+Les colonnes $X_1=(1,-3,0)^{\mathsf T}$ et $X_2=(0,2,-1)^{\mathsf T}$ appartiennent à $E_{-1}(A)$ et sont linéairement indépendantes : $(X_1,X_2)$ est une base de $E_{-1}(A)$. Recherche d'une base de $E_1(A)$ :
+\[
+X\in E_1(A)\iff(A-I_3)X=0\iff\left\{\begin{array}{l}2x+y+2z=0\\6x+y+4z=0\\-6x-2y-5z=0\end{array}\right.
+\]
+\[
+\underset{L_3\leftarrow L_3+L_2}{\iff}\left\{\begin{array}{l}2x+y+2z=0\\6x+y+4z=0\\y+z=0\end{array}\right.\iff\left\{\begin{array}{l}2x+z=0\\y+z=0.\end{array}\right.
+\]
+Le vecteur $X_3=(1,2,-2)^{\mathsf T}$ dirige la droite $E_1(A)$. Soit
+\[
+P=\begin{pmatrix}1&0&1\\-3&2&2\\0&-1&-2\end{pmatrix}.
+\]
+On sait que $P$ est inversible, et $P^{-1}AP=\operatorname{diag}(-1,-1,1)$.
+
+% [R260]
+\exemple{Une matrice nilpotente d'ordre $2$}{R260}
+Soit $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. Clairement, $\operatorname{Sp}(A)=\{0\}$. Si $A$ était diagonalisable, on aurait
+\[
+A=P\begin{pmatrix}0&0\\0&0\end{pmatrix}P^{-1}=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\]
+Absurde ! Remarquons par ailleurs que $E_0(A)=\operatorname{Vect}\left(\begin{pmatrix}1\\0\end{pmatrix}\right)$.
+
+% [R261]
+\exemple{La matrice à surdiagonale de $1$}{R261}
+Soient $n\geq2$ et
+\[
+A=\begin{pmatrix}0&1&0&\dots&0\\\vdots&\ddots&\ddots&\ddots&\vdots\\\vdots&&\ddots&\ddots&0\\\vdots&&&\ddots&1\\0&\dots&\dots&\dots&0\end{pmatrix}\in\mathcal M_n(\K),
+\]
+définie par des $1$ au-dessus de la diagonale. Cette matrice n'est jamais diagonalisable. En effet :
+\begin{itemize}
+\item le polynôme caractéristique de $A$ est $\chi_A(X)=X^n$ (la matrice est triangulaire, de diagonale nulle), donc $0$ est la seule valeur propre et $m(0)=n$ ;
+\item par contre, $E_0(A)=\operatorname{Ker}A$ est de dimension strictement inférieure à $n$, car $A$ n'est pas la matrice nulle ;
+\item comme $\dim E_0(A)<m(0)$, $A$ n'est pas diagonalisable (\ref{e:R221}).
+\end{itemize}
+
+% [R262]
+\exemple{Une matrice triangulaire à diagonale unité}{R262}
+La matrice $A=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}$ est-elle diagonalisable dans $\mathcal M_3(\R)$ ?
+
+La matrice $A$ est triangulaire supérieure, donc ses valeurs propres se lisent sur sa diagonale : $\operatorname{Sp}_{\R}(A)=\{1\}$. Si $A$ était diagonalisable dans $\mathcal M_3(\R)$, il existerait $P\in\mathrm{GL}_3(\R)$ telle que $A=PI_3P^{-1}=I_3$, contradiction. Donc $A$ n'est pas diagonalisable dans $\mathcal M_3(\R)$.
+
+% [R263]
+\exemple{Valeur propre double $2$, sous-espace propre de dimension $1$}{R263}
+La matrice $A=\begin{pmatrix}3&-1&1\\0&2&2\\-1&1&3\end{pmatrix}$ est-elle diagonalisable dans $\mathcal M_3(\R)$ ?
+
+Pour déterminer les valeurs propres de $A$, formons le polynôme caractéristique :
+\[
+\begin{aligned}
+\chi_A(X)&=\begin{vmatrix}X-3&1&-1\\0&X-2&-2\\1&-1&X-3\end{vmatrix}
+\underset{C_1\leftarrow C_1+C_2}{=}\begin{vmatrix}X-2&1&-1\\X-2&X-2&-2\\0&-1&X-3\end{vmatrix}\\
+&\underset{L_2\leftarrow L_2-L_1}{=}\begin{vmatrix}X-2&1&-1\\0&X-3&-1\\0&-1&X-3\end{vmatrix}
+=(X-2)\begin{vmatrix}X-3&-1\\-1&X-3\end{vmatrix}\\
+&=(X-2)\bigl((X-3)^2-1\bigr)=(X-2)^2(X-4),
+\end{aligned}
+\]
+donc les valeurs propres de $A$ sont $2$ (d'ordre $2$) et $4$ (d'ordre $1$). Contrôle : la somme des valeurs propres comptées avec multiplicité, égale à $8$, est bien la trace de $A$. Pour tout $X=(x,y,z)^{\mathsf T}$ :
+\[
+AX=2X\iff\left\{\begin{array}{l}3x-y+z=2x\\2y+2z=2y\\-x+y+3z=2z\end{array}\right.\iff\left\{\begin{array}{l}x-y+z=0\\z=0\\-x+y+z=0\end{array}\right.\iff\left\{\begin{array}{l}x=y\\z=0,\end{array}\right.
+\]
+donc $E_2(A)$ est de dimension $1$. Puisque, pour l'une des valeurs propres, la dimension du sous-espace propre n'est pas égale à l'ordre de multiplicité, $A$ n'est pas diagonalisable dans $\mathcal M_3(\R)$. Il est inutile de déterminer l'autre sous-espace propre.
+
+% [R264]
+\exemple{Valeur propre double $1$, sous-espace propre de dimension $1$}{R264}
+La matrice $A=\begin{pmatrix}0&1&1\\1&2&-1\\-1&1&2\end{pmatrix}$ est-elle diagonalisable sur $\R$ ?
+
+On détermine le polynôme caractéristique de $A$. Avec l'opération $C_1\leftarrow C_1+C_2+C_3$ :
+\[
+\chi_A(X)=(X-2)\begin{vmatrix}1&-1&-1\\1&X-2&1\\1&-1&X-2\end{vmatrix}.
+\]
+Puis, avec $L_i\leftarrow L_i-L_1$ :
+\[
+\chi_A(X)=(X-2)\begin{vmatrix}1&-1&-1\\0&X-1&2\\0&0&X-1\end{vmatrix}=(X-2)(X-1)^2.
+\]
+$\chi_A$ est scindé sur $\R$. Les valeurs propres de $A$ sont $2$ et $1$, de multiplicités respectives $1$ et $2$. Puisque $2$ est de multiplicité $1$, $\dim E_2(A)=1$. Recherchons la dimension de $E_1(A)=\operatorname{Ker}(A-I_3)$ :
+\[
+\operatorname{rg}(A-I_3)=\operatorname{rg}\begin{pmatrix}-1&1&1\\1&1&-1\\-1&1&1\end{pmatrix}\underset{L_3\leftarrow L_3-L_1}{\overset{L_2\leftarrow L_2+L_1}{=}}\operatorname{rg}\begin{pmatrix}-1&1&1\\0&2&0\\0&0&0\end{pmatrix}=2.
+\]
+D'après le théorème du rang, $\dim E_1(A)=3-2=1\neq m(1)=2$. La matrice $A$ n'est pas diagonalisable.
+
+% [R265]
+\exemple{Une matrice telle que $\chi_A=(X-1)^2(X-2)$}{R265}
+Soit $A=\begin{pmatrix}7&3&-4\\-6&-2&5\\4&2&-1\end{pmatrix}$. Le calcul du polynôme caractéristique donne $\chi_A=(X-1)^2(X-2)$. Comme $2$ est de multiplicité $1$, l'espace propre associé à $2$ est nécessairement de dimension $1$. Il suffit donc de calculer la dimension de l'espace propre associé à $1$. Le système
+\[
+\left\{\begin{array}{rcl}7x+3y-4z&=&x\\-6x-2y+5z&=&y\\4x+2y-z&=&z\end{array}\right.\quad\text{équivaut à}\quad\left\{\begin{array}{rcl}6x+3y-4z&=&0\\-6x-3y+5z&=&0\\4x+2y-2z&=&0.\end{array}\right.
+\]
+Ce système est de rang $2$, puisque les équations ne sont pas proportionnelles. L'espace propre est donc de dimension $1$ (c'est la droite dirigée par $(1,-2,0)$, mais il est inutile de le calculer). La matrice $A$ n'est donc pas diagonalisable.
+
+% [R266]
+\exemple{Une matrice diagonalisable sur $\C$ seulement}{R266}
+La matrice $A=\begin{pmatrix}1&-2\\3&1\end{pmatrix}$ est-elle diagonalisable dans $\mathcal M_2(\R)$ ? dans $\mathcal M_2(\C)$ ?
+\[
+\chi_A(X)=\begin{vmatrix}X-1&2\\-3&X-1\end{vmatrix}=(X-1)^2+6.
+\]
+\begin{enumerate}
+\item Pour tout $x\in\R$, $\chi_A(x)>0$ : le polynôme $\chi_A$ n'a pas de racine réelle, donc $A$ n'est pas diagonalisable dans $\mathcal M_2(\R)$.
+\item On a $\chi_A(X)=(X-1-i\sqrt6)(X-1+i\sqrt6)$, donc $A$ admet deux valeurs propres complexes distinctes. Puisque $A$ est d'ordre $2$, elle est diagonalisable dans $\mathcal M_2(\C)$.
+\end{enumerate}
+
+% [R267]
+\exemple{Trois matrices d'ordre $3$ à étudier}{R267}
+Les matrices suivantes sont-elles diagonalisables ? Si oui, les diagonaliser.
+\[
+A=\begin{pmatrix}5&1&-1\\2&4&-2\\1&-1&3\end{pmatrix},\quad B=\begin{pmatrix}8&-1&2\\7&0&2\\-18&3&-4\end{pmatrix},\quad C=\begin{pmatrix}0&1&0\\-1&0&1\\0&-1&0\end{pmatrix}.
+\]
+\textbf{Matrice $A$.} $\chi_A=(X-2)(X-4)(X-6)$, donc $A$ est diagonalisable. On vérifie que
+\[
+A\begin{pmatrix}0\\1\\1\end{pmatrix}=2\begin{pmatrix}0\\1\\1\end{pmatrix},\quad A\begin{pmatrix}1\\0\\1\end{pmatrix}=4\begin{pmatrix}1\\0\\1\end{pmatrix},\quad A\begin{pmatrix}1\\1\\0\end{pmatrix}=6\begin{pmatrix}1\\1\\0\end{pmatrix}.
+\]
+Ainsi $P^{-1}AP=\operatorname{diag}(2,4,6)$ avec
+\[
+P=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.
+\]
+\etapeajoutee
+
+\textbf{Matrice $B$.} $\chi_B=(X-2)(X-1)^2$ et $\dim E_1(B)=1$, donc $B$ n'est pas diagonalisable.
+
+\textbf{Matrice $C$.} $\chi_C=X(X^2+2)$, donc $C$ est diagonalisable dans $\mathcal M_3(\C)$ mais pas dans $\mathcal M_3(\R)$.
+
+% [R268]
+\exemple{Une matrice triangulaire à paramètres}{R268}
+Soit $A=\begin{pmatrix}1&a&b\\0&1&c\\0&0&-1\end{pmatrix}\in\mathcal M_3(\K)$. Donnons une condition nécessaire et suffisante portant sur $(a,b,c)\in\K^3$ pour que la matrice $A$ soit diagonalisable.
+
+On a $\chi_A=(X-1)^2(X+1)$ ; ainsi $\chi_A$ est scindé, $-1$ est valeur propre simple et $1$ est valeur propre double. La matrice $A$ est diagonalisable si et seulement si $\dim E_1(A)=2$. En appliquant le théorème du rang, cela équivaut à $\operatorname{rg}(A-I_3)=\dim(\K^3)-2=1$. Comme
+\[
+A-I_3=\begin{pmatrix}0&a&b\\0&0&c\\0&0&-2\end{pmatrix},
+\]
+on a $\operatorname{rg}(A-I_3)=1$ si et seulement si la deuxième colonne est proportionnelle à la dernière, ce qui équivaut à $a=0$.
+
+% [R269]
+\exemple{Une matrice d'ordre $4$ à paramètre}{R269}
+Considérons la matrice complexe $A=\begin{pmatrix}0&1&0&0\\1&k&1&1\\0&1&0&0\\0&1&0&0\end{pmatrix}$, où $k\in\C$. Notons $u$ l'endomorphisme de $\C^4$ associé à $A$ dans la base canonique $(e_1,e_2,e_3,e_4)$. Par lecture de la matrice $A$, une base de l'image de $u$ est $(e_2,e_0)$, où $e_0=e_1+ke_2+e_3+e_4$. Dans une base de $\C^4$ obtenue en complétant $(e_2,e_0)$, l'endomorphisme $u$ a pour matrice
+\[
+M=\left(\begin{array}{cc|cc}0&3&*&*\\1&k&*&*\\\hline0&0&0&0\\0&0&0&0\end{array}\right),
+\]
+donc le polynôme caractéristique de $u$ est $X^2(X^2-kX-3)$. Le sous-espace propre associé à la valeur propre $0$ est de dimension $4-2=2$ puisque $u$ est de rang $2$.
+\begin{itemize}
+\item Si $k^2+12\neq0$, le trinôme $X^2-kX-3$ a deux racines $\lambda_1$ et $\lambda_2$ distinctes non nulles. Les sous-espaces propres associés étant de dimension supérieure ou égale à $1$, la matrice $A$ est diagonalisable puisque la somme des dimensions des sous-espaces propres est supérieure ou égale à $4$.
+\item Si $k^2+12=0$, c'est-à-dire si $k=\pm2i\sqrt3$, le trinôme $X^2-kX-3$ a une seule racine $\lambda=\dfrac k2$. Le sous-espace propre est obtenu en résolvant :
+\[
+\left\{\begin{array}{l}-\lambda x+y=0\\x+(k-\lambda)y+z+t=0\\y-\lambda z=0\\y-\lambda t=0.\end{array}\right.
+\]
+Il est de dimension $1$, engendré par $(1,\lambda,1,1)^{\mathsf T}$. La somme des dimensions des sous-espaces propres valant $3$, la matrice $A$ n'est pas diagonalisable.
+\end{itemize}

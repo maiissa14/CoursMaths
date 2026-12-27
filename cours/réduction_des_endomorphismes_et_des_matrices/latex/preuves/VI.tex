@@ -1,0 +1,252 @@
+\partieannexe{VI}{Diagonalisation}
+
+% [R208]
+\preuve{Théorème~\ref{e:R208}}{R208}
+On raisonne par double implication.
+
+$\Rightarrow$ Supposons que $u$ soit diagonalisable. Il existe donc une base $\mathcal B=(e_1,\dots,e_n)$ de $E$ telle que $\operatorname{Mat}_{\mathcal B}(u)=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ avec $\lambda_1,\dots,\lambda_n\in\K$ (pas forcément distincts). Donc, pour tout $i\in\intn{1}{n}$, $u(e_i)=\lambda_ie_i$, donc $e_i$ est un vecteur propre de $u$.
+
+$\Leftarrow$ Supposons qu'il existe une base $\mathcal B=(e_1,\dots,e_n)$ de $E$ avec $e_1,\dots,e_n$ vecteurs propres de $u$. Donc, pour tout $i\in\intn{1}{n}$, il existe $\lambda_i\in\K$ tel que $u(e_i)=\lambda_ie_i$. Donc $\operatorname{Mat}_{\mathcal B}(u)=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, donc $u$ est diagonalisable.
+\finpreuve
+
+% [R212]
+\preuve{Proposition~\ref{e:R212}}{R212}
+% [R212]
+\textbf{Première preuve.} Soit $A$ la matrice de $u$ dans la base $\mathcal B$ de $E$.
+
+\begin{itemize}
+\item Si $u$ est diagonalisable, il existe une base $\mathcal B'$ de $E$ dans laquelle la matrice $D$ de $u$ est diagonale, et donc les matrices $A$ et $D$ sont semblables comme matrices d'un même endomorphisme.
+\item Supposons $A$ diagonalisable et prenons une matrice $D$ diagonale et une matrice $P$ inversible telles que $A=PDP^{-1}$. Considérons alors la base $\mathcal B'$ de $E$ telle que $\operatorname{Mat}_{\mathcal B}(\mathcal B')=P$. Les formules de changement de base nous disent que la matrice de $u$ dans $\mathcal B'$ est $P^{-1}AP$, c'est-à-dire $D$. Donc $u$ est diagonalisable.
+\end{itemize}
+
+% [R212]
+\textbf{Deuxième preuve.}
+
+$\Rightarrow$ Soit $u$ un endomorphisme diagonalisable. Si $D$ est la matrice de $u$ dans la base $(v_1,\dots,v_n)$ formée de vecteurs propres, alors $D$ est une matrice diagonale. En effet, comme $u(v_i)=\lambda_iv_i$, la matrice $D$ est diagonale et le $i$-ème coefficient de la diagonale est $\lambda_i$. Si $A$ est la matrice de $u$ dans une base $\mathcal B$ quelconque, alors $A$ est semblable à la matrice $D$ ci-dessus. Il existe donc $P$ inversible telle que $D=P^{-1}AP$ soit diagonale.
+
+$\Leftarrow$ Soit $A$ une matrice diagonalisable. L'endomorphisme $u$, considéré comme une application $u\colon\K^n\to\K^n$, s'écrit $u(X)=AX$, où les coordonnées de $X$ s'expriment dans la base canonique $(Y_1,\dots,Y_n)$ :
+\[
+Y_1=\begin{pmatrix}1\\0\\0\\\vdots\end{pmatrix},\qquad Y_2=\begin{pmatrix}0\\1\\0\\\vdots\end{pmatrix},\qquad\dots
+\]
+Soit $P$ une matrice telle que $D=P^{-1}AP$ soit une matrice diagonale. Notons $\lambda_1,\dots,\lambda_n$ les coefficients de la diagonale et $(X_1,\dots,X_n)$ les vecteurs colonnes de $P$. Ils s'obtiennent aussi comme $X_i=PY_i$. Montrons que $X_i$ est un vecteur propre de $u$, associé à la valeur propre $\lambda_i$ :
+\[
+u(X_i)=AX_i=(PDP^{-1})(PY_i)=PDY_i=P(\lambda_iY_i)=\lambda_i(PY_i)=\lambda_iX_i.
+\]
+Comme $P$ est inversible, $(X_1,\dots,X_n)$ est une base de vecteurs propres.
+
+Pour un espace $E$ quelconque muni de la base $\mathcal B$, on note $x_i$ le vecteur de $E$ dont la colonne des coordonnées dans $\mathcal B$ est $X_i$. L'égalité $AX_i=\lambda_iX_i$ donne $u(x_i)=\lambda_ix_i$, et $(x_1,\dots,x_n)$ est une base de $E$ car $P$ est inversible : $u$ est diagonalisable. \etapeajoutee
+\finpreuve
+
+% [R214]
+\preuve{Propriété~\ref{e:R214}}{R214}
+Comme $\operatorname{Mat}_{\mathcal B}(u)=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, chaque $x_i$ est un vecteur propre de $u$ associé à $\lambda_i$. Pour tout $\lambda\in\K$ :
+\[
+\begin{aligned}
+\lambda\in\operatorname{Sp}(u)
+&\iff\operatorname{Ker}(u-\lambda\,\mathrm{id}_E)\neq\{0_E\}\\
+&\iff\operatorname{Mat}_{\mathcal B}(u-\lambda\,\mathrm{id}_E)\text{ n'est pas inversible}\\
+&\iff\operatorname{diag}(\lambda_1-\lambda,\dots,\lambda_n-\lambda)\text{ n'est pas inversible}\\
+&\iff\lambda\in\{\lambda_1,\dots,\lambda_n\}.
+\end{aligned}
+\]
+Pour les multiplicités, notons $\mu_1,\dots,\mu_r$ les valeurs distinctes de la diagonale et $n_i$ le nombre de fois où $\mu_i$ y apparaît. Alors
+\[
+\chi_u=\chi_D=\prod_{i=1}^r(X-\mu_i)^{n_i},
+\]
+où $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$. Donc $m(\mu_i)=n_i$ pour tout $i\in\intn{1}{r}$. Le cas d'une matrice $A$ semblable à $D$ s'en déduit, $A$ et $D$ ayant le même polynôme caractéristique (\ref{e:R147}).
+\finpreuve
+
+% [R215]
+\preuve{Propriété~\ref{e:R215}}{R215}
+% [R215]
+\textbf{Première preuve.} Notons $u$ l'endomorphisme de $\K^n$ canoniquement associé à $A$ et $\mathcal B_n$ la base canonique de $\K^n$. Soit $P\in\mathrm{GL}_n(\K)$ de colonnes $C_1,\dots,C_n$. Se donner $P$ revient à se donner une base $(C_1,\dots,C_n)$ de $\K^n$. Par ailleurs, $P=P_{\mathcal B_n}^{(C_1,\dots,C_n)}$. On a les équivalences :
+\[
+\begin{aligned}
+&(C_1,\dots,C_n)\text{ est une base de vecteurs propres de }A\\
+&\iff\forall i\in\intn{1}{n},\ \exists\lambda_i\in\K,\quad u(C_i)=\lambda_iC_i\\
+&\iff\exists\lambda_1,\dots,\lambda_n\in\K,\quad\operatorname{Mat}_{(C_1,\dots,C_n)}(u)=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\\
+&\iff\exists\lambda_1,\dots,\lambda_n\in\K,\quad P^{-1}\operatorname{Mat}_{\mathcal B_n}(u)P=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\\
+&\iff\exists\lambda_1,\dots,\lambda_n\in\K,\quad A=P\operatorname{diag}(\lambda_1,\dots,\lambda_n)P^{-1}.
+\end{aligned}
+\]
+Ainsi, $\K^n$ possède une base formée de vecteurs propres de $A$ si et seulement si $A$ est semblable à une matrice diagonale.
+
+% [R215]
+\textbf{Deuxième preuve.} Soient $P\in\mathrm{GL}_n(\K)$ et $D$ diagonale telles que $A=PDP^{-1}$, ou encore $AP=PD$. Notons $P=(C_1\dots C_n)$. Alors $AP=(AC_1\dots AC_n)$ et $PD=(\lambda_1C_1\dots\lambda_nC_n)$. En identifiant les colonnes, on obtient :
+\[
+\forall j\in\intn{1}{n},\quad AC_j=\lambda_jC_j.
+\]
+Les colonnes de $P$ sont donc des vecteurs propres de la matrice $A$. Réciproquement, ces relations donnent $AP=PD$, donc $A=PDP^{-1}$ puisque $P$ est inversible.
+\finpreuve
+
+% [R217]
+\preuve{Théorème~\ref{e:R217}}{R217}
+On raisonne par double implication.
+
+$\Rightarrow$ Supposons que $u$ soit diagonalisable. Il existe donc une base $(e_1,\dots,e_n)$ de $E$ formée de vecteurs propres de $u$ (\ref{e:R208}). Pour tout $i\in\intn{1}{n}$, $e_i$ appartient à un sous-espace propre, donc $e_i\in\displaystyle\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u)$ : la somme est directe d'après~\ref{e:R92}. Ainsi
+\[
+E=\operatorname{Vect}(e_1,\dots,e_n)\subset\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u).
+\]
+L'autre inclusion est triviale, donc $\displaystyle\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u)=E$. Tout vecteur de $E$ s'écrit donc de manière unique comme somme d'éléments des sous-espaces propres.
+
+$\Leftarrow$ Supposons que $E=\displaystyle\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u)$. Soit $\mathcal B=(e_1,\dots,e_n)$ une base adaptée à cette décomposition en somme directe, obtenue par concaténation de bases des sous-espaces propres. Chaque $e_i$ est un vecteur propre de $u$ : $u(e_i)=\lambda_ie_i$. La matrice de $u$ dans $\mathcal B$ est donc diagonale, et $u$ est diagonalisable.
+\finpreuve
+
+% [R218]
+\preuve{Théorème~\ref{e:R218}}{R218}
+La somme des sous-espaces propres est directe (\ref{e:R92}), donc, d'après le théorème~\ref{e:R217},
+\[
+u\text{ diagonalisable}\iff\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u)=E\iff\dim E=\sum_{\lambda\in\operatorname{Sp}(u)}\dim E_\lambda(u).
+\]
+\finpreuve
+
+% [R219]
+\preuve{Propriété~\ref{e:R219}}{R219}
+En prenant dans chaque $F_i$ des vecteurs en constituant une base, on obtient une famille génératrice de $E$, constituée de vecteurs propres, de laquelle on peut extraire une base de $E$.
+\finpreuve
+
+% [R221]
+\preuve{Théorème~\ref{e:R221}}{R221}
+% [R221]
+\textbf{Première preuve.}
+
+$\Rightarrow$ Supposons que $u$ soit diagonalisable. Notons $\lambda_1,\dots,\lambda_p$ les valeurs propres distinctes de $u$. Soit $\mathcal B$ une base de vecteurs propres de $u$, adaptée à la décomposition en somme directe $E=\displaystyle\bigoplus_{i=1}^pE_{\lambda_i}(u)$. La matrice de $u$ dans $\mathcal B$ est diagonale par blocs, de blocs $\lambda_iI_{\dim E_{\lambda_i}(u)}$. Donc
+\[
+\chi_u(X)=\det(X\,\mathrm{id}_E-u)=\prod_{i=1}^p(X-\lambda_i)^{\dim E_{\lambda_i}(u)}
+\]
+(déterminant diagonal). Donc $\chi_u$ est scindé sur $\K$, et l'ordre de multiplicité de $\lambda_i$ est $\dim E_{\lambda_i}(u)$, pour tout $i\in\intn{1}{p}$.
+
+$\Leftarrow$ Supposons que $\chi_u$ soit scindé sur $\K$ et que $m(\lambda)=\dim E_\lambda(u)$ pour toute valeur propre $\lambda$. On a alors :
+\[
+\dim E=\deg(\chi_u)=\sum_{\lambda\in\operatorname{Sp}(u)}m(\lambda)=\sum_{\lambda\in\operatorname{Sp}(u)}\dim E_\lambda(u),
+\]
+donc $u$ est diagonalisable (\ref{e:R218}).
+
+% [R221]
+\textbf{Deuxième preuve.}
+
+$\Rightarrow$ Supposons $u$ diagonalisable et notons $\lambda_1,\dots,\lambda_r$ ses valeurs propres et $m(\lambda_1),\dots,m(\lambda_r)$ leurs multiplicités respectives. Comme $u$ est diagonalisable, il existe une base $\mathcal B$ dans laquelle la matrice de $u$ est une matrice diagonale $D$. Notons $n_i$ le nombre de fois où $\lambda_i$ apparaît dans la diagonale de $D$. On a alors
+\[
+\chi_u(X)=\chi_D(X)=\prod_{i=1}^r(X-\lambda_i)^{n_i}.
+\]
+Cela prouve que $\chi_u$ est scindé sur $\K$ et que $m(\lambda_i)=n_i$ pour tout $i\in\intn{1}{r}$. Comme $D$ est diagonale, pour tout $i\in\intn{1}{r}$, il existe $n_i$ vecteurs $v$ de la base $\mathcal B$ de $E$ tels que $u(v)=\lambda_iv$. Il existe donc $n_i$ vecteurs linéairement indépendants dans $E_{\lambda_i}(u)$, d'où $\dim E_{\lambda_i}(u)\geq n_i=m(\lambda_i)$. Enfin, on sait que $\dim E_{\lambda_i}(u)\leq m(\lambda_i)$ (\ref{e:R196}), d'où l'égalité.
+
+$\Leftarrow$ On suppose que $\chi_u$ est scindé sur $\K$ et que, pour toute racine $\lambda_i$ (avec $i\in\intn{1}{r}$), on a $\dim E_{\lambda_i}(u)=m(\lambda_i)$. En particulier,
+\[
+\chi_u(X)=\prod_{i=1}^r(X-\lambda_i)^{m(\lambda_i)}.
+\]
+Notons $F=E_{\lambda_1}(u)+\dots+E_{\lambda_r}(u)$. Les sous-espaces propres sont en somme directe (\ref{e:R92}), donc $F=E_{\lambda_1}(u)\oplus\dots\oplus E_{\lambda_r}(u)$. Ainsi (\ref{e:R18}),
+\[
+\dim F=\sum_{i=1}^r\dim E_{\lambda_i}(u)=\sum_{i=1}^rm(\lambda_i)=\deg\chi_u=\dim E.
+\]
+On en conclut, puisque $F\subset E$ et $\dim F=\dim E$, que $F=E$. Pour chaque $i\in\intn{1}{r}$, soit $\mathcal B_i$ une base de $E_{\lambda_i}(u)$, et soit $\mathcal B=\displaystyle\bigcup_{i=1}^r\mathcal B_i$. Alors $\mathcal B$ est une base de $E$ (puisque c'est une base de $F$) formée de vecteurs propres de $u$, ce qui prouve que $u$ est diagonalisable.
+\finpreuve
+
+% [R225]
+\preuve{Théorème~\ref{e:R225}}{R225}
+% [R225]
+\textbf{Première preuve.} Soient $\lambda_1,\dots,\lambda_n$ les $n$ valeurs propres distinctes et $e_1,\dots,e_n$ des vecteurs propres respectivement associés. Comme les valeurs propres sont distinctes, la famille $(e_1,\dots,e_n)$ est libre (\ref{e:R94}). Comme elle est de cardinal $n=\dim E$, c'est une base de $E$, formée de vecteurs propres de $u$. Donc $u$ est diagonalisable (\ref{e:R208}). Pour une matrice $A$, on applique ce qui précède à l'endomorphisme de $\K^n$ canoniquement associé. Enfin, les $n$ valeurs propres sont alors simples, donc chaque sous-espace propre est de dimension $1$ (\ref{e:R198}).
+
+% [R226]
+\textbf{Deuxième preuve.} Soient $\lambda_1,\dots,\lambda_n$ les valeurs propres distinctes de $A$ et $X_1,\dots,X_n$ des vecteurs propres associés. La famille $(X_1,\dots,X_n)$ est libre, car les valeurs propres sont distinctes. Comme cette famille possède $n$ éléments, c'est une base de $\K^n$. La matrice $P$ dont les colonnes sont $X_1,\dots,X_n$ est inversible car ses colonnes forment une base de $\K^n$. On pose $D=P^{-1}AP$.
+
+Notons $(Y_1,\dots,Y_n)$ la base canonique de $\K^n$, où $Y_i$ a un $1$ en position $i$ et des $0$ ailleurs. On remarque que la multiplication $MY_i$ renvoie la $i$-ème colonne de la matrice $M$. En particulier, $PY_i=X_i$ et donc $Y_i=P^{-1}X_i$. Calculons $DY_i$ pour chaque $i\in\intn{1}{n}$ :
+\[
+\begin{aligned}
+DY_i&=(P^{-1}AP)Y_i=(P^{-1}A)PY_i\\
+&=(P^{-1}A)X_i=P^{-1}(AX_i)\\
+&=P^{-1}(\lambda_iX_i)=\lambda_iP^{-1}X_i\\
+&=\lambda_iY_i.
+\end{aligned}
+\]
+On a utilisé le fait que $X_i$ est un vecteur propre associé à la valeur propre $\lambda_i$. Ainsi, la $i$-ème colonne de $D$, qui est $DY_i$, est $\lambda_iY_i$. La matrice $D$ est donc bien la matrice diagonale dont les coefficients diagonaux sont les $\lambda_i$ :
+\[
+D=\begin{pmatrix}\lambda_1&0&\dots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\dots&0&\lambda_n\end{pmatrix}.
+\]
+\finpreuve
+
+% [R227]
+\preuve{Théorème~\ref{e:R227}}{R227}
+% [R227]
+\textbf{Première preuve.} Supposons que $\chi_u$ soit scindé à racines simples. Alors $\chi_u(X)=\displaystyle\prod_{i=1}^p(X-\lambda_i)^1$, $p$ étant le nombre de valeurs propres distinctes. Or $\deg(\chi_u)=n$, donc $\displaystyle\sum_{i=1}^n1=n$. Donc il y a $p=n$ valeurs propres distinctes, donc $u$ est diagonalisable (\ref{e:R225}).
+
+% [R227]
+\textbf{Deuxième preuve.} Dans ce cas, la multiplicité $m(\lambda)$ vaut $1$ pour chaque valeur propre $\lambda$. On a $1\leq\dim E_\lambda(u)\leq m(\lambda)$ (\ref{e:R196}), donc la dimension de chaque sous-espace propre vaut aussi $1$. D'après le théorème~\ref{e:R221}, l'endomorphisme (ou la matrice) est diagonalisable.
+\finpreuve
+
+% [R229]
+\preuve{Théorème~\ref{e:R229}}{R229}
+% [R229]
+\textbf{Première preuve.}
+
+\textbf{L'homothétie.} Soit $\mathcal B$ une base quelconque de $E$. Alors $\operatorname{Mat}_{\mathcal B}(h)=kI_n=\operatorname{diag}(k,\dots,k)$, donc $h$ est diagonalisable, $\chi_h=(X-k)^n$, $\operatorname{Sp}(h)=\{k\}$, $E_k(h)=E$ et $m(k)=n=\dim E$.
+
+\textbf{Le projecteur.} L'application $p$ est définie par $x\mapsto x_F$, où $x=x_F+x_G$ avec $x_F\in F$ et $x_G\in G$. Soient $\mathcal B_F=(f_1,\dots,f_r)$ une base de $F$, $\mathcal B_G=(g_{r+1},\dots,g_n)$ une base de $G$ et $\mathcal B=\mathcal B_F\cup\mathcal B_G$ une base adaptée à la décomposition en somme directe. Alors
+\[
+\operatorname{Mat}_{\mathcal B}(p)=\operatorname{diag}(\underbrace{1,\dots,1}_{r},\underbrace{0,\dots,0}_{n-r}),
+\]
+donc $p$ est diagonalisable et $\chi_p=(X-1)^rX^{n-r}$. On rappelle que $F=E_1(p)=\operatorname{Ker}(\mathrm{id}_E-p)$ et $G=E_0(p)=\operatorname{Ker}(p)$ ; si $F\neq\{0_E\}$ et $F\neq E$, on a donc $\operatorname{Sp}(p)=\{0,1\}$, $m(1)=r$ et $m(0)=n-r$.
+
+\textbf{La symétrie.} L'application $s$ est définie par $x\mapsto x_F-x_G$. Dans la même base,
+\[
+\operatorname{Mat}_{\mathcal B}(s)=\operatorname{diag}(\underbrace{1,\dots,1}_{r},\underbrace{-1,\dots,-1}_{n-r}),
+\]
+donc $s$ est diagonalisable et $\chi_s=(X-1)^r(X+1)^{n-r}$. On rappelle que $F=E_1(s)=\operatorname{Ker}(\mathrm{id}_E-s)=\operatorname{Ker}(s-\mathrm{id}_E)$ et $G=E_{-1}(s)=\operatorname{Ker}(-\mathrm{id}_E-s)$ ; si $F\neq\{0_E\}$ et $F\neq E$, on a donc $\operatorname{Sp}(s)=\{-1,1\}$, $m(1)=r$ et $m(-1)=n-r$.
+
+% [R229]
+\textbf{Deuxième preuve} (par les sous-espaces propres). Si $p=0$ ou $p=\mathrm{id}_E$, c'est immédiat. Sinon, pour $v=x\in F$, on a $p(x)=x$ : ces $x$ non nuls sont les vecteurs propres pour la valeur propre $1$, et $F=\operatorname{Ker}(p-\mathrm{id}_E)=E_1(p)$. Pour $v=y\in G$, on a $p(y)=0$ : ces $y$ non nuls sont les vecteurs propres pour la valeur propre $0$, et $G=\operatorname{Ker}p=E_0(p)$. Comme $E=F\oplus G$, la réunion d'une base de $E_1(p)$ et d'une base de $E_0(p)$ forme une base de vecteurs propres de $E$. Ainsi $p$ est diagonalisable.
+
+De même, $F=\operatorname{Ker}(s-\mathrm{id}_E)=E_1(s)$ et $G=\operatorname{Ker}(s+\mathrm{id}_E)=E_{-1}(s)$, avec $E=E_1(s)\oplus E_{-1}(s)$, donc $s$ est diagonalisable.
+\finpreuve
+
+% [R230]
+\preuve{Propriété~\ref{e:R230}}{R230}
+Comme $u$ est diagonalisable, $E=\displaystyle\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u)$ (\ref{e:R217}). Soit $x\in E$. Il s'écrit $x=\displaystyle\sum_{\lambda\in\operatorname{Sp}(u)}x_\lambda$ avec $x_\lambda\in E_\lambda(u)$, et, par définition de $p_\lambda$, $x_\lambda=p_\lambda(x)$. Donc
+\[
+u(x)=\sum_{\lambda\in\operatorname{Sp}(u)}u(x_\lambda)=\sum_{\lambda\in\operatorname{Sp}(u)}\lambda x_\lambda=\sum_{\lambda\in\operatorname{Sp}(u)}\lambda\,p_\lambda(x).
+\]
+Ainsi $u=\displaystyle\sum_{\lambda\in\operatorname{Sp}(u)}\lambda\,p_\lambda$. \etapeajoutee
+\finpreuve
+
+% [R234]
+\preuve{Propriété~\ref{e:R234}}{R234}
+D'après la propriété~\ref{e:R169}, appliquée à l'endomorphisme canoniquement associé à $A$, on a $\chi_A=X^{n-1}\bigl(X-\operatorname{tr}(A)\bigr)$. De plus, $\dim E_0(A)=\dim\operatorname{Ker}A=n-\operatorname{rg}A=n-1$.
+
+Si $\operatorname{tr}(A)=\lambda\neq0$ : si $n=1$, $A$ est déjà diagonale. Si $n\geq2$, $\chi_A$ est scindé, $0$ est valeur propre de multiplicité $n-1=\dim E_0(A)$ et $\lambda$ est valeur propre simple, donc $\dim E_\lambda(A)=1$ (\ref{e:R198}). D'après le théorème~\ref{e:R221}, $A$ est diagonalisable.
+
+Si $\operatorname{tr}(A)=0$ : alors $n\geq2$ (une matrice d'ordre $1$ et de rang $1$ a une trace non nulle) et $\chi_A=X^n$. La seule valeur propre est $0$, de multiplicité $n$, mais $\dim E_0(A)=n-1<n$. D'après le théorème~\ref{e:R221}, $A$ n'est pas diagonalisable. \etapeajoutee
+\finpreuve
+
+% [R236]
+\preuve{Proposition~\ref{e:R236}}{R236}
+Si $A$ est diagonalisable, il existe $P$ inversible et $D$ diagonale telles que $A=PDP^{-1}$. Alors les égalités
+\[
+A^{\mathsf T}=(P^{-1})^{\mathsf T}D^{\mathsf T}P^{\mathsf T}=(P^{\mathsf T})^{-1}D^{\mathsf T}P^{\mathsf T}
+\]
+montrent que $A^{\mathsf T}$ est semblable à la matrice diagonale $D^{\mathsf T}=D$, donc est également diagonalisable. La réciproque s'obtient en appliquant ce qui précède à la matrice $A^{\mathsf T}$.
+\finpreuve
+
+% [R237]
+\preuve{Propriété~\ref{e:R237}}{R237}
+Soient $P$ inversible et $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ telles que $A=PDP^{-1}$. On a $A^0=I_n=PD^0P^{-1}$ et, si $A^k=PD^kP^{-1}$, alors $A^{k+1}=PD^kP^{-1}PDP^{-1}=PD^{k+1}P^{-1}$. Ainsi, pour tout $k\in\N$, $A^k=PD^kP^{-1}$ avec $D^k=\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k)$ : $A^k$ est diagonalisable.
+
+Si de plus $A$ est inversible, alors $D=P^{-1}AP$ est inversible, donc les $\lambda_i$ sont non nuls, et $A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}$ avec $D^{-1}=\operatorname{diag}(\lambda_1^{-1},\dots,\lambda_n^{-1})$ : $A^{-1}$ est diagonalisable. \etapeajoutee
+\finpreuve
+
+% [R239]
+\preuve{Proposition~\ref{e:R239}}{R239}
+Notons $\lambda_1,\dots,\lambda_r$ les valeurs propres distinctes de $u$. Comme $u$ est diagonalisable, $E=E_{\lambda_1}(u)\oplus\dots\oplus E_{\lambda_r}(u)$ (\ref{e:R217}). Soit $x\in F$, décomposé en $x=x_1+\dots+x_r$ avec $x_i\in E_{\lambda_i}(u)$. Montrons que chaque $x_i$ appartient à $F$.
+
+Fixons $i\in\intn{1}{r}$ et notons $v$ la composée des applications $u-\lambda_j\,\mathrm{id}_E$, pour $j\in\intn{1}{r}$ avec $j\neq i$ (si $r=1$, $v=\mathrm{id}_E$). Le sous-espace $F$ étant stable par $u$, il est stable par chaque $u-\lambda_j\,\mathrm{id}_E$, donc $v(x)\in F$. Pour tout $k\in\intn{1}{r}$, comme $(u-\lambda_j\,\mathrm{id}_E)(x_k)=(\lambda_k-\lambda_j)x_k$, on a
+\[
+v(x_k)=\Bigl(\prod_{j\neq i}(\lambda_k-\lambda_j)\Bigr)x_k,
+\]
+qui est nul si $k\neq i$. Donc $v(x)=\Bigl(\displaystyle\prod_{j\neq i}(\lambda_i-\lambda_j)\Bigr)x_i$, avec un coefficient non nul. Ainsi $x_i\in F$.
+
+On en déduit que $F=\displaystyle\sum_{i=1}^r\bigl(F\cap E_{\lambda_i}(u)\bigr)$. La concaténation de bases des $F\cap E_{\lambda_i}(u)$ est donc une famille génératrice de $F$ ; elle est libre car les $E_{\lambda_i}(u)$ sont en somme directe. C'est une base de $F$ formée de vecteurs propres de $u_F$, donc $u_F$ est diagonalisable (\ref{e:R208}). \etapeajoutee
+\finpreuve
+
+% [R247]
+\preuve{Propriété~\ref{e:R247}}{R247}
+La matrice $A=C^{\mathsf T}$ a les coefficients $a_0,\dots,a_{n-1}$ sur sa dernière ligne, et $\chi_A=\chi_C=P$ (\ref{e:R150} et~\ref{e:R165}). D'après l'exemple « Transposée d'une matrice compagnon » (page~\pageref{ex:R122}), $\lambda\in\K$ est valeur propre de $A$ si et seulement si $P(\lambda)=0$, et le sous-espace propre $E_\lambda(A)$ est alors une droite. D'après le théorème~\ref{e:R221}, $A$ est donc diagonalisable si et seulement si $P$ est scindé sur $\K$ et $m(\lambda)=\dim E_\lambda(A)=1$ pour toute valeur propre $\lambda$, c'est-à-dire si et seulement si $P$ est scindé à racines simples. Enfin, $C=A^{\mathsf T}$ est diagonalisable si et seulement si $A$ l'est (\ref{e:R236}). \etapeajoutee
+\finpreuve

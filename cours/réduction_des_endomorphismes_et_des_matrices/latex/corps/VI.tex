@@ -1,0 +1,378 @@
+\section{Diagonalisation}
+
+On cherche ici les endomorphismes et les matrices qu'une base de vecteurs propres permet de rendre diagonaux.
+
+\subsection{Endomorphismes et matrices diagonalisables}
+
+\subsubsection{Définitions}
+
+% [R206]
+\begin{defn}{Endomorphisme diagonalisable}{R206}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. On dit que $u$ est \textbf{diagonalisable} lorsqu'il existe une base de $E$ dans laquelle la matrice de $u$ est diagonale.
+\end{defn}
+
+% [R207]
+\begin{defn}{Base de diagonalisation}{R207}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$ diagonalisable. Une base de $E$ dans laquelle la matrice de $u$ est diagonale s'appelle une \textbf{base de diagonalisation} de $u$. Elle est constituée de vecteurs propres de $u$, et elle n'est pas unique.
+\end{defn}
+
+% [R208]
+\begin{thm}{Diagonalisable et base de vecteurs propres}{R208}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. Alors $u$ est diagonalisable si et seulement s'il existe une base de $E$ formée de vecteurs propres de $u$.
+\end{thm}
+\principe{La matrice de $u$ dans une base $(e_1,\dots,e_n)$ est $\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ exactement lorsque $u(e_i)=\lambda_ie_i$ pour tout $i$.}
+\renvoipreuve{R208}
+
+% [R209]
+\begin{defn}{Matrice diagonalisable}{R209}
+Soit $A\in\mathcal M_n(\K)$. On dit que $A$ est \textbf{diagonalisable} (sur $\K$) lorsqu'elle est semblable à une matrice diagonale de $\mathcal M_n(\K)$, c'est-à-dire lorsqu'il existe $P\in\mathrm{GL}_n(\K)$ et $D\in\mathcal M_n(\K)$ diagonale telles que $A=PDP^{-1}$.
+\end{defn}
+
+% [R210]
+\begin{encadre}{Remarque}
+Soit $A\in\mathcal M_n(\R)$. On dit que $A$ est \textbf{diagonalisable sur $\R$} (respectivement \textbf{sur $\C$}) lorsqu'il existe une matrice $P$ inversible à coefficients réels (respectivement complexes) telle que $P^{-1}AP$ soit diagonale.
+\end{encadre}
+
+% [R211]
+\begin{encadre}{Vocabulaire}
+Montrer que $A$ est diagonalisable, c'est montrer qu'elle est semblable à une matrice diagonale, sans forcément expliciter la matrice de passage $P$. \textbf{Diagonaliser} $A$, c'est montrer qu'elle est diagonalisable et expliciter $P$ : on cherche $D$ diagonale et $P$ inversible telles que $A=PDP^{-1}$.
+
+Diagonaliser un endomorphisme $u$, c'est trouver une base de diagonalisation de $u$, c'est-à-dire une base de vecteurs propres de $u$. Lorsque $u$ est diagonalisable, on l'obtient par concaténation de bases de chacun des sous-espaces propres.
+\end{encadre}
+
+\subsubsection{Lien entre endomorphisme et matrice}
+
+% [R212]
+\begin{prop}{Diagonalisabilité de l'endomorphisme et de sa matrice}{R212}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$, $u\in\mathcal L(E)$, $\mathcal B$ une base quelconque de $E$ et $A=\operatorname{Mat}_{\mathcal B}(u)$. Alors $u$ est diagonalisable si et seulement si $A$ est diagonalisable.
+\end{prop}
+\principe{Les matrices de $u$ dans deux bases sont semblables, et une matrice inversible $P$ est la matrice de passage de $\mathcal B$ à une nouvelle base de $E$.}
+\renvoipreuve{R212}
+
+% [R213]
+\begin{corol}{Endomorphisme canoniquement associé}{R213}
+Soit $A\in\mathcal M_n(\K)$. La matrice $A$ est diagonalisable si et seulement si l'endomorphisme de $\K^n$ canoniquement associé à $A$ est diagonalisable, c'est-à-dire si et seulement si $\K^n$ possède une base formée de vecteurs propres de $A$.
+\end{corol}
+
+\subsubsection{La matrice \texorpdfstring{$P$}{P} et la matrice \texorpdfstring{$D$}{D}}
+
+% [R214]
+\begin{propriete}{Diagonale formée des valeurs propres}{R214}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$, $u\in\mathcal L(E)$ et $\mathcal B=(x_1,\dots,x_n)$ une base de $E$ telle que $\operatorname{Mat}_{\mathcal B}(u)=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ avec $\lambda_1,\dots,\lambda_n\in\K$. Alors, pour tout $i\in\intn{1}{n}$, $x_i$ est un vecteur propre de $u$ associé à $\lambda_i$, on a $\operatorname{Sp}(u)=\{\lambda_1,\dots,\lambda_n\}$, et chaque valeur propre apparaît sur la diagonale autant de fois que son ordre de multiplicité.
+
+De même, si $A\in\mathcal M_n(\K)$ est semblable à $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, les coefficients diagonaux de $D$ sont les valeurs propres de $A$, comptées avec multiplicité.
+\end{propriete}
+\principe{Une valeur $\lambda$ est propre si et seulement si $\operatorname{diag}(\lambda_1-\lambda,\dots,\lambda_n-\lambda)$ n'est pas inversible ; le polynôme caractéristique se lit sur la diagonale.}
+\renvoipreuve{R214}
+
+% [R215]
+\begin{propriete}{Colonnes de \texorpdfstring{$P$}{P} et relation \texorpdfstring{$AP=PD$}{AP=PD}}{R215}
+Soient $A\in\mathcal M_n(\K)$, $P\in\mathcal M_n(\K)$ de colonnes $C_1,\dots,C_n$, et $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$. Alors $P$ est inversible et $A=PDP^{-1}$ si et seulement si $(C_1,\dots,C_n)$ est une base de $\K^n$ telle que
+\[
+\forall j\in\intn{1}{n},\quad AC_j=\lambda_jC_j.
+\]
+La matrice $P$ est alors la matrice de passage de la base canonique de $\K^n$ à une base de vecteurs propres de $A$.
+\end{propriete}
+\principe{La relation $P^{-1}AP=D$ équivaut à $AP=PD$, que l'on lit colonne par colonne.}
+\renvoipreuve{R215}
+
+% [R216]
+\begin{encadre}{Remarque}
+Il n'y a unicité ni de la matrice de passage $P$ ni de la matrice diagonale $D$. L'ordre choisi pour les vecteurs propres en colonnes de $P$ détermine l'ordre des valeurs propres associées sur la diagonale de $D$.
+\end{encadre}
+
+\subsection{Critères de diagonalisabilité}
+
+\subsubsection{Par les sous-espaces propres}
+
+% [R217]
+\begin{thm}{Diagonalisable et somme directe des sous-espaces propres}{R217}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. Alors $u$ est diagonalisable si et seulement si
+\[
+E=\bigoplus_{\lambda\in\operatorname{Sp}(u)}E_\lambda(u).
+\]
+\end{thm}
+\principe{Une base de vecteurs propres est contenue dans la somme des sous-espaces propres ; réciproquement, une base adaptée à la somme directe est formée de vecteurs propres.}
+\renvoipreuve{R217}
+
+% [R218]
+\begin{thm}{Diagonalisable et somme des dimensions}{R218}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. Alors $u$ est diagonalisable si et seulement si
+\[
+\dim E=\sum_{\lambda\in\operatorname{Sp}(u)}\dim E_\lambda(u).
+\]
+\end{thm}
+\principe{La somme des sous-espaces propres est toujours directe.}
+\renvoipreuve{R218}
+
+% [R219]
+\begin{propriete}{Sous-espaces stables où \texorpdfstring{$u$}{u} induit des homothéties}{R219}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. S'il existe des sous-espaces vectoriels $F_1,\dots,F_p$ de $E$, stables par $u$, sur chacun desquels $u$ induit une homothétie, et tels que $E=\displaystyle\sum_{i=1}^pF_i$, alors $u$ est diagonalisable.
+\end{propriete}
+\principe{Des bases des $F_i$ forment une famille génératrice de $E$ formée de vecteurs propres.}
+\renvoipreuve{R219}
+
+% [R220]
+\renvoimethode{R220}{Montrer qu'il y a assez de vecteurs propres}
+
+\subsubsection{Par le polynôme caractéristique}
+
+% [R221]
+\begin{thm}{Critère par le polynôme caractéristique}{R221}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. Alors $u$ est diagonalisable si et seulement si les deux conditions suivantes sont vérifiées :
+\begin{enumerate}
+\item le polynôme caractéristique $\chi_u$ est scindé sur $\K$ ;
+\item pour tout $\lambda\in\operatorname{Sp}(u)$, $\dim E_\lambda(u)=m(\lambda)$.
+\end{enumerate}
+\end{thm}
+\principe{Pour le sens direct, on lit $\chi_u$ sur la matrice dans une base de vecteurs propres. Pour la réciproque, la somme des dimensions des sous-espaces propres vaut alors $\deg\chi_u=\dim E$.}
+\renvoipreuve{R221}
+
+% [R222]
+\begin{encadre}{Remarque}
+Si $\lambda$ est une valeur propre simple, on a toujours $\dim E_\lambda(u)=m(\lambda)$, car $E_\lambda(u)\neq\{0_E\}$ et $\dim E_\lambda(u)\leq m(\lambda)=1$. Dans le critère précédent, on peut donc se limiter aux valeurs propres multiples.
+\end{encadre}
+
+% [R223]
+\begin{corol}{Polynôme caractéristique non scindé}{R223}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. Si $\chi_u$ n'est pas scindé sur $\K$, alors $u$ n'est pas diagonalisable.
+\end{corol}
+
+% [R224]
+\begin{thm}{Caractérisations d'une matrice diagonalisable}{R224}
+Soit $A\in\mathcal M_n(\K)$. Les propositions suivantes sont équivalentes :
+\begin{enumerate}
+\item $A$ est diagonalisable ;
+\item l'endomorphisme de $\K^n$ canoniquement associé à $A$ est diagonalisable ;
+\item tout endomorphisme d'un $\K$-espace vectoriel de dimension $n$ dont la matrice dans une base est $A$ est diagonalisable ;
+\item il existe une base de $\mathcal M_{n,1}(\K)$ formée de vecteurs propres de $A$ ;
+\item $\displaystyle\bigoplus_{\lambda\in\operatorname{Sp}(A)}E_\lambda(A)=\mathcal M_{n,1}(\K)$ ;
+\item $\displaystyle\sum_{\lambda\in\operatorname{Sp}(A)}\dim E_\lambda(A)=n$ ;
+\item $\chi_A$ est scindé sur $\K$ et, pour tout $\lambda\in\operatorname{Sp}(A)$, $\dim E_\lambda(A)=m(\lambda)$.
+\end{enumerate}
+\end{thm}
+
+\subsubsection{Conditions suffisantes}
+
+% [R225]
+\begin{thm}{\texorpdfstring{$n$}{n} valeurs propres distinctes}{R225}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. Si $u$ admet $n$ valeurs propres distinctes, alors $u$ est diagonalisable et chaque sous-espace propre est de dimension $1$.
+
+De même, si $A\in\mathcal M_n(\K)$ admet $n$ valeurs propres distinctes dans $\K$, alors $A$ est diagonalisable et chaque sous-espace propre est de dimension $1$.
+\end{thm}
+\principe{$n$ vecteurs propres associés à des valeurs propres distinctes forment une famille libre, donc une base.}
+\renvoipreuve{R225}
+
+% [R227]
+\begin{thm}{Polynôme caractéristique scindé à racines simples}{R227}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$. Si $\chi_u$ est scindé sur $\K$ à racines simples, alors $u$ est diagonalisable et ses sous-espaces propres sont des droites vectorielles.
+
+De même pour $A\in\mathcal M_n(\K)$ lorsque $\chi_A$ est scindé sur $\K$ à racines simples.
+\end{thm}
+\principe{Les racines sont au nombre de $\deg\chi_u=n$ et sont toutes des valeurs propres.}
+\renvoipreuve{R227}
+
+% [R228]
+\begin{encadre}{Mise en garde}
+Les deux conditions précédentes sont suffisantes, mais pas nécessaires : la réciproque est fausse. La matrice $\operatorname{diag}(1,1,0)$ est diagonale, donc diagonalisable, mais son spectre ne contient que $2$ valeurs propres et non pas $3$. De même, une homothétie est diagonalisable alors qu'elle n'a qu'une valeur propre.
+\end{encadre}
+
+\subsection{Situations classiques}
+
+\subsubsection{Projecteurs, symétries et décomposition spectrale}
+
+% [R229]
+\begin{thm}{Homothéties, projecteurs et symétries}{R229}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$, $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$, $r=\dim F$ et $k\in\K$.
+\begin{enumerate}
+\item L'homothétie $h=k\,\mathrm{id}_E$ est diagonalisable : toute base de $E$ est une base de diagonalisation, $\chi_h=(X-k)^n$, $\operatorname{Sp}(h)=\{k\}$ et $E_k(h)=E$.
+\item Le projecteur $p$ sur $F$ parallèlement à $G$ est diagonalisable et $\chi_p=(X-1)^rX^{n-r}$. Si de plus $F\neq\{0_E\}$ et $F\neq E$, alors $\operatorname{Sp}(p)=\{0,1\}$, $E_1(p)=F$, $E_0(p)=G$, $m(1)=r$ et $m(0)=n-r$.
+\item La symétrie $s$ par rapport à $F$ parallèlement à $G$ est diagonalisable et $\chi_s=(X-1)^r(X+1)^{n-r}$. Si de plus $F\neq\{0_E\}$ et $F\neq E$, alors $\operatorname{Sp}(s)=\{-1,1\}$, $E_1(s)=F$, $E_{-1}(s)=G$, $m(1)=r$ et $m(-1)=n-r$.
+\end{enumerate}
+\end{thm}
+\principe{Dans une base adaptée à la somme directe $E=F\oplus G$, les matrices de $p$ et de $s$ sont diagonales.}
+\renvoipreuve{R229}
+
+% [R230]
+\begin{propriete}{Décomposition spectrale}{R230}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$ diagonalisable. Pour tout $\lambda\in\operatorname{Sp}(u)$, on note $p_\lambda$ le projecteur sur $E_\lambda(u)$ parallèlement à la somme des autres sous-espaces propres. Alors
+\[
+u=\sum_{\lambda\in\operatorname{Sp}(u)}\lambda\,p_\lambda.
+\]
+Diagonaliser un endomorphisme revient ainsi à l'exprimer comme une combinaison linéaire de projecteurs.
+\end{propriete}
+\principe{On décompose un vecteur sur les sous-espaces propres.}
+\renvoipreuve{R230}
+
+% [R231]
+\renvoiexemple{R231}{L'endomorphisme $P\mapsto P(2-X)$}
+
+\subsubsection{Unique valeur propre, rang \texorpdfstring{$1$}{1}}
+
+% [R232]
+\begin{propriete}{Unique valeur propre}{R232}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$ et $u\in\mathcal L(E)$ admettant $\lambda$ pour unique valeur propre. Alors $u$ est diagonalisable si et seulement si $E_\lambda(u)=E$, c'est-à-dire si et seulement si $u=\lambda\,\mathrm{id}_E$.
+
+De même, si $A\in\mathcal M_n(\K)$ admet $\lambda$ pour unique valeur propre, alors $A$ est diagonalisable si et seulement si $A=\lambda I_n$.
+\end{propriete}
+
+% [R233]
+\renvoiexemple{R233}{Matrices triangulaires à diagonale constante}
+
+% [R234]
+\begin{propriete}{Matrice de rang \texorpdfstring{$1$}{1}}{R234}
+Soit $A\in\mathcal M_n(\K)$ de rang $1$.
+\begin{enumerate}
+\item Si $\operatorname{tr}(A)=\lambda\neq0$, alors $A$ est diagonalisable, de valeurs propres $0$, de multiplicité $n-1$ (lorsque $n\geq2$), et $\lambda$, de multiplicité $1$.
+\item Si $\operatorname{tr}(A)=0$, alors $A$ n'est pas diagonalisable.
+\end{enumerate}
+\end{propriete}
+\principe{On a $\chi_A=X^{n-1}\bigl(X-\operatorname{tr}A\bigr)$ et $\dim E_0(A)=n-1$.}
+\renvoipreuve{R234}
+
+% [R235]
+\renvoiexemple{R235}{La matrice dont tous les coefficients valent $1$}
+
+\subsubsection{Opérations et endomorphisme induit}
+
+% [R236]
+\begin{prop}{Transposée d'une matrice diagonalisable}{R236}
+Soit $A\in\mathcal M_n(\K)$. Alors $A$ est diagonalisable si et seulement si sa transposée $A^{\mathsf T}$ est diagonalisable.
+\end{prop}
+\principe{On transpose l'égalité $A=PDP^{-1}$.}
+\renvoipreuve{R236}
+
+% [R237]
+\begin{propriete}{Puissances et inverse}{R237}
+Soit $A\in\mathcal M_n(\K)$ diagonalisable. Alors, pour tout $k\in\N$, la matrice $A^k$ est diagonalisable. Si de plus $A$ est inversible, alors $A^{-1}$ est diagonalisable.
+\end{propriete}
+\principe{Si $A=PDP^{-1}$, alors $A^k=PD^kP^{-1}$ et $A^{-1}=PD^{-1}P^{-1}$.}
+\renvoipreuve{R237}
+
+% [R238]
+\begin{encadre}{Mise en garde}
+L'ensemble des matrices (ou des endomorphismes) diagonalisables n'est stable ni par addition, ni par composition.
+\end{encadre}
+\renvoiexemple{R238}{Somme et produit de matrices diagonalisables}
+
+% [R239]
+\begin{prop}{Endomorphisme induit d'un endomorphisme diagonalisable}{R239}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geq1$, $u\in\mathcal L(E)$ diagonalisable et $F\neq\{0_E\}$ un sous-espace vectoriel de $E$ stable par $u$. Alors l'endomorphisme induit $u_F$ est diagonalisable.
+\end{prop}
+\principe{On montre que $F$ est la somme des $F\cap E_\lambda(u)$, en isolant les composantes d'un vecteur de $F$ à l'aide des applications $u-\mu\,\mathrm{id}_E$.}
+\renvoipreuve{R239}
+
+% [R240]
+\renvoiexemple{R240}{Blocs diagonaux d'une matrice diagonalisable}
+
+\subsubsection{Matrices symétriques réelles}
+
+% [R241]
+\begin{thm}{Théorème spectral pour les matrices symétriques réelles}{R241}
+Soit $A\in\mathcal M_n(\R)$ une matrice symétrique. Alors $A$ est diagonalisable sur $\R$, dans une base orthonormale : il existe une matrice orthogonale $P\in\mathcal O_n(\R)$ telle que $D=P^{-1}AP$ soit diagonale. Comme $P^{-1}=P^{\mathsf T}$, on a aussi $D=P^{\mathsf T}AP$.
+\end{thm}
+
+% [R242]
+\begin{thm}{Théorème spectral pour un endomorphisme symétrique (hors programme PTSI et PT)}{R242}
+Soient $E$ un espace euclidien et $u$ un endomorphisme symétrique de $E$. Alors $u$ est diagonalisable dans une base orthonormale.
+\end{thm}
+
+% [R243]
+\begin{encadre}{Mise en garde}
+Le théorème spectral ne s'applique pas aux matrices symétriques à coefficients complexes.
+\end{encadre}
+\renvoiexemple{R243}{Une matrice symétrique complexe non diagonalisable}
+
+% [R244]
+\renvoiexemple{R244}{Matrices symétriques réelles d'ordre $2$}
+
+\subsubsection{Autres exemples généraux}
+
+% [R245]
+\renvoiexemple{R245}{L'endomorphisme $P\mapsto XP'$}
+
+% [R246]
+\renvoiexemple{R246}{La matrice de permutation circulaire}
+
+% [R247]
+\begin{propriete}{Diagonalisabilité d'une matrice compagnon}{R247}
+Soient $n\geq1$, $(a_0,\dots,a_{n-1})\in\K^n$, $P=X^n-a_{n-1}X^{n-1}-\dots-a_1X-a_0$ et $C$ la matrice compagnon de $P$ (théorème~\ref{e:R165}). Alors $C$ est diagonalisable sur $\K$ si et seulement si $P$ est scindé sur $\K$ à racines simples.
+\end{propriete}
+\principe{Les sous-espaces propres de $C^{\mathsf T}$ sont des droites, et $C$ est diagonalisable si et seulement si $C^{\mathsf T}$ l'est.}
+\renvoipreuve{R247}
+
+% [R248]
+\renvoiexemple{R248}{L'endomorphisme $M\mapsto M+\operatorname{tr}(M)I_n$}
+
+\subsection{Diagonaliser en pratique}
+
+\subsubsection{Méthode}
+
+% [R249]
+\renvoimethode{R249}{Étudier la diagonalisabilité et diagonaliser}
+
+\subsubsection{Exemples de diagonalisation}
+
+% [R250]
+\renvoiexemple{R250}{Ordre $2$, valeurs propres $2$ et $3$}
+
+% [R251]
+\renvoiexemple{R251}{Ordre $2$, par des relations entre les colonnes}
+
+% [R252]
+\renvoiexemple{R252}{Une matrice triangulaire inférieure d'ordre $3$}
+
+% [R253]
+\renvoiexemple{R253}{Une matrice triangulaire à trois valeurs propres}
+
+% [R254]
+\renvoiexemple{R254}{Une matrice triangulaire supérieure d'ordre $3$}
+
+% [R255]
+\renvoiexemple{R255}{Ordre $3$, valeurs propres $-1$, $1$ et $2$}
+
+% [R256]
+\renvoiexemple{R256}{Ordre $3$, valeurs propres $2$, $-2$ et $4$}
+
+% [R257]
+\renvoiexemple{R257}{Ordre $3$, valeur propre double $1$}
+
+% [R258]
+\renvoiexemple{R258}{Ordre $3$, valeurs propres $-1$ et $1$ (double)}
+
+% [R259]
+\renvoiexemple{R259}{Ordre $3$, valeur propre double $-1$}
+
+\subsubsection{Exemples de matrices non diagonalisables}
+
+% [R260]
+\renvoiexemple{R260}{Une matrice nilpotente d'ordre $2$}
+
+% [R261]
+\renvoiexemple{R261}{La matrice à surdiagonale de $1$}
+
+% [R262]
+\renvoiexemple{R262}{Une matrice triangulaire à diagonale unité}
+
+% [R263]
+\renvoiexemple{R263}{Valeur propre double $2$, sous-espace propre de dimension $1$}
+
+% [R264]
+\renvoiexemple{R264}{Valeur propre double $1$, sous-espace propre de dimension $1$}
+
+% [R265]
+\renvoiexemple{R265}{Une matrice telle que $\chi_A=(X-1)^2(X-2)$}
+
+% [R266]
+\renvoiexemple{R266}{Une matrice diagonalisable sur $\C$ seulement}
+
+% [R267]
+\renvoiexemple{R267}{Trois matrices d'ordre $3$ à étudier}
+
+\subsubsection{Exemples avec paramètre}
+
+% [R268]
+\renvoiexemple{R268}{Une matrice triangulaire à paramètres}
+
+% [R269]
+\renvoiexemple{R269}{Une matrice d'ordre $4$ à paramètre}
