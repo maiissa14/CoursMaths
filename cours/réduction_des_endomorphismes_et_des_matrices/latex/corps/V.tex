@@ -1,0 +1,205 @@
+\section{Multiplicité d'une valeur propre}
+
+On compte chaque valeur propre avec sa multiplicité comme racine du polynôme caractéristique, puis on relie ce nombre aux sous-espaces propres, à la trace et au déterminant.
+
+\subsection{Ordre de multiplicité}
+
+\subsubsection{Rappels sur les polynômes scindés}
+
+% [R178]
+\begin{defn}{Polynôme scindé}{R178}
+Soit $P\in\K[X]$. On dit que $P$ est \textbf{scindé sur $\K$} lorsqu'il existe $a\in\K^{*}$ et $(a_1,\dots,a_n)\in\K^{n}$, les $a_i$ n'étant pas nécessairement distincts, tels que
+\[ P=a\prod_{i=1}^{n}(X-a_i). \]
+En regroupant les racines égales, on écrit $P=a\displaystyle\prod_{i=1}^{r}(X-\lambda_i)^{m(\lambda_i)}$, où les $\lambda_i$ sont deux à deux distincts et leurs multiplicités vérifient $m(\lambda_i)\ge 1$.
+\end{defn}
+
+% [R179]
+\begin{encadre}{Vocabulaire}
+Soit $P\in\K[X]$ et soit $\lambda\in\K$.
+\begin{itemize}
+\item $\lambda$ est \textbf{racine} de $P$ si $P(\lambda)=0$. C'est le cas si et seulement s'il existe $Q\in\K[X]$ tel que $P=(X-\lambda)Q$.
+\item La \textbf{multiplicité} de $\lambda$ dans $P$, notée $m(\lambda)$, est le plus grand entier $m$ tel que $P=(X-\lambda)^{m}Q$ pour un polynôme $Q\in\K[X]$.
+\item Un scalaire $\alpha\in\K$ est racine de $P$ de multiplicité $p$ lorsqu'il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^{p}Q$ avec $Q(\alpha)\ne 0$.
+\item Une racine de multiplicité $1$ est une \textbf{racine simple}, une racine de multiplicité $2$ est une \textbf{racine double}.
+\item Si $\lambda$ n'est pas racine de $P$, on pose $m(\lambda)=0$.
+\end{itemize}
+\end{encadre}
+
+% [R179]
+\begin{encadre}{Erreur à éviter}
+Chacune des deux conditions «~il existe $Q\in\K[X]$ tel que $P=(X-\alpha)^{p}Q$~» et «~$P(\alpha)=P'(\alpha)=\dots=P^{(p-1)}(\alpha)=0$~» signifie seulement que $\alpha$ est racine de multiplicité \emph{au moins} $p$, et non exactement $p$. Par exemple, $P=(X-\alpha)^{2}$ vérifie les deux conditions pour $p=1$, alors que $\alpha$ est de multiplicité $2$. \etapeajoutee
+\end{encadre}
+\renvoiexemple{R180}{multiplicités des racines d'un polynôme}
+
+% [R181]
+\renvoiexemple{R181}{polynômes scindés ou non}
+
+% [R182]
+\begin{propriete}{Scindé et somme des multiplicités}{R182}
+Pour tout polynôme non nul $P\in\K[X]$ :
+\[ P \text{ est scindé sur } \K \iff \sum_{\lambda \text{ racine de } P \text{ dans } \K} m(\lambda)=\deg P. \]
+\end{propriete}
+
+% [R183]
+\begin{propriete}{Polynômes scindés sur \texorpdfstring{$\C$}{C} et sur \texorpdfstring{$\R$}{R}}{R183}
+D'après le théorème de d'Alembert--Gauss, tout polynôme non nul de $\C[X]$ est scindé sur $\C$. Par conséquent, pour tout polynôme non nul $P\in\C[X]$ :
+\[ \deg P=\sum_{\lambda \text{ racine de } P} m(\lambda). \]
+Sur $\R$, un polynôme n'est pas nécessairement scindé.
+\end{propriete}
+\renvoiexemple{R183}{quatre polynômes sur $\R$}
+
+\subsubsection{Multiplicité d'une valeur propre}
+
+% [R184]
+\begin{defn}{Ordre de multiplicité d'une valeur propre}{R184}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge 1$, $u\in\mathcal L(E)$ et $\lambda\in\K$ une valeur propre de $u$. On appelle \textbf{ordre de multiplicité} de $\lambda$ son ordre de multiplicité en tant que racine du polynôme caractéristique $\chi_u$. On le note $m(\lambda)$.
+
+Ainsi, $m(\lambda)=m$ si et seulement s'il existe $Q\in\K[X]$ tel que $\chi_u=(X-\lambda)^{m}Q$ et $Q(\lambda)\ne 0$.
+
+On définit de même l'ordre de multiplicité d'une valeur propre $\lambda$ d'une matrice $A\in\mathcal M_n(\K)$ : c'est sa multiplicité comme racine de $\chi_A$, c'est-à-dire l'exposant de $X-\lambda$ dans le polynôme caractéristique.
+\end{defn}
+
+% [R185]
+\begin{propriete}{Multiplicité par le plus grand exposant}{R185}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge 1$, $u\in\mathcal L(E)$ et $\lambda$ une valeur propre de $u$. Alors
+\[ m(\lambda)=\max\left\{k\in\intn{1}{n}\ \middle|\ (X-\lambda)^{k} \text{ divise } \chi_u\right\}, \]
+et $1\le m(\lambda)\le n$.
+\end{propriete}
+\principe{lire la définition de la multiplicité comme racine, puis utiliser le degré de $\chi_u$.}
+\renvoipreuve{R185}
+
+% [R186]
+\begin{encadre}{Vocabulaire}
+Une valeur propre de $u$ est dite \textbf{simple}, \textbf{double}, \textbf{triple}, \dots{} lorsqu'elle est racine simple, double, triple, \dots{} du polynôme caractéristique de $u$.
+\end{encadre}
+\renvoiexemple{R186}{valeur propre simple et double}
+
+% [R187]
+\begin{encadre}{Mise en garde}
+La notion d'ordre de multiplicité d'une valeur propre n'a pas de sens en dimension infinie.
+\end{encadre}
+
+% [R188]
+\begin{encadre}{Remarque}
+Soit $u$ un endomorphisme d'un espace de dimension finie. Le spectre de $u$ est l'ensemble des racines de $\chi_u$ dans $\K$. Comme pour les polynômes, on distingue soigneusement l'\textbf{ensemble} et la \textbf{liste} des valeurs propres de $u$.
+\begin{itemize}
+\item L'ensemble des valeurs propres est le spectre. Si $\operatorname{Sp}(u)=\{\lambda_1,\dots,\lambda_p\}$, avec $\lambda_1,\dots,\lambda_p$ deux à deux distincts, alors
+\[ \chi_u=Q\prod_{i=1}^{p}(X-\lambda_i)^{m(\lambda_i)}, \]
+où $Q\in\K[X]$ n'a pas de racine dans $\K$ et les $m(\lambda_i)$ sont les ordres de multiplicité.
+\item Une \textbf{liste des valeurs propres comptées avec ordre de multiplicité} est une famille de scalaires répétant les valeurs propres avec leurs multiplicités. Elle est unique à l'ordre près et, si $(\mu_1,\dots,\mu_s)$ en est une, alors
+\[ \chi_u=Q\prod_{i=1}^{s}(X-\mu_i), \]
+où $Q\in\K[X]$ n'a pas de racine dans $\K$. À l'ordre près,
+\[ (\mu_1,\dots,\mu_s)=(\underbrace{\lambda_1,\dots,\lambda_1}_{m(\lambda_1)\text{ fois}},\dots,\underbrace{\lambda_p,\dots,\lambda_p}_{m(\lambda_p)\text{ fois}}), \]
+donc $s=m(\lambda_1)+\dots+m(\lambda_p)$.
+\end{itemize}
+\end{encadre}
+
+% [R189]
+\renvoiexemple{R189}{diagonale d'une matrice triangulaire}
+
+% [R190]
+\begin{propriete}{Polynôme caractéristique scindé et multiplicités}{R190}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge1$ et $u\in\mathcal L(E)$. On suppose $\chi_u$ scindé sur $\K$, de valeurs propres deux à deux distinctes $\lambda_1,\dots,\lambda_p$, et on note $(\mu_1,\dots,\mu_n)$ une liste des valeurs propres comptées avec multiplicité. Alors
+\[ \chi_u=\prod_{i=1}^{p}(X-\lambda_i)^{m(\lambda_i)}=\prod_{i=1}^{n}(X-\mu_i). \]
+\end{propriete}
+
+% [R191]
+\begin{prop}{Nombre de valeurs propres comptées avec multiplicité}{R191}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge 1$ et $u\in\mathcal L(E)$.
+\begin{itemize}
+\item Si $\K=\C$, alors $u$ admet exactement $n$ valeurs propres comptées avec leur multiplicité : $\chi_u=\displaystyle\prod_{\lambda\in\operatorname{Sp}(u)}(X-\lambda)^{m(\lambda)}$ est scindé et
+\[ \sum_{\lambda\in\operatorname{Sp}(u)}m(\lambda)=\deg\chi_u=n. \]
+\item Si $\K=\R$, alors $u$ admet au plus $n$ valeurs propres (réelles) comptées avec leur multiplicité.
+\end{itemize}
+\end{prop}
+
+% [R192]
+\begin{prop}{Valeurs propres conjuguées}{R192}
+Soit $M\in\mathcal M_n(\R)$. Deux valeurs propres complexes conjuguées de $M$ ont même ordre de multiplicité.
+\end{prop}
+\principe{écrire $\chi_M=(X-\lambda)^{m(\lambda)}Q$ avec $Q(\lambda)\ne0$, puis conjuguer les coefficients, $\chi_M$ étant à coefficients réels.}
+\renvoipreuve{R192}
+
+% [R193]
+\begin{prop}{\texorpdfstring{$n-1$}{n-1} valeurs propres réelles en donnent \texorpdfstring{$n$}{n}}{R193}
+Soient $E$ un $\R$-espace vectoriel de dimension finie $n\ge 2$ et $u\in\mathcal L(E)$. Si $u$ admet $n-1$ valeurs propres réelles, comptées avec multiplicité, alors il en admet $n$.
+\end{prop}
+\principe{écrire les $n$ racines complexes de $\chi_u$, puis montrer que la dernière est réelle grâce à la trace.}
+\renvoipreuve{R193}
+
+\subsection{Multiplicité et sous-espaces}
+
+\subsubsection{Endomorphisme induit et sous-espaces stables}
+
+% [R194]
+\begin{prop}{Polynôme caractéristique de l'endomorphisme induit}{R194}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal L(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$. Alors le polynôme caractéristique $\chi_{u_F}$ de l'endomorphisme induit divise $\chi_u$.
+\end{prop}
+\principe{compléter une base de $F$ en une base de $E$ ; la matrice de $u$ est triangulaire par blocs ; calculer son polynôme caractéristique par blocs.}
+\renvoipreuve{R194}
+
+% [R194]
+\begin{encadre}{Remarque}
+On a donc, en particulier, l'inclusion $\operatorname{Sp}(u_F)\subset\operatorname{Sp}(u)$.
+\end{encadre}
+
+% [R195]
+\begin{propriete}{Décomposition en sous-espaces stables}{R195}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal L(E)$. On suppose que $E=E_1\oplus\dots\oplus E_p$, où chaque $E_i$ est stable par $u$, et on note $u_i$ l'endomorphisme induit par $u$ sur $E_i$. Alors
+\[ \chi_u=\prod_{i=1}^{p}\chi_{u_i}. \]
+\end{propriete}
+\principe{dans une base adaptée à la somme directe, la matrice de $u$ est diagonale par blocs.}
+\renvoipreuve{R195}
+
+\subsubsection{Dimension d'un sous-espace propre}
+
+% [R196,R197]
+\begin{thm}{Dimension d'un sous-espace propre et multiplicité}{R196}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge 1$, $u\in\mathcal L(E)$ et $\lambda$ une valeur propre de $u$, de multiplicité $m(\lambda)$. Alors
+\[ 1\le\dim E_\lambda(u)\le m(\lambda)\le n. \]
+De même, si $\lambda$ est une valeur propre de $A\in\mathcal M_n(\K)$, alors
+\[ 1\le\dim E_\lambda(A)=n-\operatorname{rg}(\lambda I_n-A)\le m(\lambda)\le n. \]
+\end{thm}
+\principe{$E_\lambda(u)\ne\{0_E\}$ ; il est stable par $u$, qui y induit une homothétie ; $(X-\lambda)^{\dim E_\lambda(u)}$ divise alors $\chi_u$.}
+\renvoipreuve{R196}
+
+% [R198]
+\begin{corol}{Valeur propre simple}{R198}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal L(E)$. Si $\lambda$ est une valeur propre simple de $u$, alors $\dim E_\lambda(u)=1$ : le sous-espace propre associé est une droite vectorielle.
+\end{corol}
+
+% [R199]
+\renvoiexemple{R199}{une valeur propre triple}
+
+% [R200]
+\renvoiexemple{R200}{sous-espaces propres d'un endomorphisme de $\R^3$}
+
+\subsection{Trace et déterminant}
+
+\subsubsection{Trace et déterminant par les valeurs propres}
+
+% [R201]
+\begin{prop}{Trace et déterminant par les valeurs propres}{R201}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\ge 1$ et $u\in\mathcal L(E)$. On suppose $\chi_u$ scindé sur $\K$ : $\chi_u=\displaystyle\prod_{i=1}^{n}(X-\mu_i)$, où les valeurs propres $\mu_i$ sont éventuellement égales. Alors
+\[ \operatorname{tr}u=\sum_{i=1}^{n}\mu_i \qquad\text{et}\qquad \det u=\prod_{i=1}^{n}\mu_i. \]
+Autrement dit, si $\lambda_1,\dots,\lambda_p$ sont les valeurs propres deux à deux distinctes de $u$ :
+\[ \operatorname{tr}u=\sum_{i=1}^{p}m(\lambda_i)\lambda_i \qquad\text{et}\qquad \det u=\prod_{i=1}^{p}\lambda_i^{m(\lambda_i)}. \]
+Les mêmes égalités valent pour une matrice $A\in\mathcal M_n(\K)$ dont le polynôme caractéristique $\chi_A$ est scindé sur $\K$, avec $\operatorname{tr}A$ et $\det A$.
+\end{prop}
+\principe{développer la forme scindée de $\chi_u$ et identifier avec $\chi_u=X^{n}-(\operatorname{tr}u)X^{n-1}+\dots+(-1)^{n}\det u$.}
+\renvoipreuve{R201}
+
+% [R202]
+\begin{encadre}{Remarque}
+Lorsque $\K=\C$, le polynôme caractéristique est toujours scindé : ces égalités sont donc vraies pour tout endomorphisme d'un $\C$-espace vectoriel de dimension finie et pour toute matrice de $\mathcal M_n(\C)$. En revanche, il existe des endomorphismes d'espaces vectoriels réels de dimension finie dont le polynôme caractéristique n'est pas scindé.
+\end{encadre}
+\renvoiexemple{R202}{rotation du plan}
+
+% [R203]
+\renvoimethode{R203}{contrôler ses calculs}
+
+% [R204]
+\renvoiexemple{R204}{valeurs propres sans calcul par la trace}
+
+% [R205]
+\renvoiexemple{R205}{valeurs propres de tête}

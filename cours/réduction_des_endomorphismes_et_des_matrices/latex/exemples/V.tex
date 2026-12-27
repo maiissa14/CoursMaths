@@ -1,0 +1,110 @@
+\partieannexe{V}{Multiplicité d'une valeur propre}
+
+% [R180]
+\exemple{Multiplicités des racines d'un polynôme}{R180}
+\begin{itemize}
+\item Le polynôme $P(X)=(X-2)^{3}(X^{2}+X+1)\in\R[X]$ admet $2$ comme racine, de multiplicité $3$.
+\item Le même polynôme, considéré dans $\C[X]$, s'écrit
+\[ P(X)=(X-2)^{3}\left(X+\frac12+\mathrm i\frac{\sqrt3}{2}\right)\left(X+\frac12-\mathrm i\frac{\sqrt3}{2}\right). \]
+Les racines complexes $-\dfrac12\pm\mathrm i\dfrac{\sqrt3}{2}$ sont chacune de multiplicité $1$.
+\item Si $\lambda_1,\dots,\lambda_r$ sont deux à deux distincts et si $P(X)=(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}$, alors, pour tout $i\in\intn{1}{r}$, $m_i$ est la multiplicité de $\lambda_i$ dans $P$.
+\end{itemize}
+
+% [R181]
+\exemple{Polynômes scindés ou non}{R181}
+\begin{itemize}
+\item Le polynôme $P(X)=(X-2)^{3}(X^{2}+X+1)\in\R[X]$ n'est pas scindé sur $\R$, car $X^{2}+X+1$ n'a pas de racine réelle. En revanche, il est scindé sur $\C$.
+\item Le polynôme $P(X)=X^{2}+4X-3$ est scindé sur $\R$, car ses racines sont les réels $\lambda_1=-2-\sqrt7$ et $\lambda_2=-2+\sqrt7$. Il s'écrit donc $P(X)=(X-\lambda_1)(X-\lambda_2)$.
+\end{itemize}
+
+% [R183]
+\exemple{Quatre polynômes sur $\R$}{R183}
+Que dire, sur $\R$, de $X^{2}+1$, $X^{2}+4X+4$, $X^{4}+1$ et $X^{4}-1$ ? \etapeajoutee
+\begin{itemize}
+\item $X^{2}+1$ n'a pas de racine réelle : il n'est pas scindé sur $\R$.
+\item $X^{2}+4X+4=(X+2)^{2}$ est scindé sur $\R$.
+\item $X^{4}+1$ n'a pas de racine réelle, car $x^{4}+1>0$ pour tout $x\in\R$ : il n'est pas scindé sur $\R$.
+\item $X^{4}-1=(X-1)(X+1)(X^{2}+1)$, et $X^{2}+1$ n'a pas de racine réelle : il n'est pas scindé sur $\R$.
+\end{itemize}
+
+% [R186]
+\exemple{Valeur propre simple et double}{R186}
+Si $\chi_u=(X-1)(X-2)^{2}$, alors $1$ est valeur propre simple de $u$ et $2$ est valeur propre double.
+
+% [R189]
+\exemple{Diagonale d'une matrice triangulaire}{R189}
+La diagonale d'une matrice triangulaire constitue une liste de ses valeurs propres, comptées avec leur ordre de multiplicité.
+
+% [R199]
+\exemple{Une valeur propre triple}{R199}
+Soit $A=\begin{pmatrix}3&2&-2\\-1&0&1\\1&1&0\end{pmatrix}$ et soit $u$ l'endomorphisme canoniquement associé à $A$. Déterminer les valeurs propres de $u$ et leur ordre de multiplicité.
+
+Rappel :
+\[ u:\R^{3}\to\R^{3},\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}3x+2y-2z\\-x+z\\x+y\end{pmatrix}. \]
+On calcule, avec d'abord l'opération $C_1\leftarrow C_1-C_2$, puis $L_2\leftarrow L_2+L_1$ \etapeajoutee :
+\[ \det(XI_3-A)=\begin{vmatrix}X-3&-2&2\\1&X&-1\\-1&-1&X\end{vmatrix}=\begin{vmatrix}X-1&-2&2\\1-X&X&-1\\0&-1&X\end{vmatrix}=\begin{vmatrix}X-1&-2&2\\0&X-2&1\\0&-1&X\end{vmatrix}. \]
+D'où
+\[ \det(XI_3-A)=(X-1)\begin{vmatrix}X-2&1\\-1&X\end{vmatrix}=(X-1)\big[(X-2)X+1\big]=(X-1)\big[X^{2}-2X+1\big]=(X-1)(X-1)^{2}=(X-1)^{3}. \]
+Donc $\operatorname{Sp}(u)=\{1\}$ et $m(1)=3$.
+
+Pour les vecteurs propres associés, on résout $u(a)=1\,a$ avec $a=\begin{pmatrix}x\\y\\z\end{pmatrix}\in\R^{3}$ :
+\[ u(a)=a \iff \begin{cases}3x+2y-2z=x\\-x+z=y\\x+y=z\end{cases} \iff x+y-z=0 \iff a\in\operatorname{Vect}\left(\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\right)\ \etapeajoutee. \]
+
+Remarque : au lieu de résoudre $u(a)=a$, on résout $a-u(a)=0_{\R^3}$, c'est-à-dire $(\operatorname{id}_{\R^3}-u)(a)=0$, en utilisant la matrice $XI_3-A$ avec $X=1$. Mieux : on résout $AY=1\,Y$, ou $Y-AY=0$, ou $(I_3-A)Y=0$, avec $Y=\begin{pmatrix}x\\y\\z\end{pmatrix}\in\mathcal M_{3,1}(\R)$. On a
+\[ I_3-A=\begin{pmatrix}-2&-2&2\\1&1&-1\\-1&-1&1\end{pmatrix}, \]
+de colonnes $C_1$, $C_2$, $C_3$. Si $a=xe_1+ye_2+ze_3$, où $(e_1,e_2,e_3)$ est la base canonique de $\R^{3}$, alors
+\[ (\operatorname{id}_{\R^3}-u)(a)=x(\operatorname{id}_{\R^3}-u)(e_1)+y(\operatorname{id}_{\R^3}-u)(e_2)+z(\operatorname{id}_{\R^3}-u)(e_3)=0. \]
+On cherche $x,y,z$ tels que $xC_1+yC_2+zC_3=0$ : on cherche les combinaisons linéaires nulles des trois colonnes. On a $C_1=-C_3$, donc $C_1+C_3=0$, soit $1\,C_1+0\,C_2+1\,C_3=0$. De plus,
+\[ \dim E_1(u)=\dim\operatorname{Ker}(\operatorname{id}_{\R^3}-u)=\dim\operatorname{Ker}(I_3-A)=\dim\R^{3}-\dim\operatorname{Im}(I_3-A)=3-\operatorname{rg}(I_3-A). \]
+Or, avec les opérations $C_3\leftarrow C_3+C_1$ et $C_2\leftarrow C_2-C_1$,
+\[ \operatorname{rg}(I_3-A)=\operatorname{rg}\begin{pmatrix}-2&-2&2\\1&1&-1\\-1&-1&1\end{pmatrix}=\operatorname{rg}\begin{pmatrix}-2&0&0\\1&0&0\\-1&0&0\end{pmatrix}=1. \]
+Donc $\dim E_1(u)=2$.
+
+% [R200]
+\exemple{Sous-espaces propres d'un endomorphisme de $\R^3$}{R200}
+Soit $h:\R^{3}\to\R^{3}$, $(x,y,z)\mapsto(2x-y-z,\ 2x+y-2z,\ 3x-y-2z)$. Calculer les valeurs propres de $h$ et déterminer les sous-espaces propres associés.
+
+Notons $M$ la matrice de $h$ dans la base canonique. Avec l'opération $C_1\leftarrow C_1+C_3$, puis $L_3\leftarrow L_3-L_1$ \etapeajoutee :
+\[ \det(XI_3-M)=\begin{vmatrix}X-2&1&1\\-2&X-1&2\\-3&1&X+2\end{vmatrix}=\begin{vmatrix}X-1&1&1\\0&X-1&2\\X-1&1&X+2\end{vmatrix}=\begin{vmatrix}X-1&1&1\\0&X-1&2\\0&0&X+1\end{vmatrix}. \]
+Donc
+\[ \det(XI_3-M)=(X-1)\begin{vmatrix}X-1&2\\0&X+1\end{vmatrix}=(X-1)\big[(X-1)(X+1)\big]=(X-1)^{2}(X+1). \]
+Ainsi $\operatorname{Sp}(h)=\{1,-1\}$, avec $m(1)=2$ et $m(-1)=1$.
+
+\etapeajoutee{} Sous-espace propre $E_1(h)$ :
+\[ h(x,y,z)=(x,y,z)\iff\begin{cases}x-y-z=0\\2x-2z=0\\3x-y-3z=0\end{cases}\iff\begin{cases}x=z\\y=0.\end{cases} \]
+Donc $E_1(h)=\operatorname{Vect}\big((1,0,1)\big)$, de dimension $1$.
+
+Sous-espace propre $E_{-1}(h)$ :
+\[ h(x,y,z)=-(x,y,z)\iff\begin{cases}3x-y-z=0\\2x+2y-2z=0\\3x-y-z=0\end{cases}\iff\begin{cases}y=x\\z=2x.\end{cases} \]
+Donc $E_{-1}(h)=\operatorname{Vect}\big((1,1,2)\big)$, de dimension $1$.
+
+% [R202]
+\exemple{Rotation du plan}{R202}
+La rotation d'angle $\theta\not\equiv 0\ [\pi]$ du plan euclidien $\R^{2}$, de matrice, dans la base canonique,
+\[ R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}, \]
+est un endomorphisme d'un espace réel dont le polynôme caractéristique n'est pas scindé.
+
+% [R204]
+\exemple{Valeurs propres sans calcul par la trace}{R204}
+Soit $A=\begin{pmatrix}1&0&3\\-1&4&1\\2&0&2\end{pmatrix}$. Sans aucun calcul, déterminer une valeur propre et deux vecteurs propres associés, puis la troisième valeur propre.
+
+Notons $A=(C_1\ C_2\ C_3)$. On constate que $C_1+C_2+C_3=\begin{pmatrix}4\\4\\4\end{pmatrix}$, donc $4$ est valeur propre et $\begin{pmatrix}1\\1\\1\end{pmatrix}$ est un vecteur propre associé à $4$.
+
+Notons $\mathcal B_0=(e_1,e_2,e_3)$ la base canonique de $\R^{3}$ et $u$ l'endomorphisme canoniquement associé à $A$ :
+\[ u:\R^{3}\to\R^{3},\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}x+3z\\-x+4y+z\\2x+2z\end{pmatrix}. \]
+On constate que $u(e_2)=4e_2$ (deuxième colonne de $A$) : ainsi $e_2=(0,1,0)$ est un vecteur propre associé à $4$.
+
+Les vecteurs $(1,1,1)$ et $e_2$ ne sont pas colinéaires, donc $\dim E_4(A)\ge 2$, et $m(4)\ge 2$ d'après le théorème~\ref{e:R196}. Par la proposition~\ref{e:R193}, la troisième valeur propre $\lambda$ existe \etapeajoutee. On a $\operatorname{tr}(A)=4+4+\lambda$, donc $7=8+\lambda$, donc $\lambda=-1$.
+
+Recherche de $E_{-1}(A)$ : on résout $AX=-1\,X$, ou $-1\,X-AX=0$, avec $X=\begin{pmatrix}x\\y\\z\end{pmatrix}$, ou $(-1\,I_3-A)X=0$, où
+\[ -1\,I_3-A=\begin{pmatrix}-2&0&-3\\1&-5&-1\\-2&0&-3\end{pmatrix}. \]
+\[ \begin{cases}x+3z=-x\\-x+4y+z=-y\\2x+2z=-z\end{cases}\iff\begin{cases}2x+3z=0\\-x+5y+z=0\\2x+3z=0.\end{cases} \]
+On cherche la dimension du noyau : on échelonne pour obtenir le nombre de pivots non nuls. Le système équivaut à
+\[ \begin{cases}x=-\dfrac32 z\\ y=\dfrac15\left(-\dfrac32 z-z\right)=-\dfrac12 z.\end{cases} \]
+Avec $z=2$, on a $E_{-1}(A)=\operatorname{Vect}\begin{pmatrix}-3\\-1\\2\end{pmatrix}$. Le rang vaut $2$, donc $\dim E_{-1}(A)=1$. On a d'ailleurs $3C_1'+C_2'=2C_3'$, où $C_1'$, $C_2'$, $C_3'$ sont les colonnes de $-I_3-A$.
+
+% [R205]
+\exemple{Valeurs propres de tête}{R205}
+De tête, déterminer les valeurs propres de $A=\begin{pmatrix}1&0&4\\-1&4&2\\2&0&3\end{pmatrix}$.
+
+\etapeajoutee{} La somme des coefficients de chaque ligne vaut $5$, donc $5$ est valeur propre (voir~\ref{e:R120}). La deuxième colonne est $\begin{pmatrix}0\\4\\0\end{pmatrix}$, donc $4$ est valeur propre. Ces deux valeurs propres réelles sont distinctes : d'après la proposition~\ref{e:R193}, il y en a une troisième $\lambda$, et $\operatorname{tr}A=8=5+4+\lambda$, donc $\lambda=-1$. Ainsi $\operatorname{Sp}(A)=\{-1,4,5\}$.

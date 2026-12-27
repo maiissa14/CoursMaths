@@ -1,0 +1,70 @@
+\partieannexe{V}{Multiplicité d'une valeur propre}
+
+% [R185]
+\preuve{Propriété~\ref{e:R185}}{R185}
+La multiplicité $m(\lambda)$ est l'ordre de multiplicité de $\lambda$ en tant que racine de $\chi_u$, c'est-à-dire le plus grand entier $k$ tel que $(X-\lambda)^{k}$ divise $\chi_u$. Puisque le polynôme caractéristique $\chi_u$ est de degré $n$, on a $1\le m(\lambda)\le n$.
+\finpreuve
+
+% [R192]
+\preuve{Proposition~\ref{e:R192}}{R192}
+\etapeajoutee{} La matrice $M$ est réelle, donc $\chi_M\in\R[X]$. Soit $\lambda$ une valeur propre complexe de $M$, de multiplicité $m(\lambda)$. Il existe $Q\in\C[X]$ tel que
+\[ \chi_M=(X-\lambda)^{m(\lambda)}Q \quad\text{avec}\quad Q(\lambda)\ne 0. \]
+Notons $\overline Q$ le polynôme dont les coefficients sont les conjugués de ceux de $Q$. En conjuguant les coefficients dans l'égalité précédente, comme ceux de $\chi_M$ sont réels, on obtient
+\[ \chi_M=(X-\overline\lambda)^{m(\lambda)}\,\overline Q. \]
+De plus, $\overline Q(\overline\lambda)=\overline{Q(\lambda)}\ne 0$. Donc $\overline\lambda$ est racine de $\chi_M$ de multiplicité exactement $m(\lambda)$ : $m(\overline\lambda)=m(\lambda)$.
+\finpreuve
+
+% [R193]
+\preuve{Proposition~\ref{e:R193}}{R193}
+\etapeajoutee{} Notons $\mu_1,\dots,\mu_{n-1}$ les $n-1$ valeurs propres réelles de $u$, comptées avec multiplicité. Le polynôme $\chi_u$ est unitaire, de degré $n$, à coefficients réels, et $\prod_{i=1}^{n-1}(X-\mu_i)$ le divise. Il existe donc $\mu_n\in\C$ tel que
+\[ \chi_u=\prod_{i=1}^{n}(X-\mu_i). \]
+Le coefficient de $X^{n-1}$ dans $\chi_u$ vaut $-\operatorname{tr}u$ (voir~\ref{e:R143}). En identifiant :
+\[ \operatorname{tr}u=\mu_1+\dots+\mu_{n-1}+\mu_n, \qquad\text{donc}\qquad \mu_n=\operatorname{tr}u-\sum_{i=1}^{n-1}\mu_i. \]
+Comme $\operatorname{tr}u$ et $\mu_1,\dots,\mu_{n-1}$ sont réels, $\mu_n$ est réel. Ainsi $u$ admet $n$ valeurs propres réelles, comptées avec multiplicité.
+\finpreuve
+
+% [R194]
+\preuve{Proposition~\ref{e:R194}}{R194}
+Considérons une base $\mathcal B$ de $F$, que l'on complète en une base $\mathcal B'$ de $E$. Posons $n=\dim E$, $p=\dim F$ et $M=\operatorname{Mat}_{\mathcal B'}(u)$. Comme $F$ est stable par $u$ (voir~\ref{e:R4}),
+\[ M=\begin{pmatrix}\operatorname{Mat}_{\mathcal B}(u_F) & B\\ 0 & C\end{pmatrix}, \qquad\text{et donc}\qquad \chi_M=\begin{vmatrix}XI_p-\operatorname{Mat}_{\mathcal B}(u_F) & -B\\ 0 & XI_{n-p}-C\end{vmatrix}. \]
+C'est un déterminant triangulaire par blocs. Ainsi
+\[ \chi_u=\chi_{u_F}\times\det(XI_{n-p}-C), \]
+donc $\chi_{u_F}$ divise $\chi_u$.
+\finpreuve
+
+% [R195]
+\preuve{Propriété~\ref{e:R195}}{R195}
+Soit $(\mathcal B_1,\dots,\mathcal B_p)$ une base de $E$ adaptée à la décomposition $E=E_1\oplus\dots\oplus E_p$. La matrice de $u$ dans cette base est $A=\operatorname{Diag}(A_1,\dots,A_p)$, où, pour tout $i\in\intn{1}{p}$, $A_i$ est la matrice de $u_i$ dans la base $\mathcal B_i$ de $E_i$.
+
+Notons $n_1,\dots,n_p$ les dimensions de $E_1,\dots,E_p$ et $n=\dim E$. Alors, pour tout $\lambda\in\K$ :
+\[ \lambda I_n-A=\operatorname{Diag}(\lambda I_{n_1}-A_1,\dots,\lambda I_{n_p}-A_p). \]
+Le résultat s'ensuit par calcul du déterminant d'une matrice diagonale par blocs.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R196}}{R196}
+
+% [R196]
+\textbf{Première preuve.} Soit $p=\dim E_\lambda(u)$ et soit $\mathcal B_\lambda=(e_1,\dots,e_p)$ une base de $E_\lambda(u)$. On a
+\[ \forall i\in\intn{1}{p},\quad u(e_i)=\lambda e_i. \]
+On complète $\mathcal B_\lambda$ en une base $\mathcal B$ de $E$, et
+\[ \operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}\lambda I_p & A\\ 0 & B\end{pmatrix}, \qquad A\in\mathcal M_{p,n-p}(\K),\quad B\in\mathcal M_{n-p}(\K). \]
+Le polynôme caractéristique est
+\[ \det(X\operatorname{id}_E-u)=\begin{vmatrix}(X-\lambda)I_p & -A\\ 0_{n-p,p} & XI_{n-p}-B\end{vmatrix}. \]
+On développe successivement par rapport aux $p$ premières colonnes, donc
+\[ \det(X\operatorname{id}_E-u)=(X-\lambda)^{p}\times\det(XI_{n-p}-B). \]
+Donc $(X-\lambda)^{p}$ divise $\chi_u(X)$ : $\lambda$ est racine d'ordre au moins $p$, donc $m(\lambda)\ge p$. Enfin $p\ge 1$, car $E_\lambda(u)\ne\{0_E\}$.
+
+% [R197]
+\textbf{Deuxième preuve.} Notons $p=\dim E_\lambda(u)$. Comme $\lambda$ est valeur propre, il existe $x\ne 0_E$ tel que $u(x)=\lambda x$ ; donc $E_\lambda(u)\ne\{0_E\}$ et $p\ge 1$. De plus, $E_\lambda(u)$ est stable par $u$, et l'endomorphisme induit par $u$ sur $E_\lambda(u)$ est l'homothétie $\lambda\operatorname{id}_{E_\lambda(u)}$ : sa matrice est $\lambda I_p$ dans n'importe quelle base. Son polynôme caractéristique est donc $(X-\lambda)^{p}$. D'après la proposition~\ref{e:R194}, il divise $\chi_u$, ce qui assure que $p\le m(\lambda)$.
+\finpreuve
+
+% [R201]
+\preuve{Proposition~\ref{e:R201}}{R201}
+C'est une conséquence des relations entre les coefficients et les racines d'un polynôme scindé. D'après~\ref{e:R143},
+\[ \chi_u=X^{n}-(\operatorname{tr}u)X^{n-1}+\dots+(-1)^{n}\det u. \]
+D'autre part, en développant la forme scindée,
+\[ \chi_u=(X-\mu_1)\times\dots\times(X-\mu_n)=X^{n}-(\mu_1+\dots+\mu_n)X^{n-1}+\dots+(-1)^{n}\mu_1\times\dots\times\mu_n. \]
+En identifiant les coefficients :
+\[ \operatorname{tr}u=\mu_1+\dots+\mu_n \qquad\text{et}\qquad \det u=\mu_1\times\dots\times\mu_n. \]
+En regroupant les valeurs propres égales, chaque $\lambda_i$ apparaissant $m(\lambda_i)$ fois, on obtient l'autre formulation.
+\finpreuve
