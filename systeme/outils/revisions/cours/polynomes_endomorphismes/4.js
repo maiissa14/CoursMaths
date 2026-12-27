@@ -1,7 +1,8 @@
 // ---- Partie IV ----
 COURS({
 R98:{h:R`Bézout.`, p:R`Écris $1=AP_1+BP_2$ et applique à $u$.`, t:R`Si $P_1$ et $P_2$ sont premiers entre eux, le noyau du produit est la somme directe des deux noyaux.`,
- v:[[[R`P_1=X-1`,R`P_2=X-2`],R`Aucun facteur commun : premiers entre eux.`],
+ v:[[figPE([[3,2,'x',1],[2,0,'x₁'],[1,2,'x₂']],[[1,0,'Ker P₁(u)'],[1,2,'Ker P₂(u)']],[[2,0,3,2],[1,2,3,2]]),R`Dans le plan : chaque $x$ se découpe d'une seule façon en un morceau dans chaque noyau.`],
+    [[R`P_1=X-1`,R`P_2=X-2`],R`Aucun facteur commun : premiers entre eux.`],
     [R`\mathrm{Ker}\bigl((u-1)(u-2)\bigr)`,R`Le noyau du produit, avec $1$ pour $\mathrm{id}_E$.`],
     [R`\mathrm{Ker}(u-1)\oplus\mathrm{Ker}(u-2)`,R`Il se coupe en deux morceaux qui ne se chevauchent pas.`],
     [R`\mathrm{Ker}\bigl((P_1P_2)(u)\bigr)=\mathrm{Ker}\,P_1(u)\oplus\mathrm{Ker}\,P_2(u)`,R`La règle générale, même en dimension infinie. Le piège : avec un facteur commun, comme $(X-1)^2$ coupé en deux, c'est faux.`]],
@@ -59,7 +60,8 @@ R105:{h:R`Uniquement des facteurs de degré $1$.`, t:R`Scindé : on peut écrire
     [R`X^2+1\ \text{sur }\R`,R`Non scindé : pas de racine réelle.`],
     [R`a(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}`,R`L'écriture générale d'un scindé. Le piège : tout dépend du corps $\K$.`]]},
 R107:{h:R`Compte les racines avec leurs multiplicités.`, t:R`Scindé quand on trouve autant de racines, avec multiplicités, que le degré. Sur $\C$, c'est toujours le cas.`,
- v:[[R`(X-2)^3(X^2+1)`,R`Degré $5$.`],
+ v:[[plan([[2,0,'2',1],[0,1,'i',1],[0,-1,'−i',1]],{cercle:0,e:2.4}),R`Les racines de $(X-2)^3(X^2+1)$ dans le plan complexe : une seule est sur l'axe réel.`],
+    [R`(X-2)^3(X^2+1)`,R`Degré $5$.`],
     [R`\text{sur }\R:\ 3<5`,R`Seule la racine $2$ compte : pas scindé sur $\R$.`],
     [R`\text{sur }\C:\ 3+1+1=5`,R`Avec $i$ et $-i$ : le compte est bon.`],
     [R`\sum_{\lambda}m(\lambda)=\deg P`,R`Le critère. Sur $\C$, c'est automatique (d'Alembert-Gauss).`]]},

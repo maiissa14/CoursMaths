@@ -232,6 +232,9 @@ const leg=(c,t)=>`<div class="lg" style="color:${c}">${km(t)}</div>`;
 const ANIME=o=>{for(const r in o){const[t,...v]=o[r];if(t)TX[r]=t;AN[r]=etapesDe(v)}};
 const o1=(x,k="on new")=>[x,k];
 // ---- Partie I ----
+// Figures du plan : vecs [x,y,nom,rouge?,x0,y0], droites [dx,dy,nom], pointillés [x1,y1,x2,y2]
+function figPE(vecs=[],dr=[],tirets=[]){const X=x=>160+40*x,Y=y=>125-40*y,t=(x,y,n,c,a="start")=>`<text style="font-size:18px;fill:${c}" text-anchor="${a}" x="${x}" y="${y}">${n}</text>`;
+return`<svg class="gr" style="max-width:360px" viewBox="0 0 320 250" role="img" aria-label="Figure dans le plan"><path d="M8 125H312M160 6V244" stroke="var(--line)" fill="none"/>${dr.map(([a,b,n])=>{const k=Math.min(a?3.6/Math.abs(a):99,b?2.8/Math.abs(b):99);return`<path d="M${X(-a*k)} ${Y(-b*k)}L${X(a*k)} ${Y(b*k)}" stroke="var(--mut)" stroke-width="2" fill="none"/>`+t(b?X(a*k)-6:312,b?Math.max(Y(b*k),12)+8:145,n,"var(--mut)","end")}).join("")}${tirets.map(([a,b,c,d])=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" stroke="var(--mut)" stroke-dasharray="6 5" fill="none"/>`).join("")}${vecs.map(([x,y,n,r,a=0,b=0,ex=0,ey=0])=>{const c=r?"var(--red)":"var(--ink)",p=X(x),q=Y(y),g=Math.atan2(q-Y(b),p-X(a)),h=d=>`${p-12*Math.cos(g+d)} ${q-12*Math.sin(g+d)}`;return`<g class="new"><path d="M${X(a)} ${Y(b)}L${p} ${q}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${p} ${q}L${h(.45)}L${h(-.45)}Z" fill="${c}"/>${t(p+7+ex,q+(y<0?18:-7)+ey,n,c)}</g>`}).join("")}</svg>`}
 COURS({
 R1:{h:R`Appliquer $u$ plusieurs fois de suite.`, t:R`$u^k$, c'est $u$ appliqué $k$ fois de suite, et les puissances d'un même $u$ commutent.`,
  v:[[[R`x`,R`u(x)`,R`u(u(x))=u^2(x)`],R`On applique $u$ deux fois de suite : c'est $u^2$, et non un produit de nombres.`],
@@ -423,7 +426,8 @@ R35:{h:R`Utilise $u\circ v=v\circ u$ sur un vecteur.`, p:R`Prends un vecteur du 
     [R`y=v(x)`,R`Second point : on prend un vecteur de l'image.`],
     [R`u(y)=u(v(x))=\z{v(u(x))}`,R`On commute : $u(y)$ est l'image par $v$ de $u(x)$, donc $u(y)\in\mathrm{Im}\,v$.`]]},
 R36:{h:R`Un sous-espace propre est un noyau.`, p:R`Applique la proposition précédente à $u-\lambda\,\mathrm{id}_E$.`, t:R`Si $v$ commute avec $u$, alors $v$ garde chaque sous-espace propre de $u$.`,
- v:[[R`u(x)=\lambda x`,R`$x$ est dans $E_\lambda(u)$.`],
+ v:[[figPE([[1,1,'x'],[-2,-2,'v(x)',1]],[[1,1,'E_λ(u)']]),R`Sur la figure, $E_\lambda(u)$ est une droite : $v$ peut retourner ou allonger $x$, mais le laisse dessus.`],
+    [R`u(x)=\lambda x`,R`$x$ est dans $E_\lambda(u)$.`],
     [R`u(v(x))=v(u(x))=\lambda\,v(x)`,R`Grâce à la commutation, $v(x)$ vérifie la même égalité.`],
     [R`v(x)\in E_\lambda(u)`,R`Donc $v(x)$ reste dans le sous-espace propre.`],
     [R`v(E_\lambda(u))\subset E_\lambda(u)`,R`Le piège : $v(x)$ n'est pas forcément un multiple de $x$ si $\dim E_\lambda(u)\geqslant2$.`]],
@@ -566,7 +570,9 @@ R50:{h:R`Divisible par $\pi_u$.`, p:R`Une implication vient du théorème préc�
     [R`P(u)=B(u)\circ\z{0}=0`,R`Car $\pi_u(u)=0$. $P\equiv0\ [\pi_u]$ est juste une autre écriture.`]]},
 R51e:{t:R`En dimension infinie, aucun polynôme non nul n'annule forcément $u$ : alors $\pi_u$ n'existe pas. La dérivation sur $\K[X]$ en est un exemple.`},
 R55:{h:R`Cherche un annulateur évident, puis élimine les diviseurs.`, p:R`$\pi_u$ divise chaque annulateur ; il suffit de tester les diviseurs.`, t:R`Homothétie, projecteur, symétrie et nilpotent ont un polynôme minimal qu'on peut donner directement.`,
- v:[[[["",R`$\pi_u$`],[R`$\lambda\,\mathrm{id}_E$`,[R`$X-\lambda$`,"on"]],["projecteur",R`$X^2-X$`],["symétrie",R`$X^2-1$`],["nilpotent",R`$X^p$`]],R`Voici les quatre familles.`],
+ v:[[figPE([[3,2,'x'],[2,0,'p(x)',1]],[[1,0,'Im p'],[1,2,'Ker p']],[[3,2,2,0]]),R`Un projecteur : on glisse parallèlement à $\mathrm{Ker}\,p$ jusqu'à $\mathrm{Im}\,p$. Le refaire ne change plus rien.`],
+    [figPE([[3,2,'x'],[1,-2,'s(x)',1]],[[1,0,'Ker(s−id)'],[1,2,'Ker(s+id)']],[[3,2,1,-2]]),R`Une symétrie : on traverse jusqu'à l'autre côté. Deux fois ramène à $x$.`],
+    [[["",R`$\pi_u$`],[R`$\lambda\,\mathrm{id}_E$`,[R`$X-\lambda$`,"on"]],["projecteur",R`$X^2-X$`],["symétrie",R`$X^2-1$`],["nilpotent",R`$X^p$`]],R`Voici les quatre familles.`],
     [[["",R`$\pi_u$`],[R`$p=0$`,R`$X$`],[R`$p=\mathrm{id}_E$`,R`$X-1$`],["sinon",[R`$X^2-X$`,"on"]]],R`Le piège du projecteur : les deux cas extrêmes ont un degré $1$.`],
     [[["",R`$\pi_u$`],[R`$s=\mathrm{id}_E$`,R`$X-1$`],[R`$s=-\mathrm{id}_E$`,R`$X+1$`],["sinon",[R`$X^2-1$`,"on"]]],R`Même chose pour les symétries.`],
     [R`u^{p-1}\neq0,\ u^p=0\ \Rightarrow\ \pi_u=X^p`,R`Pour un nilpotent, $p$ est le **plus petit** exposant qui annule $u$.`]],
@@ -625,7 +631,8 @@ R61:{h:R`Le degré de $\pi_u$ donne la dimension.`, p:R`Génératrice par divisi
     [R`a_0=\cdots=a_{d-1}=0`,R`Sinon on aurait un annulateur non nul de degré $<d$.`],
     [R`\dim\K[u]=d`,R`Base libre et génératrice à $d$ vecteurs.`]]},
 R62:{h:R`Que vaut $u^2(x)$ ?`, p:R`Montre $u^k(x)=\lambda^kx$.`, t:R`Sur un vecteur propre, $P(u)$ fait simplement multiplier par le nombre $P(\lambda)$.`,
- v:[[R`u(x)=2x`,R`Un vecteur propre pour $2$.`],
+ v:[[figPE([[3,1.5,'u(x) = 2x',1],[1.5,.75,'x']],[[2,1,'']]),R`$u(x)=2x$ : l'image reste sur la même droite, deux fois plus longue.`],
+    [R`u(x)=2x`,R`Un vecteur propre pour $2$.`],
     [R`u^2(x)=4x`,R`On applique encore $u$ : un facteur $2$ de plus.`],
     [R`(u^2+u)(x)=4x+2x=6x`,R`Avec $P=X^2+X$ : $P(2)=6$.`],
     [R`P(u)(x)=P(\lambda)x`,R`La règle générale, et $P(A)Y=P(\lambda)Y$ pour les matrices. Sans vecteur propre, c'est faux.`]],
@@ -653,7 +660,8 @@ R64:{h:R`Que vaut $P(\lambda)x$ ?`, p:R`Prends un vecteur propre et applique $P(
     [R`P(\lambda)=0`,R`Comme $x\neq0$.`]]},
 R65e:{t:R`L'inclusion va dans un seul sens. Un polynôme annulateur peut avoir des racines en trop : il faut vérifier lesquelles sont vraiment des valeurs propres.`},
 R71:{h:R`Le minimal n'a aucune racine en trop.`, p:R`Pour la réciproque, écris $\pi_u=(X-\mu)P$ et trouve un vecteur propre.`, t:R`Les racines du polynôme minimal sont exactement les valeurs propres.`,
- v:[[R`\pi_u=(X-1)^2(X-3)`,R`Supposons $\pi_u$ connu.`],
+ v:[[droite(0,5,{pts:[[1,'1'],[3,'3']]}),R`Sur la droite des nombres : les racines de $\pi_u$ et les valeurs propres sont les mêmes points.`],
+    [R`\pi_u=(X-1)^2(X-3)`,R`Supposons $\pi_u$ connu.`],
     [[R`1`,R`3`],R`Ses racines, sans tenir compte des puissances.`],
     [R`\mathrm{Sp}(u)=\{1,3\}`,R`Ce sont exactement les valeurs propres.`],
     [R`\lambda\in\mathrm{Sp}(u)\iff\pi_u(\lambda)=0`,R`La règle générale. Avec un annulateur quelconque, on n'a qu'une inclusion.`]],
@@ -859,7 +867,8 @@ R91:{ex:["R93","R94"], h:R`Commence par $\chi$.`, t:R`Factorise $\chi_M$, liste 
 // ---- Partie IV ----
 COURS({
 R98:{h:R`Bézout.`, p:R`Écris $1=AP_1+BP_2$ et applique à $u$.`, t:R`Si $P_1$ et $P_2$ sont premiers entre eux, le noyau du produit est la somme directe des deux noyaux.`,
- v:[[[R`P_1=X-1`,R`P_2=X-2`],R`Aucun facteur commun : premiers entre eux.`],
+ v:[[figPE([[3,2,'x',1],[2,0,'x₁'],[1,2,'x₂']],[[1,0,'Ker P₁(u)'],[1,2,'Ker P₂(u)']],[[2,0,3,2],[1,2,3,2]]),R`Dans le plan : chaque $x$ se découpe d'une seule façon en un morceau dans chaque noyau.`],
+    [[R`P_1=X-1`,R`P_2=X-2`],R`Aucun facteur commun : premiers entre eux.`],
     [R`\mathrm{Ker}\bigl((u-1)(u-2)\bigr)`,R`Le noyau du produit, avec $1$ pour $\mathrm{id}_E$.`],
     [R`\mathrm{Ker}(u-1)\oplus\mathrm{Ker}(u-2)`,R`Il se coupe en deux morceaux qui ne se chevauchent pas.`],
     [R`\mathrm{Ker}\bigl((P_1P_2)(u)\bigr)=\mathrm{Ker}\,P_1(u)\oplus\mathrm{Ker}\,P_2(u)`,R`La règle générale, même en dimension infinie. Le piège : avec un facteur commun, comme $(X-1)^2$ coupé en deux, c'est faux.`]],
@@ -917,7 +926,8 @@ R105:{h:R`Uniquement des facteurs de degré $1$.`, t:R`Scindé : on peut écrire
     [R`X^2+1\ \text{sur }\R`,R`Non scindé : pas de racine réelle.`],
     [R`a(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}`,R`L'écriture générale d'un scindé. Le piège : tout dépend du corps $\K$.`]]},
 R107:{h:R`Compte les racines avec leurs multiplicités.`, t:R`Scindé quand on trouve autant de racines, avec multiplicités, que le degré. Sur $\C$, c'est toujours le cas.`,
- v:[[R`(X-2)^3(X^2+1)`,R`Degré $5$.`],
+ v:[[plan([[2,0,'2',1],[0,1,'i',1],[0,-1,'−i',1]],{cercle:0,e:2.4}),R`Les racines de $(X-2)^3(X^2+1)$ dans le plan complexe : une seule est sur l'axe réel.`],
+    [R`(X-2)^3(X^2+1)`,R`Degré $5$.`],
     [R`\text{sur }\R:\ 3<5`,R`Seule la racine $2$ compte : pas scindé sur $\R$.`],
     [R`\text{sur }\C:\ 3+1+1=5`,R`Avec $i$ et $-i$ : le compte est bon.`],
     [R`\sum_{\lambda}m(\lambda)=\deg P`,R`Le critère. Sur $\C$, c'est automatique (d'Alembert-Gauss).`]]},
@@ -1067,7 +1077,8 @@ R128:{h:R`Cayley-Hamilton puis lemme des noyaux.`, p:R`$\chi_u$ annule $u$.`, t:
     [R`E=\bigoplus_{i=1}^{r}\mathrm{Ker}\bigl((u-\lambda_i\,\mathrm{id}_E)^{m_i}\bigr)`,R`Lemme des noyaux (théorème~\ref{e:R100}).`]]},
 R128e:{t:R`Cette découpe en sous-espaces stables ne demande qu'une chose : $\chi_u$ scindé. C'est toujours possible si on accepte de travailler dans un corps plus grand, comme $\C$.`},
 R129:{h:R`Le noyau avec la puissance $m$.`, t:R`Le sous-espace caractéristique $F_\lambda$ est le noyau de $(u-\lambda\,\mathrm{id}_E)^m$, où $m$ est la multiplicité de $\lambda$.`,
- v:[[R`M=\begin{pmatrix}2&1\\0&2\end{pmatrix}`,R`Valeur propre $2$, de multiplicité $2$.`],
+ v:[[figPE([[2,0,'Me₁ = 2e₁',1,0,0,-45,0],[0,1,'e₂'],[1,2,'Me₂',1]],[[1,0,'E₂']]),R`$e_1$ reste sur sa droite, mais $e_2$ est dévié : une seule direction propre, alors que $F_2$ est tout le plan.`],
+    [R`M=\begin{pmatrix}2&1\\0&2\end{pmatrix}`,R`Valeur propre $2$, de multiplicité $2$.`],
     [R`E_2=\mathrm{Ker}(M-2I)=\mathrm{Vect}(e_1)`,R`Le propre : une droite seulement.`],
     [R`(M-2I)^2=0`,R`À la puissance $2$, tout est annulé.`],
     [R`F_2=\mathrm{Ker}(M-2I)^2=\K^2`,R`Le caractéristique est plus grand que le propre.`],
@@ -1164,7 +1175,8 @@ R143:{h:R`Compare les dimensions.`, p:R`Montre $\dim\K[u]=n=\dim\mathcal{C}(u)$.
     [R`\mathcal{C}(u)=\K[u]`,R`Inclusion $\K[u]\subset\mathcal{C}(u)$ (proposition~\ref{e:R141}) et même dimension.`]]},
 R145e:{t:R`Sur chaque $F_i$, $u=\lambda_i\,\mathrm{id}+n_i$. En recollant les morceaux, $u$ devient la somme d'un diagonalisable et d'un nilpotent qui commutent, et ce couple est unique.`},
 R146:{h:R`Diagonalisable plus nilpotent, qui commutent.`, p:R`Existence : recolle les morceaux. Unicité : montre que la différence est diagonalisable et nilpotente.`, t:R`Avec un annulateur scindé, $u$ s'écrit d'une seule façon $d+n$, $d$ diagonalisable, $n$ nilpotent, avec $dn=nd$.`,
- v:[[R`A=\begin{pmatrix}2&1\\0&2\end{pmatrix}`,R`Non diagonalisable.`],
+ v:[[figPE([[0,1,'x'],[0,2,'Dx',0,0,0,-42,8],[1,2,'Nx',0,0,2,-32,-1],[1,2,'Ax',1,0,0,0,24]]),R`Avec $x=e_2$ : $D$ allonge (d'un facteur $2$), puis $N$ ajoute un petit décalage. Au total, on obtient $Ax$.`],
+    [R`A=\begin{pmatrix}2&1\\0&2\end{pmatrix}`,R`Non diagonalisable.`],
     [R`D=\begin{pmatrix}2&0\\0&2\end{pmatrix},\ N=\begin{pmatrix}0&1\\0&0\end{pmatrix}`,R`On sépare diagonale et reste.`],
     [R`A=D+N,\ DN=ND,\ N^2=0`,R`Toutes les conditions sont là.`],
     [R`\begin{pmatrix}1&1\\0&2\end{pmatrix}`,R`Le piège : ici $\mathrm{diag}(1,2)$ plus le reste ne commute pas. Comme $A$ est diagonalisable, $N=0$.`],

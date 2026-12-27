@@ -1,4 +1,7 @@
 // ---- Partie I ----
+// Figures du plan : vecs [x,y,nom,rouge?,x0,y0], droites [dx,dy,nom], pointillés [x1,y1,x2,y2]
+function figPE(vecs=[],dr=[],tirets=[]){const X=x=>160+40*x,Y=y=>125-40*y,t=(x,y,n,c,a="start")=>`<text style="font-size:18px;fill:${c}" text-anchor="${a}" x="${x}" y="${y}">${n}</text>`;
+return`<svg class="gr" style="max-width:360px" viewBox="0 0 320 250" role="img" aria-label="Figure dans le plan"><path d="M8 125H312M160 6V244" stroke="var(--line)" fill="none"/>${dr.map(([a,b,n])=>{const k=Math.min(a?3.6/Math.abs(a):99,b?2.8/Math.abs(b):99);return`<path d="M${X(-a*k)} ${Y(-b*k)}L${X(a*k)} ${Y(b*k)}" stroke="var(--mut)" stroke-width="2" fill="none"/>`+t(b?X(a*k)-6:312,b?Math.max(Y(b*k),12)+8:145,n,"var(--mut)","end")}).join("")}${tirets.map(([a,b,c,d])=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" stroke="var(--mut)" stroke-dasharray="6 5" fill="none"/>`).join("")}${vecs.map(([x,y,n,r,a=0,b=0,ex=0,ey=0])=>{const c=r?"var(--red)":"var(--ink)",p=X(x),q=Y(y),g=Math.atan2(q-Y(b),p-X(a)),h=d=>`${p-12*Math.cos(g+d)} ${q-12*Math.sin(g+d)}`;return`<g class="new"><path d="M${X(a)} ${Y(b)}L${p} ${q}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${p} ${q}L${h(.45)}L${h(-.45)}Z" fill="${c}"/>${t(p+7+ex,q+(y<0?18:-7)+ey,n,c)}</g>`}).join("")}</svg>`}
 COURS({
 R1:{h:R`Appliquer $u$ plusieurs fois de suite.`, t:R`$u^k$, c'est $u$ appliqué $k$ fois de suite, et les puissances d'un même $u$ commutent.`,
  v:[[[R`x`,R`u(x)`,R`u(u(x))=u^2(x)`],R`On applique $u$ deux fois de suite : c'est $u^2$, et non un produit de nombres.`],
@@ -190,7 +193,8 @@ R35:{h:R`Utilise $u\circ v=v\circ u$ sur un vecteur.`, p:R`Prends un vecteur du 
     [R`y=v(x)`,R`Second point : on prend un vecteur de l'image.`],
     [R`u(y)=u(v(x))=\z{v(u(x))}`,R`On commute : $u(y)$ est l'image par $v$ de $u(x)$, donc $u(y)\in\mathrm{Im}\,v$.`]]},
 R36:{h:R`Un sous-espace propre est un noyau.`, p:R`Applique la proposition précédente à $u-\lambda\,\mathrm{id}_E$.`, t:R`Si $v$ commute avec $u$, alors $v$ garde chaque sous-espace propre de $u$.`,
- v:[[R`u(x)=\lambda x`,R`$x$ est dans $E_\lambda(u)$.`],
+ v:[[figPE([[1,1,'x'],[-2,-2,'v(x)',1]],[[1,1,'E_λ(u)']]),R`Sur la figure, $E_\lambda(u)$ est une droite : $v$ peut retourner ou allonger $x$, mais le laisse dessus.`],
+    [R`u(x)=\lambda x`,R`$x$ est dans $E_\lambda(u)$.`],
     [R`u(v(x))=v(u(x))=\lambda\,v(x)`,R`Grâce à la commutation, $v(x)$ vérifie la même égalité.`],
     [R`v(x)\in E_\lambda(u)`,R`Donc $v(x)$ reste dans le sous-espace propre.`],
     [R`v(E_\lambda(u))\subset E_\lambda(u)`,R`Le piège : $v(x)$ n'est pas forcément un multiple de $x$ si $\dim E_\lambda(u)\geqslant2$.`]],
