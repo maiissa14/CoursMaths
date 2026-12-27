@@ -201,6 +201,9 @@ function droite(a,b,{pts=[],sauts=[],pas=1}={}){const X0=x=>24+(x-a)/(b-a)*512,g
 // Cadran modulo n : cadran(7,[3,5]) met en avant les classes 3 et 5
 function cadran(n,on=[],{saut=0}={}){const P=i=>{const t=2*Math.PI*i/n-Math.PI/2;return[160+105*Math.cos(t),130+105*Math.sin(t)]};let l="";if(saut)for(let i=0,k=0;k<n;k++){const j=(i+saut)%n,[a,b]=P(i),[c,d]=P(j);l+=`M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}`;i=j;if(!i)break}return`<svg class="gr" style="max-width:300px" viewBox="0 0 320 262" role="img" aria-label="Cadran modulo ${n}"><circle cx="160" cy="130" r="105" fill="none" stroke="var(--line)" stroke-width="2"/>${l?`<path class="new" d="${l}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`:""}${Array.from({length:n},(_,i)=>{const[x,y]=P(i),o=on.includes(i);return`<circle cx="${x}" cy="${y}" r="19" fill="${o?"var(--band)":"var(--bg)"}" stroke="${o?"var(--band)":"var(--mut)"}" stroke-width="1.5"/><text style="font-size:18px;stroke:none;fill:${o?"#fff":"var(--ink)"}" text-anchor="middle" x="${x}" y="${y+6}">${i}</text>`}).join("")}</svg>`}
 const HM={},pose=(k,o)=>{if(o.t)TX[k]=o.t;if(o.l)LE[k]=o.l;if(o.g)G[k]=o.g;if(o.v)AN[k]=etapesDe(o.v)};
+// Figures du plan : vecs [x,y,nom,rouge?,x0,y0,décalage x,décalage y du nom], droites [dx,dy,nom], pointillés [x1,y1,x2,y2], u = taille d'une unité
+function figPE(vecs=[],dr=[],tirets=[],u=40){const X=x=>160+u*x,Y=y=>125-u*y,t=(x,y,n,c,a="start")=>`<text style="font-size:18px;fill:${c}" text-anchor="${a}" x="${x}" y="${y}">${n}</text>`;
+return`<svg class="gr" style="max-width:360px" viewBox="0 0 320 250" role="img" aria-label="Figure dans le plan"><path d="M8 125H312M160 6V244" stroke="var(--line)" fill="none"/>${dr.map(([a,b,n])=>{if(b<0){a=-a;b=-b}const k=Math.min(a?144/u/Math.abs(a):99,b?112/u/Math.abs(b):99);return`<path d="M${X(-a*k)} ${Y(-b*k)}L${X(a*k)} ${Y(b*k)}" stroke="var(--mut)" stroke-width="2" fill="none"/>`+t(b?Math.max(X(a*k)-6,62):312,b?Math.max(Y(b*k),12)+8:145,n,"var(--mut)","end")}).join("")}${tirets.map(([a,b,c,d])=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" stroke="var(--mut)" stroke-dasharray="6 5" fill="none"/>`).join("")}${vecs.map(([x,y,n,r,a=0,b=0,ex=0,ey=0])=>{const c=r?"var(--red)":"var(--ink)",p=X(x),q=Y(y),g=Math.atan2(q-Y(b),p-X(a)),h=d=>`${p-12*Math.cos(g+d)} ${q-12*Math.sin(g+d)}`;return`<g class="new"><path d="M${X(a)} ${Y(b)}L${p} ${q}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${p} ${q}L${h(.45)}L${h(-.45)}Z" fill="${c}"/>${t(p+7+ex,q+(y<0?18:-7)+ey,n,c)}</g>`}).join("")}</svg>`}
 const COURS=o=>{for(const r in o){pose(r,o[r]);if(o[r].h)H[r]=o[r].h;if(o[r].p)HP[r]=o[r].p}};
 const EXEMPLES=o=>{for(const r in o){pose("x"+r.slice(1),o[r]);if(o[r].q)EXQ[r]=o[r].q;if(o[r].h)HX[r]=o[r].h}};
 const METHODES=o=>{for(const r in o){pose("m"+r.slice(1),o[r]);if(o[r].ex)ML[r]=o[r].ex;if(o[r].h)HM[r]=o[r].h}};
@@ -464,7 +467,8 @@ R39e:{t:R`« Tout vecteur de $\operatorname{Vect}(x)$ est propre » est **faux**
 R40e:{t:R`En dimension infinie, les **valeurs spectrales** sont les $\lambda$ tels que $u-\lambda\mathrm{id}$ n'est pas bijectif. Les valeurs propres sont ceux où il n'est pas injectif.`},
 R41:{h:R`Une droite stable : $u(x)$ reste dessus.`,p:R`Deux sens ; utilise $x\in\operatorname{Vect}(x)$.`,
  t:R`$x$ est propre exactement quand la droite qu'il porte est stable.`,
- v:[[["u(x)=\\lambda x"],R`$x$ est envoyé sur un multiple de lui-même.`],
+ v:[[figPE([[3,1.5,'u(x)',1],[1.5,.75,'x'],[-1,1,'y'],[-2,0,'u(y)',1]],[[2,1,'']]),R`$x$ reste sur sa droite après $u$ : c'est un vecteur propre. $y$, lui, change de direction.`],
+    [["u(x)=\\lambda x"],R`$x$ est envoyé sur un multiple de lui-même.`],
     [["\\operatorname{Vect}(x)","u(\\operatorname{Vect}(x))\\subset\\operatorname{Vect}(x)"],R`Toute la droite reste dans la droite.`],
     [["\\text{rotation d'angle }90^\\circ"],R`Contre-exemple : toutes les droites tournent, aucune n'est stable, aucun vecteur propre réel.`],
     ["\\text{droites stables}\\iff\\text{vecteurs propres}",R`Deux façons de voir la même chose.`]],
@@ -602,7 +606,8 @@ R60:{h:R`Non bijectif se lit sur un déterminant.`,p:R`Passe par la non-bijectiv
 R61e:{t:R`Tout revient au même en dimension finie : vecteur non nul avec $u(x)=\lambda x$, noyau non nul, non injectif, non bijectif, $\det(\lambda\mathrm{id}-u)=0$, racine de $\chi_u$.`},
 R68:{h:R`Tout vecteur est multiplié par $k$.`,p:R`Si $kx=\lambda x$ avec $x\neq0$…`,
  t:R`Une homothétie de rapport $k$ a pour seule valeur propre $k$, et $E_k=E$.`,
- v:[[["h(x)=kx","\\forall x"],R`Toutes les directions sont conservées.`],
+ v:[[figPE([[2,1,'h(x)',1],[1,.5,'x'],[-2,2,'h(y)',1],[-1,1,'y']]),R`Une homothétie de rapport $2$ : **tous** les vecteurs restent sur leur droite.`],
+    [["h(x)=kx","\\forall x"],R`Toutes les directions sont conservées.`],
     ["\\operatorname{Sp}(h)=\\{k\\}",R`Une seule valeur propre.`],
     ["E_k(h)=E",R`Son sous-espace propre est tout l'espace.`]],
  g:[[R`h(x)=\lambda x\Rightarrow(k-\lambda)x=0`,R`On soustrait, avec $x\neq0$.`],
@@ -622,7 +627,8 @@ R69:{h:R`Montre que $\lambda_x$ ne dépend pas de $x$.`,p:R`Famille $(x,y)$ lié
     [R`u=\lambda\,\mathrm{id}_E`,R`Vrai aussi en $x=0$. Si $E=\{0\}$, c'est évident.`]]},
 R70:{h:R`$p\circ p=p$.`,p:R`Applique $p$ deux fois à un vecteur propre.`,
  t:R`Un projecteur n'a que les valeurs propres $0$ (son noyau) et $1$ (son image).`,
- v:[[["E=F\\oplus G","x=x_F+x_G","p(x)=x_F"],R`On garde la partie dans $F$.`],
+ v:[[figPE([[3,2,'x'],[2,0,'p(x)',1]],[[1,0,'F'],[1,2,'G']],[[3,2,2,0]]),R`Le projecteur sur $F$ parallèlement à $G$ : on glisse le long de la direction de $G$.`],
+    [["E=F\\oplus G","x=x_F+x_G","p(x)=x_F"],R`On garde la partie dans $F$.`],
     [["x\\in F:\\ p(x)=x","x\\in G:\\ p(x)=0"],R`Sur $F$, rien ne bouge ; sur $G$, tout est écrasé.`],
     [["E_1=F","E_0=G"],R`Les deux sous-espaces propres.`],
     [[["$p$","$0$","$\\mathrm{id}$","autre"],["$\\operatorname{Sp}$","$\\{0\\}$","$\\{1\\}$",["$\\{0,1\\}$","on"]]],R`Le piège : les cas $p=0$ et $p=\mathrm{id}$ n'ont qu'une valeur propre.`]],
@@ -633,7 +639,8 @@ R70:{h:R`$p\circ p=p$.`,p:R`Applique $p$ deux fois à un vecteur propre.`,
     [R`p\neq0,\mathrm{id}\Rightarrow F\neq\{0\},\ G\neq\{0\}`,R`Alors $0$ et $1$ sont bien valeurs propres.`]]},
 R73:{h:R`$s\circ s=\mathrm{id}$.`,p:R`Applique $s$ deux fois.`,
  t:R`Une symétrie n'a que les valeurs propres $1$ (vecteurs fixes) et $-1$ (vecteurs retournés).`,
- v:[[["x=x_F+x_G","s(x)=x_F-x_G"],R`On retourne la partie dans $G$.`],
+ v:[[figPE([[3,2,'x'],[1,-2,'s(x)',1]],[[1,0,'F'],[1,2,'G']],[[3,2,1,-2]]),R`La symétrie par rapport à $F$ parallèlement à $G$ : on traverse jusqu'à l'autre côté.`],
+    [["x=x_F+x_G","s(x)=x_F-x_G"],R`On retourne la partie dans $G$.`],
     [["x\\in F:\\ s(x)=x","x\\in G:\\ s(x)=-x"],R`Sur $F$ rien ne change ; sur $G$, on change de signe.`],
     [["E_1=F","E_{-1}=G"],R`Les deux sous-espaces propres.`],
     [["s=\\mathrm{id}:\\{1\\}","s=-\\mathrm{id}:\\{-1\\}"],R`Cas particuliers : une seule valeur propre.`]],
@@ -679,7 +686,8 @@ R90:{h:R`Que vaut $u(x)$ ?`,t:R`La colonne d'un vecteur propre n'a qu'un coeffic
     ["\\text{base de vecteurs propres}\\Rightarrow\\text{matrice diagonale}",R`Si tous les vecteurs de base sont propres, toutes les colonnes sont ainsi.`]]},
 R91:{h:R`Un vecteur dans les deux ?`,p:R`$\lambda x=\mu x$.`,
  t:R`Deux sous-espaces propres de valeurs différentes n'ont que $0$ en commun.`,
- v:[[["x\\in E_2\\cap E_5"],R`Supposons $x$ doublé et aussi multiplié par $5$.`],
+ v:[[figPE([[2,0,'x'],[1,2,'y']],[[1,0,'E_λ'],[1,2,'E_μ']]),R`Deux sous-espaces propres sont comme deux droites différentes : elles ne se croisent qu'en $0$.`],
+    [["x\\in E_2\\cap E_5"],R`Supposons $x$ doublé et aussi multiplié par $5$.`],
     ["2x=5x\\Rightarrow x=0",R`Seul $0$ convient.`],
     ["E_\\lambda\\cap E_\\mu=\\{0\\}\\quad(\\lambda\\neq\\mu)",R`La somme des deux est directe.`]],
  g:[[R`x\in E_\lambda\cap E_\mu`,R`Un vecteur commun.`],
@@ -899,7 +907,8 @@ R121:{h:R`Transpose.`,p:R`$\operatorname{Sp}(M)=\operatorname{Sp}(M^{\mathsf T})
     [R`\alpha\in\operatorname{Sp}(M)`,R`Même spectre.`]]},
 R123e:{t:R`Pour la transposée d'une matrice compagnon, chaque sous-espace propre est une droite, sans calcul.`},
 R128:{h:R`Une matrice réelle est aussi complexe.`,t:R`On distingue les valeurs propres réelles et toutes les valeurs propres complexes.`,
- v:[[["A\\in\\mathcal M_n(\\mathbb R)\\subset\\mathcal M_n(\\mathbb C)"],R`Deux façons de regarder $A$.`],
+ v:[[plan([[0,1,'i',1],[0,-1,'−i',1]]),R`Les deux valeurs propres sont hors de l'axe réel : on ne les voit que dans $\mathbb C$.`],
+    [["A\\in\\mathcal M_n(\\mathbb R)\\subset\\mathcal M_n(\\mathbb C)"],R`Deux façons de regarder $A$.`],
     [["\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}","\\operatorname{Sp}_{\\mathbb R}=\\varnothing"],R`Sur $\mathbb R$ : rien.`],
     ["\\operatorname{Sp}_{\\mathbb C}=\\{i,-i\\}",R`Sur $\mathbb C$ : deux valeurs.`]]},
 R129:{h:R`Le déterminant ne dépend pas du corps.`,p:R`$\det(A-\lambda I)$ est le même.`,
@@ -1523,7 +1532,8 @@ R239:{h:R`Montre que chaque composante de $x\in F$ est dans $F$.`,p:R`Compose le
     [R`x_i\in\z F`,R`Donc $F=\sum(F\cap E_{\lambda_i})$.`],
     [R`\text{base de vecteurs propres de }F`,R`Réunion de bases (somme directe) : $u_F$ est diagonalisable.`]]},
 R241:{h:R`Symétrique et réelle.`,t:R`Une matrice réelle symétrique est toujours diagonalisable, avec une base orthonormale.`,
- v:[[["A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}","A^{\\mathsf T}=A"],R`Réelle et symétrique.`],
+ v:[[figPE([[1.5,1.5,'Av = 3v',1],[.5,.5,'v'],[-1,1,'Aw = w',1]],[[1,1,'E₃'],[-1,1,'E₁']]),R`Pour cette matrice symétrique, les deux directions propres sont **perpendiculaires**.`],
+    [["A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}","A^{\\mathsf T}=A"],R`Réelle et symétrique.`],
     [["E_1=\\mathbb R(1,-1)","E_3=\\mathbb R(1,1)"],R`Les deux droites propres sont perpendiculaires.`],
     ["D=P^{\\mathsf T}AP,\\ P\\in\\mathcal O_n(\\mathbb R)",R`En normant : $P^{-1}=P^{\mathsf T}$.`],
     [["\\text{complexe symétrique}","\\text{faux}"],R`Le piège : il faut des coefficients réels.`]]},
@@ -1615,7 +1625,8 @@ R249:{ex:["R250","R263","R269"],h:R`$\chi$, puis les cas.`,t:R`$\chi$ factorisé
 // ---- Partie VII ----
 COURS({
 R270:{h:R`Quelle forme a la matrice ?`,t:R`$u$ est trigonalisable quand une base rend sa matrice triangulaire supérieure : c'est une **base de trigonalisation**.`,
- v:[[["u(e_1)=2e_1","u(e_2)=e_1+2e_2"],R`Chaque image ne fait pas intervenir les vecteurs « suivants ».`],
+ v:[[figPE([[2,0,'u(e₁)',1,0,0,-20,0],[0,1,'e₂'],[1,2,'u(e₂)',1]],[[1,0,'Vect(e₁)']]),R`$e_1$ reste sur sa droite ; $u(e_2)$ a une part sur $e_1$ et une part sur $e_2$ : la matrice est triangulaire.`],
+    [["u(e_1)=2e_1","u(e_2)=e_1+2e_2"],R`Chaque image ne fait pas intervenir les vecteurs « suivants ».`],
     [[["$2$","$1$"],["$0$","$2$"]],R`La matrice est triangulaire supérieure.`],
     ["\\begin{pmatrix}\\lambda_1&\\times&\\times\\\\0&\\lambda_2&\\times\\\\0&0&\\lambda_3\\end{pmatrix}",R`La forme générale : des zéros sous la diagonale.`],
     [["\\text{rotation de }90^\\circ","\\text{pas trigonalisable sur }\\mathbb R"],R`Le piège : ce n'est pas toujours possible.`]]},
@@ -1967,7 +1978,8 @@ R348:{h:R`Diagonalisable ?`,p:R`Deux valeurs propres distinctes en dimension 2.`
     [R`x=\z{a\,\mathrm e^{\lambda_1t}+b\,\mathrm e^{\lambda_2t}}`,R`On lit la première coordonnée.`]]},
 R349:{h:R`Des exponentielles complexes aux cosinus.`,p:R`Écris que $x$ est réelle : $C_2=\overline{C_1}$.`,
  t:R`Valeurs propres $\alpha\pm i\beta$ ($\beta\neq0$) : les solutions réelles combinent $\mathrm e^{\alpha t}\cos\beta t$ et $\mathrm e^{\alpha t}\sin\beta t$.`,
- v:[[["x''+2x'+5x=0","r=-1\\pm2i"],R`Deux racines conjuguées.`],
+ v:[[plan([[-1,2,'−1+2i',1],[-1,-2,'−1−2i',1]],{cercle:0,e:2.6}),R`Les deux racines sont conjuguées : la partie réelle $-1$ fait décroître, la partie imaginaire $2$ fait osciller.`],
+    [["x''+2x'+5x=0","r=-1\\pm2i"],R`Deux racines conjuguées.`],
     [["\\alpha=-1,\\ \\beta=2"],R`Partie réelle et partie imaginaire.`],
     ["x=\\mathrm e^{-t}(c_1\\cos2t+c_2\\sin2t)",R`La solution réelle.`],
     [["\\alpha\\to\\mathrm e^{\\alpha t}","\\beta\\to\\cos,\\sin"],R`Le piège : ne les échange pas.`]],

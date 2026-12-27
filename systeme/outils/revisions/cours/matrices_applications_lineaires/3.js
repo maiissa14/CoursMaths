@@ -1,7 +1,8 @@
 // ---- Partie III ----
 COURS({
 R109:{h:R`Pense à l'application $X\mapsto AX$.`, t:R`Le noyau et l'image d'une matrice sont ceux de l'application $X\mapsto AX$.`,
- v:[[R`A=\begin{pmatrix}1&1\\2&2\\0&0\end{pmatrix}`,R`$A$ va de $\K^2$ dans $\K^3$.`],
+ v:[[figPE([[1,-1,'(1,−1)',1],[2,1,'x']],[[1,-1,'Ker A']]),R`Toute la droite rouge est envoyée sur $0$ : c'est le noyau.`],
+    [R`A=\begin{pmatrix}1&1\\2&2\\0&0\end{pmatrix}`,R`$A$ va de $\K^2$ dans $\K^3$.`],
     [R`A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}`,R`$(1,-1)$ est dans $\operatorname{Ker}A$, qui vit dans $\K^2$, côté départ.`],
     [R`A\begin{pmatrix}x\\y\end{pmatrix}=(x+y)\begin{pmatrix}1\\2\\0\end{pmatrix}`,R`$\operatorname{Im}A$ est la droite de $(1,2,0)$, dans $\K^3$, côté arrivée.`],
     [R`\operatorname{Ker}A\subset\K^p,\qquad\operatorname{Im}A\subset\K^n`,R`Ne les place pas dans le même espace.`]]},

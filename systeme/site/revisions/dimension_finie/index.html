@@ -201,6 +201,9 @@ function droite(a,b,{pts=[],sauts=[],pas=1}={}){const X0=x=>24+(x-a)/(b-a)*512,g
 // Cadran modulo n : cadran(7,[3,5]) met en avant les classes 3 et 5
 function cadran(n,on=[],{saut=0}={}){const P=i=>{const t=2*Math.PI*i/n-Math.PI/2;return[160+105*Math.cos(t),130+105*Math.sin(t)]};let l="";if(saut)for(let i=0,k=0;k<n;k++){const j=(i+saut)%n,[a,b]=P(i),[c,d]=P(j);l+=`M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}`;i=j;if(!i)break}return`<svg class="gr" style="max-width:300px" viewBox="0 0 320 262" role="img" aria-label="Cadran modulo ${n}"><circle cx="160" cy="130" r="105" fill="none" stroke="var(--line)" stroke-width="2"/>${l?`<path class="new" d="${l}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`:""}${Array.from({length:n},(_,i)=>{const[x,y]=P(i),o=on.includes(i);return`<circle cx="${x}" cy="${y}" r="19" fill="${o?"var(--band)":"var(--bg)"}" stroke="${o?"var(--band)":"var(--mut)"}" stroke-width="1.5"/><text style="font-size:18px;stroke:none;fill:${o?"#fff":"var(--ink)"}" text-anchor="middle" x="${x}" y="${y+6}">${i}</text>`}).join("")}</svg>`}
 const HM={},pose=(k,o)=>{if(o.t)TX[k]=o.t;if(o.l)LE[k]=o.l;if(o.g)G[k]=o.g;if(o.v)AN[k]=etapesDe(o.v)};
+// Figures du plan : vecs [x,y,nom,rouge?,x0,y0,décalage x,décalage y du nom], droites [dx,dy,nom], pointillés [x1,y1,x2,y2], u = taille d'une unité
+function figPE(vecs=[],dr=[],tirets=[],u=40){const X=x=>160+u*x,Y=y=>125-u*y,t=(x,y,n,c,a="start")=>`<text style="font-size:18px;fill:${c}" text-anchor="${a}" x="${x}" y="${y}">${n}</text>`;
+return`<svg class="gr" style="max-width:360px" viewBox="0 0 320 250" role="img" aria-label="Figure dans le plan"><path d="M8 125H312M160 6V244" stroke="var(--line)" fill="none"/>${dr.map(([a,b,n])=>{if(b<0){a=-a;b=-b}const k=Math.min(a?144/u/Math.abs(a):99,b?112/u/Math.abs(b):99);return`<path d="M${X(-a*k)} ${Y(-b*k)}L${X(a*k)} ${Y(b*k)}" stroke="var(--mut)" stroke-width="2" fill="none"/>`+t(b?Math.max(X(a*k)-6,62):312,b?Math.max(Y(b*k),12)+8:145,n,"var(--mut)","end")}).join("")}${tirets.map(([a,b,c,d])=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" stroke="var(--mut)" stroke-dasharray="6 5" fill="none"/>`).join("")}${vecs.map(([x,y,n,r,a=0,b=0,ex=0,ey=0])=>{const c=r?"var(--red)":"var(--ink)",p=X(x),q=Y(y),g=Math.atan2(q-Y(b),p-X(a)),h=d=>`${p-12*Math.cos(g+d)} ${q-12*Math.sin(g+d)}`;return`<g class="new"><path d="M${X(a)} ${Y(b)}L${p} ${q}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${p} ${q}L${h(.45)}L${h(-.45)}Z" fill="${c}"/>${t(p+7+ex,q+(y<0?18:-7)+ey,n,c)}</g>`}).join("")}</svg>`}
 const COURS=o=>{for(const r in o){pose(r,o[r]);if(o[r].h)H[r]=o[r].h;if(o[r].p)HP[r]=o[r].p}};
 const EXEMPLES=o=>{for(const r in o){pose("x"+r.slice(1),o[r]);if(o[r].q)EXQ[r]=o[r].q;if(o[r].h)HX[r]=o[r].h}};
 const METHODES=o=>{for(const r in o){pose("m"+r.slice(1),o[r]);if(o[r].ex)ML[r]=o[r].ex;if(o[r].h)HM[r]=o[r].h}};
@@ -376,7 +379,8 @@ R26:{h:R`On compte les vecteurs de quoi ?`,t:R`$\dim E$ est le nombre de vecteur
 R27e:{t:R`L'espace nul $\{0_E\}$ a pour base la famille vide : sa dimension est $0$. C'est le seul sous-espace de dimension $0$.<p>Quand on écrit $(e_1,\ldots,e_p)$ avec $p=0$, cela désigne cette base vide.`},
 
 R28:{h:R`Regarde la dimension : $1$, $2$, ou celle de $E$ moins $1$.`,t:R`On nomme les espaces selon leur dimension : droite ($1$), plan ($2$), hyperplan (un de moins que $E$).`,
- v:[[R`\operatorname{Vect}(u),\ u\neq0`,R`Dimension $1$ : une droite vectorielle.`],
+ v:[[figPE([[1,.5,'u'],[2,1,'2u',1],[-1.5,-.75,'',1]],[[2,1,'']]),R`Une droite vectorielle : tous les multiples d'un seul vecteur non nul.`],
+    [R`\operatorname{Vect}(u),\ u\neq0`,R`Dimension $1$ : une droite vectorielle.`],
     [R`\operatorname{Vect}(u,v),\ (u,v)\text{ libre}`,R`Dimension $2$ : un plan vectoriel.`],
     [[[R`$\dim E$`,R`$2$`,R`$3$`,R`$n$`],[R`hyperplan : dim.`,[R`$1$`,"on"],[R`$2$`,"on"],[R`$n-1$`,"on"]]],R`Un hyperplan a une dimension de moins que $E$ : une droite dans un plan, un plan dans l'espace.`],
     [R`\dim E=4\implies\dim H=3`,R`Le piège : « hyperplan » ne veut pas dire « plan ».`]]},
@@ -692,7 +696,8 @@ R103:{h:R`Utilise Grassmann.`,p:R`Une dimension est positive.`,
     [R`\text{égalité}\iff\dim(F\cap G)=0\iff F\cap G=\{0\}`,R`Donc égalité exactement quand la somme est directe.`]]},
 R106:{h:R`Avec la bonne somme des dimensions, une seule des deux conditions suffit.`,p:R`Utilise Grassmann dans chaque sens.`,
  t:R`Quand les dimensions se complètent, il suffit de vérifier **soit** l'intersection nulle, **soit** la somme égale à $E$.`,
- v:[[R`F=\operatorname{Vect}(1,0),\ G=\operatorname{Vect}(1,1)`,R`Deux droites de $\R^2$.`],
+ v:[[figPE([[3,2,'x',1],[1,0,'x_F'],[2,2,'x_G',0,0,0,-48,0]],[[1,0,'F'],[1,1,'G']],[[1,0,3,2],[2,2,3,2]]),R`$F$ et $G$ supplémentaires : chaque $x$ s'écrit d'une seule façon $x_F+x_G$.`],
+    [R`F=\operatorname{Vect}(1,0),\ G=\operatorname{Vect}(1,1)`,R`Deux droites de $\R^2$.`],
     [R`\dim F+\dim G=2=\dim\R^2`,R`Les dimensions se complètent.`],
     [R`F\cap G=\{0\}`,R`On vérifie seulement ça : elles sont supplémentaires.`],
     [R`F=G=\operatorname{Vect}(1,0)`,R`Le piège : les dimensions ne suffisent pas. Ici $1+1=2$ mais $F\cap G\neq\{0\}$.`]],
@@ -849,7 +854,8 @@ R128:{h:R`Un isomorphisme ne perd rien.`,p:R`Calcule l'image de $g\circ f$ dans 
     [R`\operatorname{rg}(g\circ f)=\operatorname{rg}f`,R`Deux espaces isomorphes ont même dimension (théorème~\ref{e:R110}).`]]},
 R130:{h:R`Restreins $f$ à $S$.`,p:R`Injective grâce à la somme directe, surjective en coupant $x=s+k$.`,
  t:R`Si on enlève le noyau (en prenant un supplémentaire), $f$ devient un isomorphisme sur son image.`,
- v:[[R`f(x,y,z)=(x,y,0)`,R`La projection sur le plan.`],
+ v:[[figPE([[3,2,'x'],[2,0,'f(x)',1]],[[1,0,'S'],[1,2,'Ker f']],[[3,2,2,0]]),R`En petit, dans le plan : $f$ écrase la direction du noyau, et ne perd rien sur le supplémentaire $S$.`],
+    [R`f(x,y,z)=(x,y,0)`,R`La projection sur le plan.`],
     [R`\operatorname{Ker}f=\operatorname{Vect}(e_3)`,R`La direction écrasée.`],
     [R`S=\operatorname{Vect}(e_1,e_2)`,R`Un supplémentaire : ce qui reste.`],
     [R`f:S\xrightarrow{\ \sim\ }\operatorname{Im}f`,R`Sur $S$, plus rien n'est écrasé et toute l'image est atteinte.`],

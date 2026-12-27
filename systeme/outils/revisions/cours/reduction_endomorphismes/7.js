@@ -1,7 +1,8 @@
 // ---- Partie VII ----
 COURS({
 R270:{h:R`Quelle forme a la matrice ?`,t:R`$u$ est trigonalisable quand une base rend sa matrice triangulaire supérieure : c'est une **base de trigonalisation**.`,
- v:[[["u(e_1)=2e_1","u(e_2)=e_1+2e_2"],R`Chaque image ne fait pas intervenir les vecteurs « suivants ».`],
+ v:[[figPE([[2,0,'u(e₁)',1,0,0,-20,0],[0,1,'e₂'],[1,2,'u(e₂)',1]],[[1,0,'Vect(e₁)']]),R`$e_1$ reste sur sa droite ; $u(e_2)$ a une part sur $e_1$ et une part sur $e_2$ : la matrice est triangulaire.`],
+    [["u(e_1)=2e_1","u(e_2)=e_1+2e_2"],R`Chaque image ne fait pas intervenir les vecteurs « suivants ».`],
     [[["$2$","$1$"],["$0$","$2$"]],R`La matrice est triangulaire supérieure.`],
     ["\\begin{pmatrix}\\lambda_1&\\times&\\times\\\\0&\\lambda_2&\\times\\\\0&0&\\lambda_3\\end{pmatrix}",R`La forme générale : des zéros sous la diagonale.`],
     [["\\text{rotation de }90^\\circ","\\text{pas trigonalisable sur }\\mathbb R"],R`Le piège : ce n'est pas toujours possible.`]]},

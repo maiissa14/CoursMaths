@@ -24,7 +24,8 @@ FG["ev-dim-finie-appli-3-p11-1"] = () => { const m = MA1, O = [60, 200], x = 230
 
 COURS({
 R63:{h:R`Décompose $x$ dans la base de départ.`, p:R`Utilise la linéarité, puis échange les deux sommes.`, t:R`La colonne de $u(x)$ s'obtient en multipliant la matrice de $u$ par la colonne de $x$.`,
- v:[[R`A=\begin{pmatrix}1&2\\0&3\end{pmatrix},\quad X=\begin{pmatrix}4\\1\end{pmatrix}`,R`$A$ code $u$, $X$ code le vecteur $x$.`],
+ v:[[figPE([[1,0,'u(e₁)'],[2,3,'u(e₂)'],[6,3,'u(x)',1,0,0,-30,0]],[],[[4,0,6,3]],24),R`Les colonnes sont les images de $e_1$ et $e_2$ : on en prend $4$ fois la première et $1$ fois la seconde.`],
+    [R`A=\begin{pmatrix}1&2\\0&3\end{pmatrix},\quad X=\begin{pmatrix}4\\1\end{pmatrix}`,R`$A$ code $u$, $X$ code le vecteur $x$.`],
     [R`u(x)=4\,u(e_1)+1\,u(e_2)`,R`Par linéarité, les coordonnées de $x$ pondèrent les images de la base.`],
     [R`4\begin{pmatrix}1\\0\end{pmatrix}+1\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}6\\3\end{pmatrix}`,R`C'est exactement le produit $AX$.`],
     [R`y=u(x)\iff Y=AX`,R`En général. $X$ est dans $\mathcal B$, $Y$ dans $\mathcal C$, et $A$ va de $\mathcal B$ vers $\mathcal C$.`]],
@@ -161,7 +162,8 @@ R104:{h:R`Regarde seulement le bloc en bas à gauche.`, p:R`Images des vecteurs 
     [R`\iff E_1\text{ stable par }u`,R`C'est la définition.`],
     [R`A=\operatorname{Mat}_{(e_1,\ldots,e_p)}(u_{|E_1})`,R`La colonne $j$ de $A$ donne les coordonnées de $u(e_j)$ dans $E_1$.`]]},
 R105:{h:R`Que fait la projection sur les vecteurs de $E_1$ et de $E_2$ ?`, p:R`Calcule les restrictions à $E_1$ et $E_2$.`, t:R`Dans une base adaptée, une projection et une symétrie sont diagonales, avec des $1$, puis des $0$ ou des $-1$.`,
- v:[[R`E=E_1\oplus E_2,\quad\mathcal B=(\underbrace{e_1,e_2}_{E_1},\underbrace{e_3}_{E_2})`,R`On choisit une base en deux morceaux.`],
+ v:[[figPE([[3,2,'x'],[2,0,'π(x)',1],[1,-2,'s(x)',1]],[[1,0,'E₁'],[1,2,'E₂']],[[3,2,1,-2]]),R`Dans le plan : la projection $\pi$ tombe sur $E_1$, la symétrie $s$ traverse de l'autre côté.`],
+    [R`E=E_1\oplus E_2,\quad\mathcal B=(\underbrace{e_1,e_2}_{E_1},\underbrace{e_3}_{E_2})`,R`On choisit une base en deux morceaux.`],
     [R`\pi:\;e_1\mapsto e_1,\;e_2\mapsto e_2,\;e_3\mapsto0`,R`La projection garde $E_1$ et écrase $E_2$.`],
     [R`\operatorname{Mat}(\pi)=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}`,R`Bloc $I_p$, puis bloc nul.`],
     [R`\operatorname{Mat}(s)=\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix}`,R`La symétrie garde $E_1$ et retourne $E_2$. Dans une autre base, la matrice n'aurait pas cette forme.`]],

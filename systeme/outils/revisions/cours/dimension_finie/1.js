@@ -143,7 +143,8 @@ R26:{h:R`On compte les vecteurs de quoi ?`,t:R`$\dim E$ est le nombre de vecteur
 R27e:{t:R`L'espace nul $\{0_E\}$ a pour base la famille vide : sa dimension est $0$. C'est le seul sous-espace de dimension $0$.<p>Quand on écrit $(e_1,\ldots,e_p)$ avec $p=0$, cela désigne cette base vide.`},
 
 R28:{h:R`Regarde la dimension : $1$, $2$, ou celle de $E$ moins $1$.`,t:R`On nomme les espaces selon leur dimension : droite ($1$), plan ($2$), hyperplan (un de moins que $E$).`,
- v:[[R`\operatorname{Vect}(u),\ u\neq0`,R`Dimension $1$ : une droite vectorielle.`],
+ v:[[figPE([[1,.5,'u'],[2,1,'2u',1],[-1.5,-.75,'',1]],[[2,1,'']]),R`Une droite vectorielle : tous les multiples d'un seul vecteur non nul.`],
+    [R`\operatorname{Vect}(u),\ u\neq0`,R`Dimension $1$ : une droite vectorielle.`],
     [R`\operatorname{Vect}(u,v),\ (u,v)\text{ libre}`,R`Dimension $2$ : un plan vectoriel.`],
     [[[R`$\dim E$`,R`$2$`,R`$3$`,R`$n$`],[R`hyperplan : dim.`,[R`$1$`,"on"],[R`$2$`,"on"],[R`$n-1$`,"on"]]],R`Un hyperplan a une dimension de moins que $E$ : une droite dans un plan, un plan dans l'espace.`],
     [R`\dim E=4\implies\dim H=3`,R`Le piège : « hyperplan » ne veut pas dire « plan ».`]]},
