@@ -1,0 +1,363 @@
+\partieannexe{II}{Éléments propres d'un endomorphisme}
+
+% [R38]
+\preuve{Propriété~\ref{e:R38}}{R38}
+Soit $x$ un vecteur propre de $u$. Supposons que $u(x)=\lambda x$ et $u(x)=\mu x$ avec $(\lambda,\mu)\in\K^2$. Alors $\lambda x=\mu x$, donc $(\lambda-\mu)x=0_E$. Comme $x\neq 0_E$ (un vecteur propre est non nul), on obtient $\lambda=\mu$. \etapeajoutee
+\finpreuve
+
+% [R41]
+\preuve{Théorème~\ref{e:R41}}{R41}
+Soit $x\in E$ avec $x\neq 0_E$. On raisonne par double implication.
+
+$(\Rightarrow)$ Supposons que $x$ est un vecteur propre de $u$. Alors il existe $\lambda\in\K$ tel que $u(x)=\lambda x$. Montrons que $\operatorname{Vect}(x)$ est stable par $u$, c'est-à-dire $u(\operatorname{Vect}(x))\subset\operatorname{Vect}(x)$. Soit $y\in\operatorname{Vect}(x)$. Il existe $\alpha\in\K$ tel que $y=\alpha x$. Alors
+\[
+u(y)=u(\alpha x)=\alpha u(x)=\alpha\lambda x.
+\]
+Donc $u(y)\in\operatorname{Vect}(x)$.
+
+$(\Leftarrow)$ Supposons que $\operatorname{Vect}(x)$ est stable par $u$, c'est-à-dire : pour tout $y\in\operatorname{Vect}(x)$, $u(y)\in\operatorname{Vect}(x)$. Or $x\in\operatorname{Vect}(x)$, donc $u(x)\in\operatorname{Vect}(x)$. Il existe donc $\lambda\in\K$ tel que $u(x)=\lambda x$. Ainsi $x$ est un vecteur propre de $u$.
+\finpreuve
+
+% [R42]
+\preuve{Proposition~\ref{e:R42}}{R42}
+Soit $\Delta=\K a$ une droite vectorielle, avec $a\neq 0_E$.
+
+Si $\Delta$ est stable par $u$, alors $u(a)\in\Delta$, donc il existe un scalaire $\lambda$ tel que $u(a)=\lambda a$. Alors, pour tout vecteur $x=ka$ de $\Delta$,
+\[
+u(x)=ku(a)=k(\lambda a)=\lambda x ;
+\]
+donc la restriction de $u$ à $\Delta$ est une homothétie.
+
+Réciproquement, si la restriction à $\Delta$ de l'endomorphisme $u$ est une homothétie, alors $\Delta$ est clairement stable par $u$.
+\finpreuve
+
+% [R44]
+\preuve{Propriété~\ref{e:R44}}{R44}
+Soit $\lambda\in\K$. On a
+\[
+\begin{aligned}
+E_{\lambda}(u)&=\{x\in E\mid u(x)=\lambda x\}=\{x\in E\mid u(x)-\lambda x=0_E\}\\
+&=\{x\in E\mid \lambda x-u(x)=0_E\}=\{x\in E\mid (u-\lambda\operatorname{id}_E)(x)=0_E\}\\
+&=\{x\in E\mid (\lambda\operatorname{id}_E-u)(x)=0_E\}\\
+&=\operatorname{Ker}(u-\lambda\operatorname{id}_E)=\operatorname{Ker}(\lambda\operatorname{id}_E-u).
+\end{aligned}
+\]
+\finpreuve
+
+% [R45]
+\preuve{Théorème~\ref{e:R45}}{R45}
+\textbf{Première preuve.}
+
+Soit $\lambda\in\K$. On a $E_{\lambda}(u)=\{x\in E\mid u(x)=\lambda x\}=\operatorname{Ker}(u-\lambda\operatorname{id}_E)$. Or $u-\lambda\operatorname{id}_E$ est un endomorphisme de $E$, donc $E_{\lambda}(u)$ est un sous-espace vectoriel de $E$ en tant que noyau d'un endomorphisme.
+
+% [R46]
+\textbf{Deuxième preuve.}
+
+On utilise la stabilité par combinaisons linéaires. Soit $\lambda\in\K$. On a $E_{\lambda}(u)\subset E$. De plus $0_E\in E_{\lambda}(u)$, car $u(0_E)=0_E=\lambda 0_E$ ; donc $E_{\lambda}(u)\neq\emptyset$. Soient $(x,x')\in E_{\lambda}(u)^2$ et $(\alpha,\beta)\in\K^2$. Montrons que $\alpha x+\beta x'\in E_{\lambda}(u)$. On a, comme $u$ est linéaire,
+\[
+u(\alpha x+\beta x')=\alpha u(x)+\beta u(x')=\alpha\lambda x+\beta\lambda x'=\lambda(\alpha x+\beta x').
+\]
+Donc $E_{\lambda}(u)$ est stable par combinaison linéaire. Ainsi $E_{\lambda}(u)$ est un sous-espace vectoriel de $E$.
+\finpreuve
+
+% [R50]
+\preuve{Propriété~\ref{e:R50}}{R50}
+Soit $\lambda$ une valeur propre de $u$ et soit $x$ un vecteur propre associé à $\lambda$. Comme un vecteur propre est non nul, $x\neq 0_E$. Or $x\in E_{\lambda}(u)$, donc $E_{\lambda}(u)\neq\{0_E\}$. Donc $\dim E_{\lambda}(u)\geqslant 1$ (rappelons que le seul sous-espace vectoriel de dimension $0$ est $\{0_E\}$).
+\finpreuve
+
+% [R51]
+\preuve{Propriété~\ref{e:R51}}{R51}
+Soit $\lambda\in\K$. On a les équivalences
+\[
+\begin{aligned}
+\lambda\text{ valeur propre de }u
+&\iff \exists x\in E,\ x\neq 0_E,\ u(x)=\lambda x\\
+&\iff \exists x\in E,\ x\neq 0_E,\ x\in E_{\lambda}(u)=\{y\in E\mid u(y)=\lambda y\}\\
+&\iff E_{\lambda}(u)\neq\{0_E\}.
+\end{aligned}
+\]
+\finpreuve
+
+% [R52]
+\preuve{Propriété~\ref{e:R52}}{R52}
+Soient $\lambda\in\K$ et $x\in E$. On a
+\[
+u(x)=\lambda x\iff (u-\lambda\operatorname{id}_E)(x)=0_E\iff x\in\operatorname{Ker}(u-\lambda\operatorname{id}_E).
+\]
+Ainsi, il existe un vecteur $x$ non nul tel que $u(x)=\lambda x$ si et seulement si $\operatorname{Ker}(u-\lambda\operatorname{id}_E)\neq\{0_E\}$ (voir la propriété~\ref{e:R51}), c'est-à-dire si et seulement si $u-\lambda\operatorname{id}_E$ n'est pas injectif, ou encore si et seulement si $\lambda\operatorname{id}_E-u$ n'est pas injectif.
+\finpreuve
+
+% [R53]
+\preuve{Corollaire~\ref{e:R53}}{R53}
+Pour la première équivalence, on remplace $\lambda$ par $0$ dans la propriété~\ref{e:R52} : $0$ est valeur propre de $u$ si et seulement si $\operatorname{Ker}u\neq\{0_E\}$, si et seulement si $u$ n'est pas injectif. La seconde est la contraposée de la première.
+\finpreuve
+
+% [R54]
+\preuve{Propriété~\ref{e:R54}}{R54}
+Soient $\lambda\neq 0$ et $x\in\operatorname{Ker}(u-\lambda\operatorname{id}_E)$. Alors $x=u\left(\dfrac{x}{\lambda}\right)$, donc $x\in\operatorname{Im}u$.
+\finpreuve
+
+% [R55]
+\preuve{Propriété~\ref{e:R55}}{R55}
+Pour tout $(\lambda,\mu)\in\K^2$, on a
+\[
+\begin{aligned}
+E_{\lambda}(u+\mu\operatorname{id}_E)
+&=\operatorname{Ker}\bigl((u+\mu\operatorname{id}_E)-\lambda\operatorname{id}_E\bigr)\\
+&=\operatorname{Ker}\bigl(u-(\lambda-\mu)\operatorname{id}_E\bigr)=E_{\lambda-\mu}(u),
+\end{aligned}
+\]
+donc $\lambda$ est valeur propre de $u+\mu\operatorname{id}_E$ si et seulement si $\lambda-\mu$ est valeur propre de $u$.
+\finpreuve
+
+% [R56]
+\preuve{Propriété~\ref{e:R56}}{R56}
+Soit $x$ un vecteur propre de $u$ associé à $\lambda$. Montrons par récurrence sur $k\in\N$ que $u^k(x)=\lambda^k x$.
+\begin{itemize}
+\item Pour $k=0$ : $u^0(x)=\operatorname{id}_E(x)=x=\lambda^0x$.
+\item Hérédité : soit $k\in\N$ tel que $u^k(x)=\lambda^kx$. Alors, par linéarité de $u$,
+\[
+u^{k+1}(x)=u\bigl(u^k(x)\bigr)=u(\lambda^kx)=\lambda^ku(x)=\lambda^{k+1}x.
+\]
+\end{itemize}
+Ainsi, pour tout $k\in\N$, $u^k(x)=\lambda^kx$ avec $x\neq 0_E$ : $\lambda^k$ est une valeur propre de $u^k$. \etapeajoutee
+\finpreuve
+
+% [R57]
+\preuve{Propriété~\ref{e:R57}}{R57}
+On a les équivalences
+\[
+\begin{aligned}
+\lambda\text{ valeur propre de }u
+&\iff \exists x\in E\setminus\{0_E\},\ u(x)=\lambda x\\
+&\iff \operatorname{Ker}(u-\lambda\operatorname{id}_E)\neq\{0_E\}\\
+&\iff u-\lambda\operatorname{id}_E\text{ n'est pas injectif}\\
+&\iff u-\lambda\operatorname{id}_E\text{ n'est pas bijectif.}
+\end{aligned}
+\]
+L'équivalence entre « $u-\lambda\operatorname{id}_E$ non injectif » et « $u-\lambda\operatorname{id}_E$ non bijectif » repose sur le fait que : (a) $u-\lambda\operatorname{id}_E$ est un endomorphisme (il va de $E$ dans lui-même) et (b) $E$ est de dimension finie.
+\finpreuve
+
+% [R58]
+\preuve{Corollaire~\ref{e:R58}}{R58}
+C'est la seconde équivalence du corollaire~\ref{e:R53} en dimension finie : en dimension finie, $u$ est injectif si et seulement si $u$ est bijectif. Ainsi $u$ est bijectif si et seulement si $0$ n'est pas valeur propre de $u$.
+\finpreuve
+
+% [R59]
+\preuve{Propriété~\ref{e:R59}}{R59}
+D'après le théorème du rang, appliqué à $u-\lambda\operatorname{id}_E$,
+\[
+\dim\operatorname{Ker}(u-\lambda\operatorname{id}_E)=\dim E-\operatorname{rg}(u-\lambda\operatorname{id}_E).
+\]
+Or, d'après la propriété~\ref{e:R51}, $\lambda$ est valeur propre de $u$ si et seulement si $\operatorname{Ker}(u-\lambda\operatorname{id}_E)\neq\{0_E\}$, c'est-à-dire si et seulement si $\dim\operatorname{Ker}(u-\lambda\operatorname{id}_E)\geqslant 1$, c'est-à-dire si et seulement si $\operatorname{rg}(u-\lambda\operatorname{id}_E)<\dim E$. \etapeajoutee
+\finpreuve
+
+% [R60]
+\preuve{Propriété~\ref{e:R60}}{R60}
+Soit $\lambda\in\K$. On a
+\[
+\begin{aligned}
+\lambda\text{ valeur propre de }u
+&\iff \lambda\operatorname{id}_E-u\text{ non injectif}\\
+&\iff \lambda\operatorname{id}_E-u\text{ non bijectif (car on est en dimension finie)}\\
+&\iff \det(\lambda\operatorname{id}_E-u)=0.
+\end{aligned}
+\]
+De plus, $\det(\lambda\operatorname{id}_E-u)=0\iff\det(u-\lambda\operatorname{id}_E)=0$.
+\finpreuve
+
+% [R68]
+\preuve{Propriété~\ref{e:R68}}{R68}
+Soit $\lambda$ une valeur propre de $h$ et soit $x$ un vecteur propre associé à $\lambda$ ($x\neq 0_E$). Alors $h(x)=\lambda x$, donc $kx=\lambda x$, donc $(k-\lambda)x=0_E$ avec $x\neq 0_E$. Donc $k-\lambda=0$, donc $k=\lambda$. Ainsi $\operatorname{Sp}(h)\subset\{k\}$.
+
+Réciproquement, on cherche des vecteurs $x\neq 0_E$ tels que $h(x)=kx$. Or n'importe quel vecteur $x$ de $E$ vérifie cette égalité, et il existe un vecteur non nul dans $E$ puisque $E\neq\{0_E\}$. \etapeajoutee\ Donc $\operatorname{Sp}(h)=\{k\}$.
+
+Le sous-espace propre associé à $k$ est alors $E_k(h)=E$.
+\finpreuve
+
+% [R69]
+\preuve{Propriété~\ref{e:R69}}{R69}
+Si $E=\{0_E\}$, alors $u$ est l'homothétie nulle. Supposons $E\neq\{0_E\}$. Pour tout $x\in E\setminus\{0_E\}$, il existe un unique $\lambda_x\in\K$ tel que $u(x)=\lambda_x x$ (propriété~\ref{e:R38}). Soient $x$ et $y$ deux vecteurs non nuls de $E$ ; montrons que $\lambda_x=\lambda_y$.
+\begin{itemize}
+\item Si la famille $(x,y)$ est liée, il existe $\alpha\in\K\setminus\{0\}$ tel que $y=\alpha x$. Alors $u(y)=\alpha u(x)=\alpha\lambda_x x=\lambda_x y$, donc $\lambda_y=\lambda_x$.
+\item Si la famille $(x,y)$ est libre, alors $x+y\neq 0_E$ et
+\[
+\lambda_{x+y}(x+y)=u(x+y)=u(x)+u(y)=\lambda_x x+\lambda_y y,
+\]
+donc $(\lambda_{x+y}-\lambda_x)x+(\lambda_{x+y}-\lambda_y)y=0_E$. La famille $(x,y)$ étant libre, $\lambda_x=\lambda_{x+y}=\lambda_y$.
+\end{itemize}
+Il existe donc $\lambda\in\K$ tel que $u(x)=\lambda x$ pour tout $x\neq 0_E$, et cette égalité est aussi vraie pour $x=0_E$. Ainsi $u=\lambda\operatorname{id}_E$ est une homothétie. \etapeajoutee
+\finpreuve
+
+% [R70]
+\preuve{Propriété~\ref{e:R70}}{R70}
+\textbf{Première preuve.}
+
+On rappelle que $p:E\to E$ envoie $x=x_F+x_G$ (avec $x_F\in F$ et $x_G\in G$) sur $x_F$, que $G=\operatorname{Ker}p$ et $F=\operatorname{Im}p$, et que
+\[
+F=\{x\in E\mid p(x)=x\}=\{x\in E\mid p(x)-x=0_E\}=\operatorname{Ker}(p-\operatorname{id}_E).
+\]
+
+Soit $\lambda$ une valeur propre de $p$ et soit $x$ un vecteur propre associé à $\lambda$. Alors $p(x)=\lambda x$, donc $p(p(x))=p(\lambda x)$. Or $p\circ p=p$, donc $p(x)=\lambda p(x)$, donc $\lambda x=\lambda\times\lambda x$. Donc $(\lambda-\lambda^2)x=0_E$ avec $x\neq 0_E$, donc $\lambda=0$ ou $\lambda=1$. Ainsi $\operatorname{Sp}(p)\subset\{0,1\}$.
+
+Réciproquement, pour tout $x\in F$, $p(x)=x=1x$ ; pour tout $x\in G$, $p(x)=0_E=0x$. On a $E_0(p)=G$ et $E_1(p)=F$. L'ensemble des vecteurs propres associés à $1$ est $F\setminus\{0_E\}$ et l'ensemble des vecteurs propres associés à $0$ est $G\setminus\{0_E\}$. On distingue alors les cas :
+\begin{itemize}
+\item si $p=0$, c'est-à-dire si $E_0(p)=E$ et $E_1(p)=\{0_E\}$, alors $\operatorname{Sp}(p)=\{0\}$ ;
+\item si $p=\operatorname{id}_E$, c'est-à-dire si $E_0(p)=\{0_E\}$ et $E_1(p)=E$, alors $\operatorname{Sp}(p)=\{1\}$ ;
+\item dans toute autre situation, $\operatorname{Sp}(p)=\{0,1\}$.
+\end{itemize}
+
+% [R72]
+\textbf{Deuxième preuve.}
+
+Si $\lambda$ est une valeur propre non nulle de $p$, alors $E_{\lambda}(p)\subset\operatorname{Im}p$ (propriété~\ref{e:R54}), donc $\lambda=1$, puisque $p$ coïncide avec l'identité sur son image. Il ne peut donc y avoir que deux valeurs propres, $0$ et $1$, avec
+\[
+E_0(p)=\operatorname{Ker}p\qquad\text{et}\qquad E_1(p)=\operatorname{Ker}(p-\operatorname{id}_E)=\operatorname{Im}p.
+\]
+Réciproquement, si $p\neq\operatorname{id}_E$ et $p\neq 0$, on a $\operatorname{Ker}p\neq\{0_E\}$ et $\operatorname{Im}p\neq\{0_E\}$, donc $0$ et $1$ sont les valeurs propres de $p$.
+\finpreuve
+
+% [R73]
+\preuve{Propriété~\ref{e:R73}}{R73}
+\textbf{Première preuve.}
+
+Soit $\lambda$ une valeur propre de $s$ et soit $x$ un vecteur propre associé à $\lambda$ ($x\neq 0_E$). Alors $s(x)=\lambda x$, donc $s(s(x))=s(\lambda x)$. Comme $s\circ s=\operatorname{id}_E$, on obtient $x=\lambda s(x)=\lambda\cdot\lambda x$. Donc $(1-\lambda^2)x=0_E$ avec $x\neq 0_E$, donc $\lambda^2=1$, c'est-à-dire $\lambda=1$ ou $\lambda=-1$. \etapeajoutee
+
+Réciproquement, pour tout $x\in F$, $s(x)=x$, et pour tout $x\in G$, $s(x)=-x$. On a $E_1(s)=F$ et $E_{-1}(s)=G$, et, lorsque $F$ et $G$ ne sont pas réduits à $\{0_E\}$, $1$ et $-1$ sont des valeurs propres de $s$, donc $\operatorname{Sp}(s)=\{-1,1\}$.
+
+Restent les deux cas particuliers. Si $s=\operatorname{id}_E$, alors $F=E$ et $G=\{0_E\}$ : comme $E\neq\{0_E\}$, $1$ est valeur propre et $-1$ ne l'est pas, donc $\operatorname{Sp}(s)=\{1\}$. Si $s=-\operatorname{id}_E$, alors $F=\{0_E\}$ et $G=E$, donc de même $\operatorname{Sp}(s)=\{-1\}$. Dans les autres cas, $F$ et $G$ ne sont pas réduits à $\{0_E\}$. \etapeajoutee
+
+% [R74]
+\textbf{Deuxième preuve.}
+
+Si $p$ est le projecteur d'image $F$ et de noyau $G$, on a $s=2p-\operatorname{id}_E$. Ainsi la relation $s(x)=\lambda x$ équivaut à
+\[
+p(x)=\frac{\lambda+1}{2}\,x.
+\]
+On déduit de ce qui a été prouvé sur les projecteurs (propriété~\ref{e:R70}) que, si $s\neq\pm\operatorname{id}_E$, alors $s$ admet pour valeurs propres $1$ et $-1$ et que les sous-espaces propres associés sont respectivement $F$ et $G$.
+\finpreuve
+
+% [R84]
+\preuve{Propriété~\ref{e:R84}}{R84}
+\textbf{Première preuve.}
+
+Soit $\lambda$ une valeur propre de $u$ et $F=E_{\lambda}(u)=\{x\in E\mid u(x)=\lambda x\}$ le sous-espace propre associé.
+
+(i) Soit $x\in F$. Alors $u(x)=\lambda x$, qui appartient à $F$ car $F$ est un sous-espace vectoriel. Donc $F$ est stable par $u$.
+
+(ii) Soit $u_F$ l'endomorphisme induit par $u$ sur $F$ : $u_F:F\to F$, $x\mapsto u(x)$. Soit $x\in F$. Alors $u_F(x)=u(x)=\lambda x$, par définition de $u_F$ puis de $F$. Donc $u_F$ est l'homothétie vectorielle de rapport $\lambda$.
+
+% [R84]
+\textbf{Deuxième preuve} (pour la stabilité).
+
+Si $x\in\operatorname{Ker}(u-\lambda\operatorname{id}_E)$, alors $u(u(x))=u(\lambda x)=\lambda u(x)$, donc $u(x)\in\operatorname{Ker}(u-\lambda\operatorname{id}_E)$.
+\finpreuve
+
+% [R86]
+\preuve{Proposition~\ref{e:R86}}{R86}
+Soit $\lambda\in\operatorname{Sp}(u)$. Pour tout $x\in E_{\lambda}(u)$, $u(x)=\lambda x$, d'où
+\[
+u\bigl(v(x)\bigr)=v\bigl(u(x)\bigr)=\lambda v(x).
+\]
+Ainsi $v(x)\in E_{\lambda}(u)$.
+\finpreuve
+
+% [R89]
+\preuve{Proposition~\ref{e:R89}}{R89}
+Soit $\lambda\in\K$. Pour tout $x\in F$, on a $u_F(x)=u(x)$, donc $u_F(x)=\lambda x$ si et seulement si $u(x)=\lambda x$. Ainsi
+\[
+E_{\lambda}(u_F)=\operatorname{Ker}(u_F-\lambda\operatorname{id}_F)=F\cap\operatorname{Ker}(u-\lambda\operatorname{id}_E)=E_{\lambda}(u)\cap F.
+\]
+D'après la propriété~\ref{e:R51}, $\lambda$ est valeur propre de $u_F$ si et seulement si $E_{\lambda}(u_F)\neq\{0_E\}$, c'est-à-dire si et seulement si $E_{\lambda}(u)\cap F\neq\{0_E\}$. Dans ce cas $E_{\lambda}(u)\neq\{0_E\}$, donc $\lambda$ est aussi valeur propre de $u$. \etapeajoutee
+\finpreuve
+
+% [R91]
+\preuve{Proposition~\ref{e:R91}}{R91}
+Si $\lambda\neq\mu$ et $x\in E_{\lambda}(u)\cap E_{\mu}(u)$, alors $u(x)=\lambda x=\mu x$. Donc $(\lambda-\mu)x=0_E$ et même $x=0_E$ puisque $\lambda\neq\mu$.
+\finpreuve
+
+% [R92]
+\preuve{Théorème~\ref{e:R92}}{R92}
+\textbf{Première preuve.}
+
+Montrons par récurrence sur $p\in\N^*$ que la somme de $p$ sous-espaces propres de $u$ associés à des valeurs propres deux à deux distinctes est directe.
+
+(i) Initialisation. Il n'y a rien à démontrer pour $p=1$ ; le résultat vient d'être démontré pour $p=2$ (proposition~\ref{e:R91}).
+
+(ii) Hérédité. Supposons la propriété établie pour $p$ sous-espaces propres et montrons qu'elle est encore vraie pour $p+1$. Considérons pour cela $\lambda_1,\dots,\lambda_{p+1}$ des valeurs propres deux à deux distinctes et $(x_1,\dots,x_{p+1})\in E_{\lambda_1}(u)\times\dots\times E_{\lambda_{p+1}}(u)$ tels que
+\[
+x_1+\dots+x_p+x_{p+1}=0_E.\qquad(1)
+\]
+Il s'agit de montrer que $x_i=0_E$ pour tout $i\in\intn{1}{p+1}$. En appliquant $u$ à $(1)$, on obtient $u(x_1)+\dots+u(x_{p+1})=0_E$, donc
+\[
+\lambda_1x_1+\dots+\lambda_px_p+\lambda_{p+1}x_{p+1}=0_E.\qquad(2)
+\]
+Multiplions $(1)$ par $\lambda_{p+1}$ et soustrayons l'égalité obtenue à $(2)$ :
+\[
+(\lambda_1-\lambda_{p+1})x_1+\dots+(\lambda_p-\lambda_{p+1})x_p=0_E.
+\]
+Le vecteur $x_{p+1}$ n'apparaît plus. Comme $(\lambda_i-\lambda_{p+1})x_i\in E_{\lambda_i}(u)$ pour tout $i\in\intn{1}{p}$, l'hypothèse de récurrence donne
+\[
+(\lambda_1-\lambda_{p+1})x_1=\dots=(\lambda_p-\lambda_{p+1})x_p=0_E.
+\]
+Les valeurs propres étant distinctes, $\lambda_i-\lambda_{p+1}\neq 0$, donc $x_1=\dots=x_p=0_E$. En reportant dans $(1)$, on obtient aussi $x_{p+1}=0_E$. Cela termine la récurrence.
+
+% [R93]
+\textbf{Deuxième preuve} (à partir de la liberté).
+
+On utilise le fait que toute famille de vecteurs propres associés à des valeurs propres distinctes est libre, démontré directement par récurrence sans la somme directe (deuxième preuve du corollaire~\ref{e:R94}). Soient $\lambda_1,\dots,\lambda_p$ des valeurs propres deux à deux distinctes de $u$ et $x_1\in E_{\lambda_1}(u),\dots,x_p\in E_{\lambda_p}(u)$ tels que $x_1+\dots+x_p=0_E$. Montrons que $x_1=\dots=x_p=0_E$. Par l'absurde, si l'ensemble $I=\{i\in\intn{1}{p}\mid x_i\neq 0_E\}$ est non vide, la famille $(x_i)_{i\in I}$ est libre d'après le point précédent, mais elle est également liée, car $\sum_{i\in I}x_i=x_1+\dots+x_p=0_E$ : contradiction. Donc $x_1=\dots=x_p=0_E$.
+\finpreuve
+
+% [R94]
+\preuve{Corollaire~\ref{e:R94}}{R94}
+\textbf{Première preuve.}
+
+La concaténation de familles libres d'espaces en somme directe est libre. Il suffit alors de considérer, pour chaque sous-espace propre (ils sont en somme directe d'après le théorème~\ref{e:R92}), une famille à un seul élément, non nul puisque c'est un vecteur propre.
+
+% [R95]
+\textbf{Deuxième preuve} (récurrence directe).
+
+Montrons par récurrence sur le cardinal de la famille que toute famille de vecteurs propres de $u$ associés à des valeurs propres distinctes est libre.
+
+Initialisation : tout vecteur propre de $u$ est non nul par définition, donc forme à lui seul une famille libre.
+
+Hérédité : soit $p\in\N^*$. Supposons que toute famille de $p$ vecteurs propres de $u$ associés à des valeurs propres distinctes est libre. Soit $(x_1,\dots,x_{p+1})$ une famille de vecteurs propres de $u$ associés à des valeurs propres distinctes $\lambda_1,\dots,\lambda_{p+1}$. Soient $\alpha_1,\dots,\alpha_{p+1}\in\K$ tels que
+\[
+\alpha_1x_1+\dots+\alpha_{p+1}x_{p+1}=0_E.\qquad(1)
+\]
+En appliquant $u$, et comme les $x_i$ sont des vecteurs propres,
+\[
+\alpha_1\lambda_1x_1+\dots+\alpha_{p+1}\lambda_{p+1}x_{p+1}=0_E.\qquad(2)
+\]
+On calcule $(2)-\lambda_{p+1}(1)$ :
+\[
+\alpha_1(\lambda_1-\lambda_{p+1})x_1+\dots+\alpha_p(\lambda_p-\lambda_{p+1})x_p=0_E
+\]
+(le vecteur $x_{p+1}$ n'apparaît plus). La famille $(x_1,\dots,x_p)$ étant libre par hypothèse de récurrence, $\alpha_i(\lambda_i-\lambda_{p+1})=0$ pour tout $i\in\intn{1}{p}$. Comme $\lambda_1,\dots,\lambda_{p+1}$ sont distincts, $\alpha_1=\dots=\alpha_p=0$. Enfin, comme $x_{p+1}$ n'est pas nul, $(1)$ implique $\alpha_{p+1}=0$. La famille $(x_1,\dots,x_{p+1})$ est donc libre.
+
+Par le principe de récurrence, des vecteurs propres associés à des valeurs propres distinctes forment une famille libre.
+\finpreuve
+
+% [R96]
+\preuve{Propriété~\ref{e:R96}}{R96}
+Pour tout $i\in\intn{1}{p}$, notons $\mathcal L_i=(x_{i,1},\dots,x_{i,r_i})$. Soient des scalaires $\alpha_{i,j}$ tels que
+\[
+\sum_{i=1}^{p}\sum_{j=1}^{r_i}\alpha_{i,j}x_{i,j}=0_E.
+\]
+Posons, pour tout $i\in\intn{1}{p}$, $y_i=\sum_{j=1}^{r_i}\alpha_{i,j}x_{i,j}$. Alors $y_i\in E_{\lambda_i}(u)$ et $y_1+\dots+y_p=0_E$. Les sous-espaces $E_{\lambda_1}(u),\dots,E_{\lambda_p}(u)$ étant en somme directe (théorème~\ref{e:R92}), $y_i=0_E$ pour tout $i$. La famille $\mathcal L_i$ étant libre, $\alpha_{i,j}=0$ pour tout $j\in\intn{1}{r_i}$. La réunion des familles $\mathcal L_i$ est donc libre. \etapeajoutee
+\finpreuve
+
+% [R99]
+\preuve{Corollaire~\ref{e:R99}}{R99}
+Soient $\lambda_1,\dots,\lambda_p$ des valeurs propres deux à deux distinctes de $u$ et, pour chaque $i\in\intn{1}{p}$, $x_i$ un vecteur propre associé à $\lambda_i$. D'après le corollaire~\ref{e:R94}, la famille $(x_1,\dots,x_p)$ est libre. Une famille libre ne peut contenir plus de $\dim E$ vecteurs, donc $p\leqslant\dim E$. Le spectre de $u$ est donc fini, de cardinal au plus $\dim E$.
+
+Pour une matrice $A\in\mathcal M_n(\K)$, on applique ce résultat à l'endomorphisme de $\K^n$ canoniquement associé à $A$.
+\finpreuve
+
+% [R100]
+\preuve{Corollaire~\ref{e:R100}}{R100}
+Les $E_{\lambda_i}(u)$ étant en somme directe (théorème~\ref{e:R92}), on a
+\[
+\sum_{i=1}^{p}\dim E_{\lambda_i}(u)=\dim\bigoplus_{i=1}^{p}E_{\lambda_i}(u)\leqslant\dim E.
+\]
+\finpreuve

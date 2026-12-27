@@ -1,0 +1,37 @@
+\partieannexe{II}{Éléments propres d'un endomorphisme}
+
+% [R62]
+\begin{methode}{Trouver les valeurs propres par l'équation aux éléments propres}{R62}
+\seraccrocheA{II.B.3}
+\Pour{déterminer les valeurs propres d'un endomorphisme $u$ de $E$, en particulier si $E$ est de dimension infinie}
+
+On revient à la définition d'une valeur propre et on résout l'équation aux éléments propres $u(x)=\lambda x$ (cette résolution donne les valeurs propres et les sous-espaces propres associés). Pour cela, on peut procéder par analyse-synthèse.
+\begin{itemize}
+\item \textbf{Analyse.} On suppose que le scalaire $\lambda$ est une valeur propre de $u$ ; on cherche une ou des conditions nécessaires à l'existence d'un vecteur $x$ non nul vérifiant $u(x)=\lambda x$.
+\item \textbf{Synthèse.} On vérifie que les conditions obtenues sont suffisantes, c'est-à-dire que $x$ est un vecteur non nul de $E$ vérifiant $u(x)=\lambda x$.
+\end{itemize}
+\end{methode}
+
+% [R63]
+\begin{methode}{Justifier qu'un scalaire est valeur propre}{R63}
+\seraccrocheA{II.B.3}
+\Pour{justifier que $\lambda\in\K$ est valeur propre de $u\in\mathcal L(E)$}
+
+On peut, au choix :
+\begin{itemize}
+\item déterminer un vecteur $x$ non nul vérifiant $u(x)=\lambda x$ ;
+\item établir que l'endomorphisme $u-\lambda\operatorname{id}_E$ n'est pas injectif ;
+\item si $E$ est de dimension finie, montrer que $\lambda$ est racine du polynôme caractéristique de $u$, ce qui revient à établir que $\det(\lambda\operatorname{id}_E-u)=0$.
+\end{itemize}
+\end{methode}
+
+% [R64]
+\begin{methode}{Justifier qu'un vecteur est vecteur propre}{R64}
+\seraccrocheA{II.B.3}
+\Pour{justifier que $x\in E$ est vecteur propre de $u\in\mathcal L(E)$}
+
+\begin{itemize}
+\item On commence par vérifier que $x$ est non nul.
+\item On établit ensuite que les vecteurs $x$ et $u(x)$ sont colinéaires. Plusieurs possibilités : calculer $u(x)$ et montrer qu'il existe un scalaire $\lambda$ tel que $u(x)=\lambda x$ ; ou montrer que $\operatorname{Vect}(x)$ est stable par $u$.
+\end{itemize}
+\end{methode}

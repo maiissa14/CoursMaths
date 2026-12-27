@@ -1,0 +1,269 @@
+\section{Éléments propres d'une matrice carrée}
+
+On définit les valeurs propres, les vecteurs propres et les sous-espaces propres d'une matrice carrée, on apprend à les chercher, puis on compare les spectres réel et complexe.
+
+\subsection{Définitions et lien avec les endomorphismes}
+
+\subsubsection{Valeurs propres, vecteurs propres, sous-espaces propres}
+
+% [R102]
+\begin{defn}{Valeur propre d'une matrice}{R102}
+Soient $A\in\mathcal M_n(\K)$ et $\lambda\in\K$. On dit que $\lambda$ est une \textbf{valeur propre} de $A$ lorsqu'il existe $X\in\mathcal M_{n,1}(\K)$, $X\neq 0$, tel que $AX=\lambda X$.
+\end{defn}
+
+% [R103]
+\begin{defn}{Vecteur propre d'une matrice}{R103}
+Soient $A\in\mathcal M_n(\K)$ et $X\in\mathcal M_{n,1}(\K)$. On dit que $X$ est un \textbf{vecteur propre} de $A$ lorsque $X\neq 0$ et qu'il existe $\lambda\in\K$ tel que $AX=\lambda X$. Ce scalaire $\lambda$ (nécessairement unique) est la valeur propre associée à $X$ ; on dit que $X$ est un vecteur propre de $A$ associé à la valeur propre $\lambda$.
+\end{defn}
+
+% [R104]
+\begin{defn}{Sous-espace propre d'une matrice}{R104}
+Soient $A\in\mathcal M_n(\K)$ et $\lambda\in\K$. On pose
+\[
+E_\lambda(A)=\operatorname{Ker}(A-\lambda I_n)=\operatorname{Ker}(\lambda I_n-A)=\{X\in\mathcal M_{n,1}(\K)\mid AX=\lambda X\}.
+\]
+Lorsque $\lambda$ est une valeur propre de $A$, on dit que $E_\lambda(A)$ est le \textbf{sous-espace propre} de $A$ associé à $\lambda$. On le note aussi $E_\lambda$.
+\end{defn}
+
+% [R104]
+\begin{encadre}{Erreur à éviter}
+$E_\lambda(A)$ n'est pas l'ensemble des seuls vecteurs propres de $A$ associés à $\lambda$ : il contient aussi le vecteur nul, qui n'est pas un vecteur propre. L'ensemble des seuls vecteurs propres, qui ne contient pas $0$, n'est donc pas un sous-espace vectoriel.
+\end{encadre}
+
+% [R105]
+\begin{defn}{Spectre d'une matrice}{R105}
+Soit $A\in\mathcal M_n(\K)$. On appelle \textbf{spectre} de $A$ l'ensemble des valeurs propres de $A$. On le note $\operatorname{Sp}(A)$, ou $\operatorname{Sp}_{\K}(A)$ si l'on veut préciser le corps de base.
+
+Les valeurs propres, vecteurs propres et sous-espaces propres de $A$ sont appelés ses \textbf{éléments propres}.
+\end{defn}
+
+% [R106]
+\begin{propriete}{Valeurs propres des puissances}{R106}
+Soient $A\in\mathcal M_n(\K)$, $\lambda\in\operatorname{Sp}(A)$ et $k\in\N$ non nul. Alors $\lambda^k$ est une valeur propre de $A^k$.
+\end{propriete}
+\principe{On part d'un vecteur propre $X$ de $A$ associé à $\lambda$. On montre par récurrence que $A^kX=\lambda^kX$. Comme $X\neq0$, on conclut.}
+\renvoipreuve{R106}
+
+\subsubsection{Lien entre matrice et endomorphisme}
+
+% [R107]
+\begin{encadre}{Remarque}
+À une matrice $A\in\mathcal M_n(\K)$ on associe canoniquement l'endomorphisme $u$ de $\K^n$ défini par $u:x\mapsto u(x)$ où, si $x\in\K^n$ a pour colonne associée $X\in\mathcal M_{n,1}(\K)$, $u(x)\in\K^n$ a pour colonne associée $AX$.
+
+Réciproquement, à tout endomorphisme $u$ d'un espace vectoriel $E$ de dimension finie muni d'une base $\mathcal B=(e_1,e_2,\dots,e_n)$, on associe la matrice $A=(a_{i,j})=\operatorname{Mat}_{\mathcal B}(u)$ avec
+\[
+\forall j\in\intn{1}{n},\qquad u(e_j)=\sum_{i=1}^{n}a_{i,j}e_i .
+\]
+Par conséquent, tous les résultats relatifs aux endomorphismes d'espaces vectoriels de dimension finie $n$ restent valables pour les matrices de $\mathcal M_n(\K)$, et réciproquement.
+\end{encadre}
+
+% [R108]
+\begin{propriete}{Éléments propres et endomorphisme canoniquement associé}{R108}
+Soient $A\in\mathcal M_n(\K)$ et $u$ l'endomorphisme de $\K^n$ canoniquement associé à $A$. Les éléments propres de $A$ sont ceux de $u$ ; en particulier, $\operatorname{Sp}(A)=\operatorname{Sp}(u)$.
+\end{propriete}
+\principe{On écrit les vecteurs de $\K^n$ en colonnes dans la base canonique. L'égalité $AX=\lambda X$ équivaut alors à $u(t)=\lambda t$.}
+\renvoipreuve{R108}
+
+% [R109]
+\begin{propriete}{Vecteurs propres d'un endomorphisme et de sa matrice}{R109}
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n$, $\mathcal B=(e_1,\dots,e_n)$ une base de $E$, $u\in\mathcal L(E)$ et $A=\operatorname{Mat}_{\mathcal B}(u)$. Alors $\operatorname{Sp}(A)=\operatorname{Sp}(u)$ et, pour tout $\lambda\in\operatorname{Sp}(u)$,
+\[
+x=\sum_{i=1}^{n}x_ie_i\in E_\lambda(u)\iff X=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}\in E_\lambda(A).
+\]
+Ainsi, $x$ est un vecteur propre de $u$ si et seulement si $X=\operatorname{Mat}_{\mathcal B}(x)$ est un vecteur propre de $A$, et la valeur propre associée est la même.
+\end{propriete}
+\principe{Si $X$ est la colonne représentant $x$ dans $\mathcal B$, l'égalité $u(x)=\lambda x$ équivaut à $AX=\lambda X$.}
+\renvoipreuve{R109}
+
+% [R110]
+\begin{propriete}{Quatre formulations d'une valeur propre}{R110}
+Soient $A\in\mathcal M_n(\K)$ et $\lambda\in\K$. Les propositions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] $\lambda$ est une valeur propre de $A$ ;
+\item[(ii)] $\lambda$ est une racine du polynôme caractéristique $\chi_A(X)=\det(XI_n-A)$ de $A$ ;
+\item[(iii)] $\lambda$ est une valeur propre de l'endomorphisme de $\K^n$ canoniquement associé à $A$ ;
+\item[(iv)] $\lambda$ est une valeur propre de tout endomorphisme d'un $\K$-espace vectoriel de dimension $n$ dont la matrice dans une base est $A$.
+\end{enumerate}
+\end{propriete}
+La caractérisation (ii), par le polynôme caractéristique, est démontrée au résultat~\ref{e:R153}.
+
+% [R111]
+\begin{encadre}{Remarque}
+Toutes les propriétés énoncées sur les éléments propres d'un endomorphisme en dimension finie se transposent aux éléments propres des matrices carrées.
+\end{encadre}
+
+\subsubsection{Matrices semblables}
+
+% [R112]
+\begin{thm}{Éléments propres et similitude}{R112}
+Soient $A,B\in\mathcal M_n(\K)$. Si $A$ et $B$ sont semblables, alors $\operatorname{Sp}(A)=\operatorname{Sp}(B)$ et, pour tout $\lambda\in\K$, $\dim E_\lambda(A)=\dim E_\lambda(B)$.
+\end{thm}
+\principe{On écrit $B=P^{-1}AP$ avec $P$ inversible. L'application $X\mapsto PX$ est un isomorphisme de $E_\lambda(B)$ sur $E_\lambda(A)$. Autre point de vue : $A$ et $B$ représentent le même endomorphisme.}
+\renvoipreuve{R112}
+
+% [R113]
+\begin{encadre}{Remarque}
+Les sous-espaces propres de deux matrices semblables ne sont pas les mêmes en général, mais ils se correspondent : si $A=PBP^{-1}$ avec $P$ inversible, alors pour tout $\lambda\in\operatorname{Sp}(B)$,
+\[
+E_\lambda(A)=\{PX\mid X\in E_\lambda(B)\}.
+\]
+\end{encadre}
+
+\subsection{Recherche des éléments propres}
+
+\subsubsection{Inversibilité, rang et système}
+
+% [R114]
+\begin{propriete}{Valeur propre, inversibilité, rang et déterminant}{R114}
+Soient $A\in\mathcal M_n(\K)$ et $\lambda\in\K$. Les propositions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(i)] $\lambda$ est une valeur propre de $A$ ;
+\item[(ii)] $A-\lambda I_n$ n'est pas inversible (de même pour $\lambda I_n-A$) ;
+\item[(iii)] $\operatorname{rg}(A-\lambda I_n)<n$ ;
+\item[(iv)] $\det(A-\lambda I_n)=0$ ;
+\item[(v)] $\det(\lambda I_n-A)=0$.
+\end{enumerate}
+\end{propriete}
+\principe{$\lambda$ est valeur propre lorsque $\operatorname{Ker}(A-\lambda I_n)\neq\{0\}$, c'est-à-dire lorsque $A-\lambda I_n$ n'est pas injective, donc pas inversible, donc de déterminant nul.}
+\renvoipreuve{R114}
+
+% [R115]
+\begin{propriete}{Dimension d'un sous-espace propre}{R115}
+Soient $A\in\mathcal M_n(\K)$ et $\lambda\in\operatorname{Sp}(A)$. Alors
+\[
+\dim E_\lambda(A)=n-\operatorname{rg}(A-\lambda I_n).
+\]
+\end{propriete}
+\principe{On applique le théorème du rang à $A-\lambda I_n$.}
+\renvoipreuve{R115}
+
+% [R116]
+\begin{corol}{Zéro valeur propre}{R116}
+Soit $A\in\mathcal M_n(\K)$. Alors
+\[
+0\in\operatorname{Sp}(A)\iff A\text{ n'est pas inversible}\iff\det(A)=0\iff\dim\operatorname{Ker}(A)\geqslant1\iff\operatorname{rg}(A)\leqslant n-1.
+\]
+\end{corol}
+
+% [R117]
+\renvoimethode{R117}{Rechercher les éléments propres d'une matrice}
+
+\subsubsection{Matrices particulières}
+
+% [R118]
+\renvoiexemple{R118}{Matrice diagonale}
+
+% [R119]
+\begin{propriete}{Valeurs propres d'une matrice triangulaire}{R119}
+Soit $A\in\mathcal M_n(\K)$ triangulaire (supérieure ou inférieure), de diagonale $(a_1,\dots,a_n)$. Alors $\operatorname{Sp}(A)=\{a_1,\dots,a_n\}$ : les valeurs propres de $A$ sont les éléments de sa diagonale.
+\end{propriete}
+\principe{Pour tout $\lambda\in\K$, la matrice $A-\lambda I_n$ est triangulaire. Elle est inversible si et seulement si ses coefficients diagonaux sont tous non nuls.}
+\renvoipreuve{R119}
+
+% [R120]
+\begin{propriete}{Somme constante sur chaque ligne}{R120}
+Soient $A\in\mathcal M_n(\K)$, de colonnes $C_1,\dots,C_n$, et $\lambda\in\K$. On suppose que la somme des coefficients de chaque ligne de $A$ vaut $\lambda$, c'est-à-dire que
+\[
+C_1+C_2+\dots+C_n=\lambda\begin{pmatrix}1\\ \vdots\\ 1\end{pmatrix}.
+\]
+Alors $\lambda\in\operatorname{Sp}(A)$ et $\begin{pmatrix}1\\ \vdots\\ 1\end{pmatrix}\in E_\lambda(A)$.
+\end{propriete}
+\principe{En notant $X$ la colonne dont tous les coefficients valent $1$, le produit $AX$ est la somme des colonnes de $A$.}
+\renvoipreuve{R120}
+
+% [R120]
+\begin{encadre}{Remarque}
+Astuce classique : quand on cherche à diagonaliser une matrice, on calcule la somme de ses colonnes. Si l'on trouve $\lambda$ fois la colonne dont tous les coefficients valent $1$, alors $\lambda$ est valeur propre et cette colonne est un vecteur propre associé.
+\end{encadre}
+
+% [R121]
+\begin{propriete}{Somme constante sur chaque colonne}{R121}
+Soient $M=(m_{i,j})\in\mathcal M_n(\C)$ et $\alpha\in\C$ tels que, pour tout $j\in\intn{1}{n}$, $\displaystyle\sum_{i=1}^{n}m_{i,j}=\alpha$. Alors $\alpha\in\operatorname{Sp}(M)$.
+\end{propriete}
+\principe{La somme de chaque ligne de $M^{\mathsf T}$ vaut $\alpha$. Or $M$ et $M^{\mathsf T}$ ont le même spectre.}
+\renvoipreuve{R121}
+
+% [R122]
+\renvoiexemple{R122}{Transposée d'une matrice compagnon}
+
+% [R123]
+\begin{encadre}{Remarque}
+On peut voir sans calcul que les sous-espaces propres de la transposée d'une matrice compagnon sont de dimension $1$.
+\end{encadre}
+\principe{La matrice $A-\lambda I_n$ est de rang au moins $n-1$, grâce à une matrice extraite triangulaire.}
+\renvoipreuve{R123}
+
+\subsubsection{Exemples de calculs}
+
+% [R124]
+\renvoiexemple{R124}{Une matrice d'ordre 3 : vecteurs propres et polynôme caractéristique}
+
+% [R125]
+\renvoiexemple{R125}{Le nombre d'or valeur propre}
+
+% [R126]
+\renvoiexemple{R126}{Éléments propres d'une matrice d'ordre 3 par système}
+
+% [R127]
+\renvoiexemple{R127}{Axe d'une rotation de l'espace}
+
+\subsection{Spectre réel et spectre complexe}
+
+\subsubsection{Matrices réelles vues comme matrices complexes}
+
+% [R128]
+\begin{defn}{Spectre réel et spectre complexe}{R128}
+Une matrice $A\in\mathcal M_n(\R)$ peut aussi être vue comme une matrice de $\mathcal M_n(\C)$. On considère dans le premier cas les éléments propres réels et, dans le second, les éléments propres complexes de $A$. On appelle \textbf{spectre réel} de $A$, noté $\operatorname{Sp}_{\R}(A)$, l'ensemble de ses valeurs propres réelles lorsqu'on la voit dans $\mathcal M_n(\R)$, et \textbf{spectre complexe}, noté $\operatorname{Sp}_{\C}(A)$, l'ensemble de ses valeurs propres lorsqu'on la voit dans $\mathcal M_n(\C)$.
+\end{defn}
+
+% [R129]
+\begin{propriete}{Spectre et corps de base}{R129}
+Soient $\K'$ un sous-corps du corps $\K$ et $A\in\mathcal M_n(\K')$. Alors
+\[
+\operatorname{Sp}_{\K'}(A)\subset\operatorname{Sp}_{\K}(A)\qquad\text{et, plus précisément,}\qquad\operatorname{Sp}_{\K'}(A)=\operatorname{Sp}_{\K}(A)\cap\K'.
+\]
+En particulier, si $A\in\mathcal M_n(\R)$, alors $\operatorname{Sp}_{\R}(A)=\operatorname{Sp}_{\C}(A)\cap\R$.
+
+De même, pour un endomorphisme $u$ et deux corps $\K$ et $\K'$ tels que $\K\subset\K'$, on a $\operatorname{Sp}_{\K}(u)\subset\operatorname{Sp}_{\K'}(u)$.
+\end{propriete}
+\principe{Un scalaire $\lambda$ est valeur propre si et seulement si $\det(A-\lambda I_n)=0$. Ce déterminant est le même, que la matrice soit vue sur le petit corps ou sur le grand.}
+\renvoipreuve{R129}
+
+% [R130]
+\begin{encadre}{Remarque}
+Soient $A\in\mathcal M_n(\R)$ et $\lambda\in\operatorname{Sp}_{\R}(A)$. On distingue les sous-espaces propres réel et complexe :
+\[
+E_\lambda^{(\R)}(A)=\{X\in\R^n\mid AX=\lambda X\}\qquad\text{et}\qquad E_\lambda^{(\C)}(A)=\{X\in\C^n\mid AX=\lambda X\}.
+\]
+Alors $\dim_{\R}E_\lambda^{(\R)}(A)=\dim_{\C}E_\lambda^{(\C)}(A)$.
+\end{encadre}
+\principe{Les deux dimensions valent $n-\operatorname{rg}(A-\lambda I_n)$.}
+\renvoipreuve{R130}
+
+% [R131]
+\renvoiexemple{R131}{Rotation d'angle droit : aucune valeur propre réelle}
+
+% [R132]
+\renvoiexemple{R132}{Le nombre complexe j valeur propre d'une matrice réelle}
+
+\subsubsection{Conjugaison}
+
+% [R133]
+\begin{prop}{Éléments propres conjugués d'une matrice réelle}{R133}
+Soient $A\in\mathcal M_n(\R)$ et $\lambda\in\C$. Pour $X\in\C^n$, on note $\overline X$ le vecteur dont les coefficients sont les conjugués de ceux de $X$. Alors
+\[
+\lambda\in\operatorname{Sp}_{\C}(A)\iff\overline\lambda\in\operatorname{Sp}_{\C}(A)
+\qquad\text{et}\qquad
+\forall X\in\C^n,\quad X\in E_\lambda(A)\iff\overline X\in E_{\overline\lambda}(A).
+\]
+Si de plus $\lambda\in\operatorname{Sp}_{\C}(A)$ et $E_\lambda(A)=\operatorname{Vect}(X_1,\dots,X_p)$, alors $E_{\overline\lambda}(A)=\operatorname{Vect}(\overline{X_1},\dots,\overline{X_p})$.
+\end{prop}
+\principe{On écrit $AX=\lambda X$ coefficient par coefficient, puis on conjugue, les coefficients de $A$ étant réels.}
+\renvoipreuve{R133}
+
+% [R134]
+\begin{encadre}{Remarque}
+Soit $A\in\mathcal M_n(\C)$, et $\overline A$ la matrice dont les coefficients sont les conjugués de ceux de $A$. Alors $\operatorname{Sp}(\overline A)=\overline{\operatorname{Sp}(A)}$ et, pour tout $\lambda\in\operatorname{Sp}(A)$, les éléments de $E_\lambda(A)$ et de $E_{\overline\lambda}(\overline A)$ sont conjugués.
+\end{encadre}
+\principe{On conjugue l'égalité $AX=\lambda X$.}
+\renvoipreuve{R134}

@@ -1,0 +1,125 @@
+\partieannexe{III}{Éléments propres d'une matrice carrée}
+
+% [R106]
+\preuve{Propriété~\ref{e:R106}}{R106}
+Soit $X$ un vecteur propre de $A$ associé à $\lambda$ : $X\neq0$ et $AX=\lambda X$. Montrons par récurrence que, pour tout $k\in\N$ non nul, $A^kX=\lambda^kX$. \etapeajoutee
+
+L'égalité est vraie pour $k=1$. Si elle est vraie au rang $k$, alors
+\[
+A^{k+1}X=A(A^kX)=A(\lambda^kX)=\lambda^k\,AX=\lambda^{k+1}X.
+\]
+Comme $X\neq0$, on en déduit que $\lambda^k$ est une valeur propre de $A^k$. \etapeajoutee
+\finpreuve
+
+% [R108]
+\preuve{Propriété~\ref{e:R108}}{R108}
+Soient $u$ l'endomorphisme de $\K^n$ canoniquement associé à $A$ et $\mathcal B_0$ la base canonique de $\K^n$. Soient $t\in\K^n$ et $X=\operatorname{Mat}_{\mathcal B_0}(t)$. Alors $AX=\operatorname{Mat}_{\mathcal B_0}(u(t))$. On a donc, pour tout $\lambda\in\K$,
+\[
+AX=\lambda X\iff u(t)=\lambda t.
+\]
+\finpreuve
+
+% [R109]
+\preuve{Propriété~\ref{e:R109}}{R109}
+Soient $x\in E$ et $X$ la matrice représentant $x$ dans la base $\mathcal B$. On a l'équivalence $u(x)=\lambda x\iff AX=\lambda X$.
+\finpreuve
+
+\preuve{Théorème~\ref{e:R112}}{R112}
+% [R112]
+\textbf{Première preuve.} Par hypothèse, $B=P^{-1}AP$ pour une certaine matrice $P\in\mathrm{GL}_n(\K)$. Donc, pour tous $\lambda\in\K$ et $X\in\K^n$ :
+\[
+X\in E_\lambda(B)\iff BX=\lambda X\iff APX=\lambda PX\iff PX\in E_\lambda(A).
+\]
+Donc l'application $X\mapsto PX$ est un isomorphisme de $E_\lambda(B)$ sur $E_\lambda(A)$. En particulier, $\dim E_\lambda(A)=\dim E_\lambda(B)$, et $\lambda\in\operatorname{Sp}(A)$ si et seulement si $\lambda\in\operatorname{Sp}(B)$.
+
+% [R112]
+\textbf{Deuxième preuve.} Deux matrices semblables représentent le même endomorphisme (résultat~\ref{e:R20}). Notons $u$ un endomorphisme représenté par $A$ et par $B$. D'après la propriété~\ref{e:R109}, $\operatorname{Sp}(A)=\operatorname{Sp}(u)=\operatorname{Sp}(B)$ et, pour tout $\lambda\in\K$, les espaces $E_\lambda(A)$ et $E_\lambda(B)$ sont tous deux formés des colonnes de coordonnées des vecteurs de $E_\lambda(u)$, donc $\dim E_\lambda(A)=\dim E_\lambda(u)=\dim E_\lambda(B)$. \etapeajoutee
+\finpreuve
+
+% [R114]
+\preuve{Propriété~\ref{e:R114}}{R114}
+\[
+\begin{aligned}
+\lambda\text{ est une valeur propre de }A
+&\iff\exists X\in\K^n\setminus\{0\},\ AX=\lambda X\\
+&\iff\exists X\in\K^n\setminus\{0\},\ (A-\lambda I_n)X=0\\
+&\iff\operatorname{Ker}(A-\lambda I_n)\neq\{0\}\\
+&\iff A-\lambda I_n\text{ n'est pas injective}\\
+&\iff A-\lambda I_n\text{ n'est pas inversible}\\
+&\iff\det(A-\lambda I_n)=0.
+\end{aligned}
+\]
+\finpreuve
+
+% [R115]
+\preuve{Propriété~\ref{e:R115}}{R115}
+On a $E_\lambda(A)=\operatorname{Ker}(A-\lambda I_n)$. D'après le théorème du rang, $\dim E_\lambda(A)=n-\operatorname{rg}(A-\lambda I_n)$.
+\finpreuve
+
+% [R119]
+\preuve{Propriété~\ref{e:R119}}{R119}
+Soit $A$ triangulaire de diagonale $(a_1,\dots,a_n)$. Pour tout $\lambda\in\K$, la matrice $A-\lambda I_n$ est triangulaire et a pour diagonale $(a_1-\lambda,\dots,a_n-\lambda)$. Or une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont tous non nuls.
+\finpreuve
+
+% [R120]
+\preuve{Propriété~\ref{e:R120}}{R120}
+Notons $A=\begin{pmatrix}C_1&C_2&\dots&C_n\end{pmatrix}$ et $X=\begin{pmatrix}1\\ \vdots\\ 1\end{pmatrix}$. On a
+\[
+AX=C_1+C_2+\dots+C_n=\lambda\begin{pmatrix}1\\ \vdots\\ 1\end{pmatrix}=\lambda X,
+\]
+avec $X\neq0$. On retrouve la définition d'une valeur propre et d'un vecteur propre associé.
+\finpreuve
+
+% [R121]
+\preuve{Propriété~\ref{e:R121}}{R121}
+Pour tout $j\in\intn{1}{n}$, la somme des coefficients de la ligne $j$ de $M^{\mathsf T}$ vaut $\displaystyle\sum_{i=1}^{n}m_{i,j}=\alpha$. D'après la propriété~\ref{e:R120}, $\alpha\in\operatorname{Sp}(M^{\mathsf T})$. Or, par invariance du déterminant par transposition, $\operatorname{Sp}(M)=\operatorname{Sp}(M^{\mathsf T})$ (résultat~\ref{e:R151}). Donc $\alpha\in\operatorname{Sp}(M)$. \etapeajoutee
+\finpreuve
+
+% [R123]
+\preuve{Remarque sur les sous-espaces propres de la transposée d'une matrice compagnon}{R123}
+Pour tout $\lambda\in\K$, la matrice $A-\lambda I_n$ est de la forme :
+\[
+A=\begin{pmatrix}
+* & 1 & 0 & \dots & 0\\
+\vdots & * & \ddots & \ddots & \vdots\\
+\vdots & \vdots & \ddots & \ddots & 0\\
+\vdots & * & \dots & * & 1\\
+* & \dots & \dots & \dots & *
+\end{pmatrix}
+\]
+et donc de rang au moins $n-1$, puisque la matrice extraite obtenue en supprimant la première colonne et la dernière ligne \etapeajoutee{} est de rang $n-1$, car triangulaire inférieure avec des coefficients diagonaux tous non nuls.
+\finpreuve
+
+% [R129]
+\preuve{Propriété~\ref{e:R129}}{R129}
+Pour une matrice réelle : $\lambda$ est valeur propre de $A$ si et seulement si $A-\lambda I_n$ est non inversible, c'est-à-dire si et seulement si $\det(A-\lambda I_n)=0$. Or, pour $\lambda\in\R$, le déterminant de $A-\lambda I_n$ est le même que l'on considère cette matrice comme réelle ou complexe.
+
+Plus généralement, pour $\lambda\in\K'$, la matrice $A-\lambda I_n$ est à coefficients dans $\K'$ et son déterminant est le même sur $\K'$ et sur $\K$. Donc $\lambda\in\operatorname{Sp}_{\K'}(A)$ si et seulement si $\lambda\in\operatorname{Sp}_{\K}(A)$. \etapeajoutee
+\finpreuve
+
+% [R130]
+\preuve{Remarque sur les dimensions réelle et complexe}{R130}
+Chacune des deux dimensions $\dim_{\R}E_\lambda^{(\R)}(A)$ et $\dim_{\C}E_\lambda^{(\C)}(A)$ est égale à $n-\operatorname{rg}(A-\lambda I_n)$ d'après le théorème du rang.
+\finpreuve
+
+% [R133]
+\preuve{Proposition~\ref{e:R133}}{R133}
+Si $X=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}\in\C^n$, on note $\overline X=\begin{pmatrix}\overline{x_1}\\ \vdots\\ \overline{x_n}\end{pmatrix}$. En notant $a_{i,j}$ les coefficients de la matrice $A$, l'égalité $AX=\lambda X$ se traduit par :
+\[
+\forall i\in\intn{1}{n},\qquad\sum_{j=1}^{n}a_{i,j}x_j=\lambda x_i.
+\]
+Par conjugaison de ces relations, en tenant compte du fait que les $a_{i,j}$ sont réels, on obtient :
+\[
+AX=\lambda X\iff A\overline X=\overline\lambda\,\overline X,
+\]
+ce qui donne les deux résultats.
+\finpreuve
+
+% [R134]
+\preuve{Remarque sur le spectre de la matrice conjuguée}{R134}
+Soient $\lambda\in\C$ et $X\in\C^n$. En conjuguant chaque coefficient, on obtient
+\[
+AX=\lambda X\iff\overline A\,\overline X=\overline\lambda\,\overline X.
+\]
+Comme $X\neq0$ si et seulement si $\overline X\neq0$, on a $\lambda\in\operatorname{Sp}(A)$ si et seulement si $\overline\lambda\in\operatorname{Sp}(\overline A)$, et $X\in E_\lambda(A)$ si et seulement si $\overline X\in E_{\overline\lambda}(\overline A)$. \etapeajoutee
+\finpreuve

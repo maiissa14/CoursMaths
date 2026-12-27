@@ -1,0 +1,294 @@
+\partieannexe{II}{Éléments propres d'un endomorphisme}
+
+% [R32]
+\exemple{Deux transformations du plan et leurs axes invariants}{R32}
+On considère deux transformations simples définies par une matrice.
+
+\textbf{1.} Soit
+\[
+h:\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}2&0\\0&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\2y\end{pmatrix}.
+\]
+L'application $h$ est une homothétie de $\R^2$, centrée à l'origine. Si $\Delta$ est une droite passant par l'origine, alors elle est globalement invariante par cette transformation : si $P\in\Delta$, alors $h(P)\in\Delta$ (mais on n'a pas $h(P)=P$). On retient ici que n'importe quel vecteur $\begin{pmatrix}x\\y\end{pmatrix}$ est envoyé sur son double $2\begin{pmatrix}x\\y\end{pmatrix}$.
+
+\textbf{2.} Soit
+\[
+k:\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}2&0\\0&3\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2x\\3y\end{pmatrix}.
+\]
+L'application $k$ n'est plus une homothétie. Cependant l'axe $(Ox)$ est globalement invariant par $k$ ; de même, l'axe $(Oy)$ est globalement invariant. On retient qu'un vecteur du type $\begin{pmatrix}x\\0\end{pmatrix}$ est envoyé sur son double $2\begin{pmatrix}x\\0\end{pmatrix}$, alors qu'un vecteur du type $\begin{pmatrix}0\\y\end{pmatrix}$ est envoyé sur son triple $3\begin{pmatrix}0\\y\end{pmatrix}$.
+
+Pour une matrice quelconque, il s'agit de voir comment on se ramène à ces situations géométriques simples. C'est ce qui amène à la notion de vecteurs propres et de valeurs propres.
+
+% [R40]
+\exemple{Une valeur spectrale qui n'est pas une valeur propre}{R40}
+L'endomorphisme $u:P\mapsto XP$ de $\K[X]$ n'admet pas de valeur propre (voir l'exemple « La multiplication par $X$ n'a aucune valeur propre »). En particulier, $0$ n'est pas valeur propre de $u$, et pourtant $u$ n'est pas bijectif puisque son image est contenue dans l'hyperplan d'équation $P(0)=0$ : $0$ est donc une valeur spectrale de $u$.
+
+% [R65]
+\exemple{Valeurs propres possibles si \texorpdfstring{$u^2=3u-2\operatorname{id}_E$}{u2 = 3u - 2 id}}{R65}
+Soit $u\in\mathcal L(E)$ admettant une valeur propre $\lambda$.
+\begin{enumerate}
+\item Montrer que $\lambda^2$ est valeur propre de $u^2$.
+\item Si de plus $u^2=3u-2\operatorname{id}_E$, montrer que $\lambda\in\{1,2\}$.
+\end{enumerate}
+
+Soit $x$ un vecteur propre de $u$ associé à $\lambda$.
+\begin{enumerate}
+\item On a $u^2(x)=u(\lambda x)=\lambda u(x)=\lambda^2x$ avec $x\neq 0_E$, donc $\lambda^2$ est valeur propre de $u^2$.
+\item Comme $u^2=3u-2\operatorname{id}_E$, on a $\lambda^2x=u^2(x)=3u(x)-2x=3\lambda x-2x$, donc $(\lambda^2-3\lambda+2)x=0_E$. Comme $x\neq 0_E$, $\lambda^2-3\lambda+2=0$, c'est-à-dire $(\lambda-1)(\lambda-2)=0$. Donc $\lambda=1$ ou $\lambda=2$.
+\end{enumerate}
+\etapeajoutee
+
+% [R66]
+\exemple{Vérifier qu'un vecteur est propre}{R66}
+Soit
+\[
+A=\begin{pmatrix}5&-1&1\\-1&3&1\\-1&1&3\end{pmatrix}
+\]
+et soit $u$ l'endomorphisme de $\R^3$ canoniquement associé à la matrice $A$. Justifier que $x=(-1,-2,1)$ est un vecteur propre de $u$.
+
+Le vecteur $x$ est non nul. On a
+\[
+A\begin{pmatrix}-1\\-2\\1\end{pmatrix}=\begin{pmatrix}-2\\-4\\2\end{pmatrix},
+\]
+ainsi $u(x)=2x$. Finalement, $x$ est un vecteur propre de $u$ associé à la valeur propre $2$.
+
+% [R67]
+\exemple{Paramètre pour que \texorpdfstring{$2$}{2} soit valeur propre}{R67}
+Soient $a\in\K$ et $u$ l'endomorphisme de $\K^3$ canoniquement associé à la matrice
+\[
+A=\begin{pmatrix}1&-1&0\\a&-1&1\\0&1+a&3\end{pmatrix}.
+\]
+Déterminer la valeur de $a$ pour que $2$ soit valeur propre de $u$.
+
+Le scalaire $2$ est valeur propre de $u$ si et seulement si $\chi_u(2)=\det(2I_3-A)=0$. Or $\det(2I_3-A)=-(4+2a)$, ainsi $2$ est valeur propre de $u$ si et seulement si $a=-2$.
+
+% [R75]
+\exemple{Endomorphisme vérifiant \texorpdfstring{$u^2=-u$}{u2 = -u}}{R75}
+Soient $E$ un $\C$-espace vectoriel de dimension finie et $u\in\mathcal L(E)$ un endomorphisme qui vérifie $u^2=-u$ (c'est l'opposé d'un projecteur). Montrons que le polynôme caractéristique de $u$ est de la forme $\chi_u(X)=X^a(X+1)^b$ avec $a,b\geqslant 0$.
+
+Pour cela, cherchons quelle peut être une valeur propre de $u$. Soit $\lambda\in\C$ une valeur propre et soit $x\in E\setminus\{0_E\}$ un vecteur propre associé. Alors :
+\[
+\begin{aligned}
+u(x)=\lambda x &\implies u\bigl(u(x)\bigr)=u(\lambda x)\\
+&\implies -u(x)=\lambda u(x)\qquad\text{car }u^2=-u\\
+&\implies -\lambda x=\lambda^2x\qquad\text{car $x$ vecteur propre}\\
+&\implies -\lambda=\lambda^2\qquad\text{car $x$ non nul}\\
+&\implies \lambda(\lambda+1)=0\\
+&\implies \lambda=0\quad\text{ou}\quad\lambda=-1.
+\end{aligned}
+\]
+Conséquence : les seules valeurs propres possibles sont $0$ et $-1$. Comme les racines de $\chi_u$ sont les valeurs propres de $u$ (voir~\ref{e:R153}), les seules racines possibles de $\chi_u$ sont $0$ et $-1$. Donc $\chi_u(X)=\alpha X^a(X+1)^b$ où $\alpha\in\C\setminus\{0\}$ et $a,b\geqslant 0$. Le polynôme $\chi_u$ est unitaire (voir~\ref{e:R143}), donc $\alpha=1$ : $\chi_u(X)=X^a(X+1)^b$.
+
+% [R76]
+\exemple{Projection de \texorpdfstring{$\R^n$}{Rn} sur les \texorpdfstring{$n-1$}{n-1} premières coordonnées}{R76}
+Soient $n\geqslant 2$ \etapeajoutee\ et $u:\R^n\to\R^n$ l'application linéaire définie par
+\[
+(x_1,\dots,x_{n-1},x_n)\mapsto(x_1,\dots,x_{n-1},0).
+\]
+Géométriquement, $u$ est une projection sur $\R^{n-1}\times\{0\}\subset\R^n$. Notons $e_1=(1,0,\dots,0)$, $e_2=(0,1,0,\dots,0)$, \dots, $e_n=(0,\dots,0,1)$ les $n$ vecteurs de la base canonique de $\R^n$. Alors
+\[
+u(e_1)=e_1,\quad u(e_2)=e_2,\quad\dots,\quad u(e_{n-1})=e_{n-1}\quad\text{et}\quad u(e_n)=0.
+\]
+Ainsi $e_1,\dots,e_{n-1}$ sont des vecteurs propres associés à la valeur propre $1$, et $e_n$ est un vecteur propre associé à la valeur propre $0$. Conclusion : $\operatorname{Sp}(u)=\{0,1\}$.
+
+Pour la valeur propre $0$, on a $E_0(u)=\R e_n$. Pour la valeur propre $1$, on a trouvé $n-1$ vecteurs propres linéairement indépendants $e_1,\dots,e_{n-1}$. Plus précisément,
+\[
+\begin{aligned}
+E_1(u)&=\operatorname{Ker}(u-\operatorname{id}_{\R^n})=\operatorname{Vect}(e_1,\dots,e_{n-1})\\
+&=\{(x_1,x_2,\dots,x_{n-1},0)\in\R^n\mid x_1,\dots,x_{n-1}\in\R\}=\R^{n-1}\times\{0\}.
+\end{aligned}
+\]
+On a bien
+\[
+\R^n=E_0(u)\oplus E_1(u)=(\R e_n)\oplus(\R^{n-1}\times\{0\}).
+\]
+
+% [R77]
+\exemple{Dérivation des fonctions de classe \texorpdfstring{$\mathcal C^{\infty}$}{Cinfini}}{R77}
+Soit $E=\mathcal C^{\infty}(\R,\K)$ et soit $d\in\mathcal L(E)$ la dérivation, définie par $d(f)=f'$. Déterminons les valeurs propres et les sous-espaces propres de $d$.
+
+Pour $\lambda\in\K$, on note $e_{\lambda}:t\mapsto e^{\lambda t}$.
+
+Un scalaire $\lambda$ est valeur propre de $d$ si et seulement si l'équation $f'=\lambda f$ a une solution non nulle dans $E$. Or les solutions de l'équation différentielle $y'=\lambda y$, c'est-à-dire $y'-\lambda y=0$, sont les fonctions $t\mapsto Ce^{\lambda t}$ avec $C\in\K$ : ce sont les éléments de la droite vectorielle engendrée par la fonction non nulle $e_{\lambda}$.
+
+Réciproquement, pour tout $\lambda\in\K$, la fonction $e_{\lambda}$ est non nulle et vérifie $e_{\lambda}'=\lambda e_{\lambda}$, donc $e_{\lambda}$ est un vecteur propre de $d$ associé à la valeur propre $\lambda$.
+
+En conclusion, tout $\lambda\in\K$ est valeur propre de $d$, $\operatorname{Sp}(d)=\K$, et
+\[
+f\in E_{\lambda}(d)\iff d(f)=\lambda f\iff f'=\lambda f\iff f:t\mapsto Ce^{\lambda t}\text{ avec }C\in\K\iff f\in\operatorname{Vect}(e_{\lambda}).
+\]
+Donc $E_{\lambda}(d)=\operatorname{Vect}(e_{\lambda})$ et $\dim E_{\lambda}(d)=1$.
+
+% [R78]
+\exemple{Dérivation des polynômes}{R78}
+Soit $d\in\mathcal L(\K[X])$ la dérivation, définie par $d(P)=P'$. Déterminons les éléments propres de $d$.
+
+\textbf{Méthode 1.} On utilise l'exemple précédent en cherchant les fonctions polynomiales : le seul $\lambda$ pour lequel il existe une solution polynomiale non nulle est $\lambda=0$. On a alors $E_0(d)=\operatorname{Vect}(1)=\K_0[X]$ et $\operatorname{Sp}(d)=\{0\}$.
+
+\textbf{Méthode 2.} On a $d(P)=\lambda P\iff P'=\lambda P$ (on note $(1)$ cette égalité), avec $P\neq 0$. Notons $n=\deg P$.
+\begin{itemize}
+\item Si $n=0$ : $P$ est une constante, et $(1)\iff 0=\lambda\cdot\text{constante}\iff\lambda=0$.
+\item Si $n\geqslant 1$ : on a $\deg P'=\deg(\lambda P)$, donc $n-1=n$ si $\lambda\neq 0$, et $n-1=-\infty$ si $\lambda=0$ : les deux sont impossibles.
+\end{itemize}
+
+\textbf{Méthode 3.} Soit $P=\sum_{k=0}^{n}a_kX^k$ avec $a_n\neq 0$. Si $n\neq 0$ :
+\[
+P'=\sum_{k=0}^{n-1}(k+1)a_{k+1}X^k=\sum_{k=1}^{n}ka_kX^{k-1}.
+\]
+Alors
+\[
+\begin{aligned}
+d(P)=\lambda P&\iff P'=\lambda P\iff\sum_{k=0}^{n-1}(k+1)a_{k+1}X^k=\sum_{k=0}^{n}\lambda a_kX^k\\
+&\iff a_1=\lambda a_0,\ 2a_2=\lambda a_1,\ \dots,\ na_n=\lambda a_{n-1},\ 0=\lambda a_n\\
+&\iff \lambda=0\ \text{et}\ a_1=2a_2=\dots=na_n=0.
+\end{aligned}
+\]
+Cela impose $a_n=0$, ce qui est exclu pour $n\neq 0$. Ainsi $d(P)=\lambda P$ avec $P\neq 0$ équivaut à $\lambda=0$ et $\deg P=0$, c'est-à-dire $\lambda=0$ et $P=a_0$.
+
+\textbf{Conclusion.} Seul $0$ est valeur propre de $d$, et $E_0(d)=\operatorname{Ker}d=\K_0[X]=\operatorname{Vect}(1)$ : $\operatorname{Sp}(d)=\{0\}$.
+
+\textbf{Cas de $\K_n[X]$.} Soit $E=\K_n[X]$ l'espace des polynômes de degré au plus $n$ et $d:E\to E$, $P\mapsto P'$. Pour des raisons de degré,
+\[
+P'=\lambda P\implies\lambda=0\ \text{et $P$ constant}.
+\]
+De plus, tout polynôme constant non nul est un vecteur propre de $d$, de valeur propre associée $0$ ; donc $\operatorname{Sp}(d)=\{0\}$.
+
+% [R79]
+\exemple{L'endomorphisme \texorpdfstring{$P\mapsto XP'$}{P -> XP'} de \texorpdfstring{$\K[X]$}{K[X]}}{R79}
+Soit $u\in\mathcal L(\K[X])$ défini par $u(P)=XP'$. Déterminer les valeurs propres et les sous-espaces propres de $u$.
+
+Pour tout $k\in\N$, on a $u(X^k)=kX^k$ et $X^k\neq 0$, donc $k$ est une valeur propre de $u$.
+
+Réciproquement, soient $\lambda\in\K$ et $P=\sum_{k=0}^{N}a_kX^k$ un polynôme non nul tel que $u(P)=\lambda P$. On a $XP'=\sum_{k=0}^{N}ka_kX^k$, donc
+\[
+XP'=\lambda P\iff\forall k\in\intn{0}{N},\quad(k-\lambda)a_k=0.
+\]
+Comme $P\neq 0$, il existe $k_0$ tel que $a_{k_0}\neq 0$ ; alors $\lambda=k_0\in\N$. Pour tout $k\neq k_0$, on a alors $a_k=0$, donc $P=a_{k_0}X^{k_0}$.
+
+Ainsi $\operatorname{Sp}(u)=\N$ et, pour tout $k\in\N$, $E_k(u)=\operatorname{Vect}(X^k)$. \etapeajoutee
+
+% [R80]
+\exemple{La multiplication par \texorpdfstring{$X$}{X} n'a aucune valeur propre}{R80}
+Soient $E=\K[X]$ et $u\in\mathcal L(E)$ défini par $u(P)=XP$. Un scalaire $\lambda$ est valeur propre de $u$ si et seulement si l'équation $XP=\lambda P$ a une solution non nulle dans $E$. Or, pour $P\neq 0$, on a
+\[
+\deg(XP)=1+\deg P\in\N\qquad\text{et}\qquad\deg(\lambda P)=\begin{cases}\deg P&\text{si }\lambda\neq 0,\\-\infty&\text{si }\lambda=0,\end{cases}
+\]
+ce qui rend l'égalité $XP=\lambda P$ impossible puisque $\deg(\lambda P)<\deg(XP)$. En conclusion, $u$ n'a pas de valeur propre.
+
+% [R81]
+\exemple{Décalage des suites et suites géométriques}{R81}
+Soient $E=\K^{\N}$ et $T\in\mathcal L(E)$ le décalage, défini par
+\[
+T\bigl((a_n)_{n\in\N}\bigr)=(b_n)_{n\in\N}\quad\text{avec}\quad\forall n\in\N,\ b_n=a_{n+1}.
+\]
+Déterminons les éléments propres de $T$. Un scalaire $\lambda$ est valeur propre de $T$ si et seulement si l'équation $T(a)=\lambda a$ a une solution non nulle dans $E$. Or $T(a)=\lambda a$ équivaut à
+\[
+\forall n\in\N,\quad a_{n+1}=\lambda a_n,
+\]
+donc $E_{\lambda}(T)$ est l'ensemble des suites géométriques de raison $\lambda$. En conclusion, tout $\lambda\in\K$ est valeur propre de $T$, le sous-espace propre associé étant la droite vectorielle engendrée par la suite géométrique $(\lambda^n)_{n\in\N}$. Pour $\lambda=0$, on a $(\lambda^n)_{n\in\N}=(\delta_{0,n})_{n\in\N}=(1,0,0,\dots)$.
+
+% [R82]
+\exemple{Un endomorphisme de \texorpdfstring{$\R[X]$}{R[X]} défini par \texorpdfstring{$P(1)$}{P(1)} et \texorpdfstring{$P(-1)$}{P(-1)}}{R82}
+Déterminer les valeurs propres de l'endomorphisme $u$ de $\R[X]$ défini par
+\[
+\forall P\in\R[X],\quad u(P)=(X^2-X)P(1)+(X^2+X)P(-1).
+\]
+
+\textbf{Analyse.} Soit $\lambda\in\R$. Supposons que $\lambda$ soit une valeur propre de $u$. Il existe alors un polynôme $P$ non nul tel que $u(P)=\lambda P$, soit :
+\[
+\bigl(P(1)+P(-1)\bigr)X^2-\bigl(P(1)-P(-1)\bigr)X=\lambda P.\qquad(*)
+\]
+On distingue deux cas suivant que $\lambda$ est nul ou non.
+\begin{itemize}
+\item Si $\lambda=0$, puisque $(X,X^2)$ est libre dans $\R[X]$, on a
+\[
+\begin{cases}P(1)+P(-1)=0\\P(1)-P(-1)=0\end{cases}\iff P(1)=P(-1)=0.
+\]
+Le polynôme $P$ admet $1$ et $-1$ comme racines, donc il existe un polynôme $Q$ non nul tel que $P=(X-1)(X+1)Q$.
+\item Si $\lambda\neq 0$, alors
+\[
+P=\frac{\bigl(P(1)+P(-1)\bigr)X^2-\bigl(P(1)-P(-1)\bigr)X}{\lambda}
+\]
+et $P\in\operatorname{Vect}(X,X^2)$. Il existe ainsi $(a,b)\neq(0,0)$ tel que $P=aX^2+bX$. La relation $(*)$ s'écrit alors
+\[
+2aX^2-2bX=\lambda(aX^2+bX).
+\]
+On en déduit que $\begin{cases}a(\lambda-2)=0\\b(\lambda+2)=0\end{cases}$. Puisque $(a,b)\neq(0,0)$, ce système équivaut à
+\[
+\begin{cases}a\neq 0\\\lambda=2\\b=0\end{cases}\quad\text{ou}\quad\begin{cases}b\neq 0\\\lambda=-2\\a=0.\end{cases}
+\]
+\end{itemize}
+Finalement, les valeurs propres possibles de $u$ sont $0$, $2$ et $-2$.
+
+\textbf{Synthèse.} Vérifions que $0$, $2$ et $-2$ sont valeurs propres de $u$.
+\begin{itemize}
+\item Soit $Q$ un polynôme non nul et posons $P=(X-1)(X+1)Q$. Puisque $P(1)=P(-1)=0$, on a $u(P)=0$. Ainsi $0$ est valeur propre de $u$.
+\item On a $u(X^2)=2X^2$, donc $2$ est valeur propre de $u$.
+\item On a $u(X)=-2X$, donc $-2$ est valeur propre de $u$.
+\end{itemize}
+En résumé, $\operatorname{Sp}(u)=\{0,2,-2\}$, et de plus
+\[
+E_0(u)=\{(X^2-1)Q\mid Q\in\R[X]\},\quad E_2(u)=\operatorname{Vect}(X^2),\quad E_{-2}(u)=\operatorname{Vect}(X).
+\]
+
+% [R83]
+\exemple{Trois valeurs propres d'un endomorphisme de \texorpdfstring{$\R^3$}{R3}}{R83}
+Soit $u:\R^3\to\R^3$ définie par
+\[
+u(x,y,z)=\bigl(-2x-2y+2z,\ -3x-y+3z,\ -x+y+z\bigr).
+\]
+
+\textbf{1. Écriture matricielle.} L'application $u$ s'écrit aussi $u(X)=AX$ avec
+\[
+X=\begin{pmatrix}x\\y\\z\end{pmatrix}\qquad\text{et}\qquad A=\begin{pmatrix}-2&-2&2\\-3&-1&3\\-1&1&1\end{pmatrix}.
+\]
+
+\textbf{2. Le vecteur $x_1=(1,1,0)$ est un vecteur propre.} En effet, $u(1,1,0)=(-4,-4,0)$, autrement dit $u(x_1)=-4x_1$. Ainsi $x_1$ est un vecteur propre associé à la valeur propre $\lambda_1=-4$. Si on préfère faire les calculs avec les matrices, on considère $x_1$ comme un vecteur colonne et on calcule $Ax_1=-4x_1$.
+
+\textbf{3. $\lambda_2=2$ est valeur propre.} Pour le prouver, il s'agit de trouver un vecteur non nul dans $\operatorname{Ker}(u-\lambda_2\operatorname{id}_{\R^3})$. On calcule
+\[
+A-2I_3=\begin{pmatrix}-4&-2&2\\-3&-3&3\\-1&1&-1\end{pmatrix}.
+\]
+On trouve que $x_2=(0,1,1)$ est dans le noyau de $A-2I_3$, c'est-à-dire que $(A-2I_3)x_2$ est le vecteur nul. En d'autres termes, $x_2\in\operatorname{Ker}(u-\lambda_2\operatorname{id}_{\R^3})$, c'est-à-dire $u(x_2)-2x_2=0$, donc $u(x_2)=2x_2$. Bilan : $x_2$ est un vecteur propre associé à la valeur propre $\lambda_2=2$.
+
+\textbf{4. $\lambda_3=0$ est valeur propre.} On peut faire comme ci-dessus et trouver que $x_3=(1,0,1)$ vérifie $u(x_3)=(0,0,0)$. Ainsi $u(x_3)=0\cdot x_3$. Bilan : $x_3$ est un vecteur propre associé à la valeur propre $\lambda_3=0$.
+
+\textbf{5.} On a trouvé $3$ valeurs propres, et il ne peut y en avoir plus car la matrice $A$ est de taille $3\times 3$ (corollaire~\ref{e:R99}). Conclusion : $\operatorname{Sp}(u)=\{-4,2,0\}$.
+
+\textbf{Une base de vecteurs propres.} Les vecteurs propres trouvés sont
+\[
+\lambda_1=-4,\ x_1=(1,1,0)\qquad\lambda_2=2,\ x_2=(0,1,1)\qquad\lambda_3=0,\ x_3=(1,0,1).
+\]
+D'après le corollaire~\ref{e:R94}, $(x_1,x_2,x_3)$ forme une famille libre de $\R^3$ (ce que l'on vérifie par un calcul direct). Or trois vecteurs indépendants de $\R^3$ forment automatiquement une base. Conclusion : $(x_1,x_2,x_3)$ est une base de vecteurs propres de $\R^3$. Ce que l'on peut aussi écrire
+\[
+\R^3=\R x_1\oplus\R x_2\oplus\R x_3
+\]
+ou encore
+\[
+\R^3=E_{-4}(u)\oplus E_2(u)\oplus E_0(u).
+\]
+
+% [R88]
+\exemple{Commutation et sous-espace propre de dimension \texorpdfstring{$1$}{1}}{R88}
+Soient $u$ un endomorphisme d'un $\C$-espace vectoriel $E$, $\lambda$ une valeur propre de $u$ et $v$ un endomorphisme de $E$ commutant avec $u$. On suppose que $\dim E_{\lambda}(u)=1$. Montrer que si $x$ est un vecteur propre de $u$ associé à la valeur propre $\lambda$, alors $x$ est un vecteur propre de $v$.
+
+Puisque $x$ est non nul, la famille $(x)$ est une base de $E_{\lambda}(u)$, et donc $E_{\lambda}(u)=\operatorname{Vect}(x)$. Montrons que $E_{\lambda}(u)$ est stable par $v$. Soit $y\in E_{\lambda}(u)$. Montrons que $v(y)\in E_{\lambda}(u)$. Puisque $u$ et $v$ commutent, on a, par linéarité de $v$ :
+\[
+u\bigl(v(y)\bigr)=v\bigl(u(y)\bigr)=v(\lambda y)=\lambda v(y).
+\]
+Finalement $v(y)\in E_{\lambda}(u)$, et $E_{\lambda}(u)=\operatorname{Vect}(x)$ est stable par $v$. On en déduit que $x$ est un vecteur propre de $v$ (théorème~\ref{e:R41}).
+
+% [R97]
+\exemple{Liberté des fonctions exponentielles}{R97}
+Soient $\lambda_1,\dots,\lambda_n$ des scalaires deux à deux distincts et, pour $i\in\intn{1}{n}$, $e_{\lambda_i}:t\mapsto e^{\lambda_i t}$. En considérant la dérivation $d:f\mapsto f'$ de $\mathcal C^{\infty}(\R,\K)$, montrer que la famille $(e_{\lambda_1},\dots,e_{\lambda_n})$ est libre.
+
+Chaque fonction $e_{\lambda_i}$ est un vecteur propre de $d$ associé à la valeur propre $\lambda_i$ (voir l'exemple « Dérivation des fonctions de classe $\mathcal C^{\infty}$ »). Les valeurs propres $\lambda_1,\dots,\lambda_n$ étant deux à deux distinctes, la famille $(e_{\lambda_1},\dots,e_{\lambda_n})$ est libre dans $\mathcal C^{\infty}(\R,\K)$ (corollaire~\ref{e:R94}).
+
+Ainsi, la famille $(e_{\lambda})_{\lambda\in\K}$ est libre. À retenir : identifier une famille de vecteurs comme une famille de vecteurs propres peut s'avérer efficace pour justifier la liberté de la famille.
+
+% [R98]
+\exemple{Liberté des suites géométriques}{R98}
+Soient $\lambda_1,\dots,\lambda_p$ des scalaires deux à deux distincts. En reprenant l'exemple « Décalage des suites et suites géométriques », chaque suite $(\lambda_i^n)_{n\in\N}$ est un vecteur propre du décalage $T$ associé à la valeur propre $\lambda_i$. Ainsi la famille de suites géométriques
+\[
+\bigl((\lambda_1^n)_{n\in\N},\dots,(\lambda_p^n)_{n\in\N}\bigr)
+\]
+est libre dans $\K^{\N}$ (corollaire~\ref{e:R94}). La famille $\bigl((\lambda^n)_{n\in\N}\bigr)_{\lambda\in\K}$ est donc libre.

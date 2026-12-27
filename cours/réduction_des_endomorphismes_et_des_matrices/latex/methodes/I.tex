@@ -1,0 +1,22 @@
+\partieannexe{I}{Sous-espaces stables, matrices semblables et but de la réduction}
+
+% [R6]
+\begin{methode}{Reconnaître matriciellement la stabilité}{R6}
+\seraccrocheA{I.A.1}
+\Pour{reconnaître matriciellement la stabilité d'un sous-espace vectoriel par un endomorphisme}
+
+Soient $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ de dimension $r$. Il s'agit de trouver une base de $E$ adaptée à $F$ relativement à laquelle la matrice de l'endomorphisme $u$ est « triangulaire supérieure par blocs » :
+\[\left(\begin{array}{c|c}A&B\\\hline 0_{n-r,r}&D\end{array}\right).\]
+\end{methode}
+
+% [R8]
+\begin{methode}{Montrer qu'un sous-espace est stable}{R8}
+\seraccrocheA{I.A.2}
+\Pour{montrer qu'un sous-espace vectoriel $F$ de $E$ est stable par un endomorphisme $u$ de $E$}
+
+\begin{itemize}
+\item On peut montrer que l'image par $u$ d'un vecteur quelconque de $F$ est aussi un vecteur de $F$.
+\item On peut aussi tenter d'identifier une situation classique : $\operatorname{Ker}u$ et $\operatorname{Im}u$ sont stables par $v$ lorsque $u$ et $v$ commutent (théorème~\ref{e:R9}) ; un sous-espace propre de $u$ est stable par $u$ ; etc.
+\item Dans le cas où $E$ est de dimension finie, on peut utiliser une caractérisation matricielle de la stabilité de $F$ par $u$.
+\end{itemize}
+\end{methode}

@@ -1,0 +1,114 @@
+\partieannexe{I}{Sous-espaces stables, matrices semblables et but de la réduction}
+
+% [R2]
+\preuve{Propriété~\ref{e:R2}}{R2}
+On a les équivalences
+\[\begin{aligned}
+A=0 \text{ et } B=0 &\iff \forall j\in\intn{1}{p},\ u(e_j)=0_F\\
+&\iff \forall j\in\intn{1}{p},\ e_j\in\operatorname{Ker}u\\
+&\iff F\subset\operatorname{Ker}u.
+\end{aligned}\]
+\finpreuve
+
+% [R3]
+\preuve{Propriété~\ref{e:R3}}{R3}
+On a les équivalences
+\[\begin{aligned}
+B=0 \text{ et } D=0 &\iff \forall j\in\intn{1}{p+q},\ u(e_j)\in F\\
+&\iff \operatorname{Im}u\subset F.
+\end{aligned}\]
+\finpreuve
+
+% [R4]
+\preuve{Propriété~\ref{e:R4}}{R4}
+On a les équivalences
+\[\begin{aligned}
+B=0 &\iff \forall j\in\intn{1}{p},\ u(e_j)\in F\\
+&\iff \forall x\in F,\ u(x)\in F\\
+&\iff F \text{ est stable par } u.
+\end{aligned}\]
+Dans ces conditions, $u_F$ est un endomorphisme de $F$ et $A=\operatorname{Mat}_{(e_1,\ldots,e_p)}(u_F)$.
+\finpreuve
+
+% [R9]
+\preuve{Théorème~\ref{e:R9}}{R9}
+On suppose que $u$ et $v$ commutent.
+
+Soit $y\in\operatorname{Im}v$. Il existe $x\in E$ tel que $v(x)=y$. Il vient
+\[u(y)=u(v(x))=v(u(x))\in\operatorname{Im}v.\]
+Ainsi $u(\operatorname{Im}v)\subset\operatorname{Im}v$.
+
+Soit $x\in\operatorname{Ker}v$. Alors $v(x)=0_E$. Il vient
+\[v(u(x))=u(v(x))=u(0_E)=0_E,\]
+donc $u(x)\in\operatorname{Ker}v$. Ainsi $u(\operatorname{Ker}v)\subset\operatorname{Ker}v$.
+\finpreuve
+
+% [R10]
+\preuve{Propriété~\ref{e:R10}}{R10}
+Soit $x\in E$ et posons $F=\operatorname{Vect}\bigl(u^i(x)\bigr)_{i\in\N}$. Pour tout $i\in\N$, $u\bigl(u^i(x)\bigr)=u^{i+1}(x)\in F$. Tout $y\in F$ est une combinaison linéaire finie $y=\sum_{i=0}^{N}\alpha_iu^i(x)$, donc, par linéarité, $u(y)=\sum_{i=0}^{N}\alpha_iu^{i+1}(x)\in F$. Ainsi $F$ est stable par $u$. \etapeajoutee
+\finpreuve
+
+% [R16]
+\preuve{Proposition~\ref{e:R16}}{R16}
+Supposons $E_1,\ldots,E_r$ en somme directe et soit $x\in E_1+\cdots+E_r$. L'existence d'une décomposition vient de la définition de la somme. Pour l'unicité, supposons que $x=x_1+\cdots+x_r=y_1+\cdots+y_r$ avec $x_i,y_i\in E_i$ pour tout $i\in\intn{1}{r}$. Alors $(x_1-y_1)+\cdots+(x_r-y_r)=0$ avec $x_i-y_i\in E_i$, donc, la somme étant directe, $x_i=y_i$ pour tout $i\in\intn{1}{r}$.
+
+Réciproquement, supposons la décomposition unique et soit $(x_1,\ldots,x_r)\in E_1\times\cdots\times E_r$ tel que $x_1+\cdots+x_r=0$. Comme $0=0+\cdots+0$ est aussi une décomposition du vecteur nul, l'unicité donne $x_i=0$ pour tout $i\in\intn{1}{r}$. La somme est donc directe.
+
+Enfin, $E=E_1\oplus\cdots\oplus E_r$ signifie que $E=E_1+\cdots+E_r$ (existence d'une décomposition pour tout $x\in E$) et que la somme est directe (unicité). \etapeajoutee
+\finpreuve
+
+% [R17]
+\preuve{Propriété~\ref{e:R17}}{R17}
+Pour tout $i\in\intn{1}{r}$, notons $d_i=\dim E_i$ et $\mathcal{B}_i=(e_{i,1},\ldots,e_{i,d_i})$.
+
+Supposons $E=E_1\oplus\cdots\oplus E_r$. Soit $x\in E$ : il s'écrit $x=x_1+\cdots+x_r$ avec $x_i\in E_i$, et chaque $x_i$ est combinaison linéaire de $\mathcal{B}_i$. Donc $\mathcal{B}$ est génératrice de $E$. Soient des scalaires $\alpha_{i,j}$ tels que $\sum_{i=1}^{r}\sum_{j=1}^{d_i}\alpha_{i,j}e_{i,j}=0$. Posons $x_i=\sum_{j=1}^{d_i}\alpha_{i,j}e_{i,j}\in E_i$. Alors $x_1+\cdots+x_r=0$, donc chaque $x_i$ est nul car la somme est directe. La famille $\mathcal{B}_i$ étant libre, $\alpha_{i,j}=0$ pour tout $j\in\intn{1}{d_i}$. Donc $\mathcal{B}$ est libre : c'est une base de $E$.
+
+Réciproquement, supposons que $\mathcal{B}$ est une base de $E$. Tout $x\in E$ est combinaison linéaire de $\mathcal{B}$, donc appartient à $E_1+\cdots+E_r$. Soient $x_i\in E_i$ tels que $x_1+\cdots+x_r=0$. Écrivons $x_i=\sum_{j=1}^{d_i}\alpha_{i,j}e_{i,j}$. Alors $\sum_{i=1}^{r}\sum_{j=1}^{d_i}\alpha_{i,j}e_{i,j}=0$ ; la famille $\mathcal{B}$ étant libre, tous les $\alpha_{i,j}$ sont nuls, donc tous les $x_i$ aussi. Ainsi $E=E_1\oplus\cdots\oplus E_r$. \etapeajoutee
+\finpreuve
+
+% [R20]
+\preuve{Proposition~\ref{e:R20}}{R20}
+Soient $E$ un $\K$-espace vectoriel de dimension $n$, $u\in\mathcal{L}(E)$, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$, $A=\operatorname{Mat}_{\mathcal{B}}(u)$ et $B=\operatorname{Mat}_{\mathcal{B}'}(u)$. Si $P$ est la matrice de passage de $\mathcal{B}$ à $\mathcal{B}'$, la formule de changement de base donne $B=P^{-1}AP$ : les matrices $A$ et $B$ sont semblables.
+
+Réciproquement, soient $A,B\in\mathcal{M}_n(\K)$ et $P\in\mathrm{GL}_n(\K)$ telles que $B=P^{-1}AP$. Soit $u$ l'endomorphisme de $\K^n$ canoniquement associé à $A$ et $\mathcal{B}$ la base canonique : $A=\operatorname{Mat}_{\mathcal{B}}(u)$. Comme $P$ est inversible, ses colonnes forment une base $\mathcal{B}'$ de $\K^n$, et la matrice de passage de $\mathcal{B}$ à $\mathcal{B}'$ est $P$. La formule de changement de base donne $\operatorname{Mat}_{\mathcal{B}'}(u)=P^{-1}AP=B$. \etapeajoutee
+\finpreuve
+
+% [R21]
+\preuve{Propriété~\ref{e:R21}}{R21}
+Soient $A,B,C\in\mathcal{M}_n(\K)$.
+
+Réflexivité : $I_n\in\mathrm{GL}_n(\K)$ et $A=I_n^{-1}AI_n$.
+
+Symétrie : si $B=P^{-1}AP$ avec $P\in\mathrm{GL}_n(\K)$, alors $A=PBP^{-1}=(P^{-1})^{-1}BP^{-1}$ avec $P^{-1}\in\mathrm{GL}_n(\K)$.
+
+Transitivité : si $B=P^{-1}AP$ et $C=Q^{-1}BQ$ avec $P,Q\in\mathrm{GL}_n(\K)$, alors $C=Q^{-1}P^{-1}APQ=(PQ)^{-1}A(PQ)$ avec $PQ\in\mathrm{GL}_n(\K)$. \etapeajoutee
+\finpreuve
+
+% [R22]
+\preuve{Propriété~\ref{e:R22}}{R22}
+Pour tout $\lambda\in\K$ et tout $P\in\mathrm{GL}_n(\K)$,
+\[P(\lambda I_n)P^{-1}=\lambda I_n.\]
+Donc la seule matrice semblable à la matrice d'homothétie $\lambda I_n$ est elle-même.
+\finpreuve
+
+% [R23]
+\preuve{Proposition~\ref{e:R23}}{R23}
+Notons $\varphi : M\mapsto P^{-1}MP$, application de $\mathcal{M}_n(\K)$ dans lui-même. Pour tous $M,N\in\mathcal{M}_n(\K)$ et tous $\alpha,\beta\in\K$ :
+\[\varphi(\alpha M+\beta N)=\alpha P^{-1}MP+\beta P^{-1}NP=\alpha\varphi(M)+\beta\varphi(N),\]
+\[\varphi(MN)=P^{-1}MPP^{-1}NP=\varphi(M)\varphi(N),\qquad\varphi(I_n)=I_n.\]
+Enfin, l'application $\psi : M\mapsto PMP^{-1}$ vérifie $\psi\circ\varphi=\varphi\circ\psi=\operatorname{id}_{\mathcal{M}_n(\K)}$ : $\varphi$ est bijective. \etapeajoutee
+\finpreuve
+
+% [R26]
+\preuve{Définition~\ref{e:R26}}{R26}
+Il suffit de justifier la définition. Pour toutes bases $\mathcal{B}$ et $\mathcal{B}'$ de $E$, les matrices $\operatorname{Mat}_{\mathcal{B}}(u)$ et $\operatorname{Mat}_{\mathcal{B}'}(u)$ sont semblables, donc elles ont même trace.
+
+En effet, si $B=P^{-1}AP$ avec $P$ inversible, l'égalité $\operatorname{tr}(MN)=\operatorname{tr}(NM)$ (propriété~\ref{e:R27}) donne $\operatorname{tr}(B)=\operatorname{tr}\bigl((P^{-1}A)P\bigr)=\operatorname{tr}\bigl(P(P^{-1}A)\bigr)=\operatorname{tr}(A)$. \etapeajoutee
+\finpreuve
+
+% [R27]
+\preuve{Propriété~\ref{e:R27}}{R27}
+Soient $A=(a_{i,j})$ et $B=(b_{i,j})$ dans $\mathcal{M}_n(\K)$. Alors
+\[\operatorname{tr}(AB)=\sum_{i=1}^{n}\sum_{k=1}^{n}a_{i,k}b_{k,i}=\sum_{k=1}^{n}\sum_{i=1}^{n}b_{k,i}a_{i,k}=\operatorname{tr}(BA).\]
+Pour $u,v\in\mathcal{L}(E)$ et $\mathcal{B}$ une base de $E$, en prenant $A=\operatorname{Mat}_{\mathcal{B}}(u)$ et $B=\operatorname{Mat}_{\mathcal{B}}(v)$, on obtient $\operatorname{tr}(uv)=\operatorname{tr}(vu)$. \etapeajoutee
+\finpreuve

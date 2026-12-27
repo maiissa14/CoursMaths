@@ -1,0 +1,42 @@
+\partieannexe{I}{Sous-espaces stables, matrices semblables et but de la réduction}
+
+% [R5]
+\exemple{Matrices par blocs d'un projecteur et d'une symétrie}{R5}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle, $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$ et $\mathcal{B}$ une base de $E$ adaptée à la décomposition $E=F\oplus G$. Dans cet exemple, on note $m=\dim F$ et $q=\dim G$. Notons $p$ la projection sur $F$ parallèlement à $G$ et $s$ la symétrie par rapport à $F$ parallèlement à $G$. Alors
+\[\operatorname{Mat}_{\mathcal{B}}(p)=\begin{pmatrix}I_m&\\&0_q\end{pmatrix}\qquad\text{et}\qquad\operatorname{Mat}_{\mathcal{B}}(s)=\begin{pmatrix}I_m&\\&-I_q\end{pmatrix}.\]
+
+En effet, $F$ et $G$ sont stables par $p$ et $s$, et plus précisément : $p_F=\operatorname{id}_F$, $p_G=0_{\mathcal{L}(G)}$, $s_F=\operatorname{id}_F$ et $s_G=-\operatorname{id}_G$. Le résultat en découle.
+
+% [R7]
+\exemple{Un plan stable d'un endomorphisme de \texorpdfstring{$\R^4$}{R4}}{R7}
+Trouver un plan vectoriel stable par l'endomorphisme $u$ de $\R^4$ canoniquement associé à la matrice
+\[M=\begin{pmatrix}1&0&2&0\\2&1&0&-1\\-1&0&1&0\\1&1&1&1\end{pmatrix}.\]
+
+Soit $(e_1,e_2,e_3,e_4)$ la base canonique de $\R^4$. La matrice de $u$ relativement à la base $(e_2,e_4,e_1,e_3)$ est
+\[\begin{pmatrix}1&-1&2&0\\1&1&1&1\\0&0&1&2\\0&0&-1&1\end{pmatrix}.\]
+Cette matrice est triangulaire supérieure par blocs, donc le plan vectoriel $\operatorname{Vect}(e_2,e_4)$ est stable par $u$.
+
+% [R15]
+\exemple{Droites engendrées par une famille libre ou une base}{R15}
+\begin{itemize}
+\item Si $(x_1,\ldots,x_r)$ est une famille libre de $E$, alors les droites $\K x_1,\ldots,\K x_r$ sont en somme directe.
+\item Si $(x_1,\ldots,x_n)$ est une base de $E$, alors les droites $\K x_1,\ldots,\K x_n$ sont en somme directe dans $E$ : $E=\K x_1\oplus\cdots\oplus\K x_n$.
+\end{itemize}
+
+% [R24]
+\exemple{Matrices semblables par choix d'une autre base}{R24}
+Montrer que la matrice $\begin{pmatrix}0&1&1\\0&0&0\\0&0&1\end{pmatrix}$ est semblable à $\begin{pmatrix}1&0&0\\1&0&1\\0&0&0\end{pmatrix}$ et à $\begin{pmatrix}0&4&2\\0&0&0\\0&0&1\end{pmatrix}$.
+
+Notons $(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $u$ l'endomorphisme de $\R^3$ canoniquement associé à la matrice $\begin{pmatrix}0&1&1\\0&0&0\\0&0&1\end{pmatrix}$. Comme $u(e_1)=(0,0,0)$, $u(e_2)=e_1$ et $u(e_3)=e_1+e_3$, la matrice de $u$ dans la base $(e_3,e_1,e_2)$ est $\begin{pmatrix}1&0&0\\1&0&1\\0&0&0\end{pmatrix}$, donc
+\[\begin{pmatrix}0&1&1\\0&0&0\\0&0&1\end{pmatrix}\quad\text{et}\quad\begin{pmatrix}1&0&0\\1&0&1\\0&0&0\end{pmatrix}\quad\text{sont semblables.}\]
+De la même manière, $u(e_1)=(0,0,0)$, $u(4e_2)=4e_1$ et $u(2e_3)=2e_1+2e_3$, donc la matrice de $u$ dans la base $(e_1,4e_2,2e_3)$ est $\begin{pmatrix}0&4&2\\0&0&0\\0&0&1\end{pmatrix}$, donc les matrices
+\[\begin{pmatrix}0&1&1\\0&0&0\\0&0&1\end{pmatrix}\quad\text{et}\quad\begin{pmatrix}0&4&2\\0&0&0\\0&0&1\end{pmatrix}\quad\text{sont semblables.}\]
+
+% [R28]
+\exemple{Trace d'un projecteur}{R28}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $p$ un projecteur de $E$. Alors $\operatorname{tr}(p)=\operatorname{rg}(p)$.
+
+Donnons-nous une base $\mathcal{B}$ de $E$ adaptée à la décomposition $E=\operatorname{Im}p\oplus\operatorname{Ker}p$ et posons $n=\dim E$ et $r=\operatorname{rg}(p)$. Alors
+\[\operatorname{Mat}_{\mathcal{B}}(p)=\begin{pmatrix}I_r&\\&0_{n-r}\end{pmatrix}.\]
+A fortiori,
+\[\operatorname{tr}(p)=\operatorname{tr}\bigl(\operatorname{Mat}_{\mathcal{B}}(p)\bigr)=\operatorname{tr}\begin{pmatrix}I_r&\\&0_{n-r}\end{pmatrix}=r=\operatorname{rg}(p).\]

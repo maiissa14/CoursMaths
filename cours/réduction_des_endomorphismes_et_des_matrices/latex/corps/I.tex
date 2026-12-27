@@ -1,0 +1,249 @@
+\section{Sous-espaces stables, matrices semblables et but de la réduction}
+
+Cette partie met en place les outils de la réduction : sous-espaces stables, sommes directes, matrices semblables et trace, puis le but poursuivi.
+
+\subsection{Sous-espaces stables}
+
+\subsubsection{Lecture par blocs dans une base adaptée}
+
+% [R1]
+\begin{encadre}{Remarque}
+Soient $E$ un $\K$-espace vectoriel, $F$ et $G$ deux sous-espaces vectoriels supplémentaires de $E$, de dimensions respectives $p$ et $q$, et $\mathcal{B}=(e_1,\ldots,e_{p+q})$ une base de $E$ adaptée à la décomposition $E=F\oplus G$ : cela signifie que $(e_1,\ldots,e_p)$ est une base de $F$ et que $(e_{p+1},\ldots,e_{p+q})$ est une base de $G$.
+
+Soit $u\in\mathcal{L}(E)$. La matrice de $u$ dans $\mathcal{B}$ s'écrit
+\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}A&C\\B&D\end{pmatrix},\]
+avec $A\in\mathcal{M}_p(\K)$, $B\in\mathcal{M}_{q,p}(\K)$, $C\in\mathcal{M}_{p,q}(\K)$ et $D\in\mathcal{M}_q(\K)$.
+\end{encadre}
+
+% [R2]
+\begin{propriete}{Blocs nuls et noyau}{R2}
+On garde les notations précédentes. Alors $A=0$ et $B=0$ si et seulement si $F\subset\operatorname{Ker}u$.
+\end{propriete}
+\principe{On traduit la nullité des $p$ premières colonnes sur les vecteurs $e_1,\ldots,e_p$. On les situe dans $\operatorname{Ker}u$. On conclut pour $F$, engendré par ces vecteurs.}
+\renvoipreuve{R2}
+
+% [R3]
+\begin{propriete}{Blocs nuls et image}{R3}
+On garde les notations précédentes. Alors $B=0$ et $D=0$ si et seulement si $\operatorname{Im}u\subset F$.
+\end{propriete}
+\principe{On traduit la nullité des $q$ dernières lignes : tous les $u(e_j)$ sont dans $F$. On conclut pour $\operatorname{Im}u$.}
+\renvoipreuve{R3}
+
+% [R4]
+\begin{propriete}{Sous-espace stable, endomorphisme induit et bloc nul}{R4}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$. On dit que $F$ est \textbf{stable par} $u$ lorsque, pour tout $x\in F$, $u(x)\in F$. Dans ce cas, l'application $u_F : F\to F$, $x\mapsto u(x)$, est un endomorphisme de $F$, appelé \textbf{endomorphisme induit} par $u$ sur $F$. \etapeajoutee
+
+On garde les notations de la lecture par blocs. Alors $B=0$ si et seulement si $F$ est stable par $u$. Dans ces conditions, $u_F$ est un endomorphisme de $F$ et $A=\operatorname{Mat}_{(e_1,\ldots,e_p)}(u_F)$.
+\end{propriete}
+\principe{On traduit $B=0$ sur les vecteurs $e_1,\ldots,e_p$ : leurs images sont dans $F$. On passe à tous les vecteurs de $F$. On lit alors le bloc $A$.}
+\renvoipreuve{R4}
+
+% [R5]
+\renvoiexemple{R5}{Matrices par blocs d'un projecteur et d'une symétrie}
+
+% [R6]
+\renvoimethode{R6}{Reconnaître matriciellement la stabilité}
+
+% [R7]
+\renvoiexemple{R7}{Un plan stable d'un endomorphisme de \texorpdfstring{$\R^4$}{R4}}
+
+\subsubsection{Obtenir des sous-espaces stables}
+
+% [R8]
+\renvoimethode{R8}{Montrer qu'un sous-espace est stable}
+
+% [R9]
+\begin{thm}{Endomorphismes qui commutent}{R9}
+Soient $E$ un $\K$-espace vectoriel et $u,v\in\mathcal{L}(E)$. Si $u$ et $v$ commutent, alors $\operatorname{Im}v$ et $\operatorname{Ker}v$ sont stables par $u$.
+\end{thm}
+\principe{Pour l'image : on écrit $y=v(x)$ et on fait passer $u$ sous $v$. Pour le noyau : on calcule $v(u(x))$ en échangeant $u$ et $v$.}
+\renvoipreuve{R9}
+
+% [R10]
+\begin{propriete}{Sous-espace engendré par les itérés d'un vecteur}{R10}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal{L}(E)$. Pour tout $x\in E$, $\operatorname{Vect}\bigl(u^i(x)\bigr)_{i\in\N}$ est stable par $u$.
+\end{propriete}
+\principe{L'image par $u$ d'un générateur est un générateur. On conclut par linéarité.}
+\renvoipreuve{R10}
+
+% [R11]
+\begin{encadre}{Remarque}
+À quoi servent les sous-espaces stables ? Si un sous-espace vectoriel $F$ de $E$ est stable par $u$, alors $u_F$ est encore un endomorphisme, mais de $F$. De nombreux résultats d'algèbre linéaire sont ainsi démontrés par récurrence sur la dimension.
+\end{encadre}
+
+% [R12]
+\begin{encadre}{Remarque}
+Dans un espace euclidien, on pourra penser au résultat suivant : si le sous-espace $F$ est stable par l'endomorphisme $u$ et si $u$ est symétrique (cas hors programme PTSI et PT) ou orthogonal, alors $F^{\perp}$ est stable par $u$. Voir le cours sur les espaces euclidiens.
+\end{encadre}
+
+\subsection{Sommes directes}
+
+\subsubsection{Somme et somme directe de plusieurs sous-espaces}
+
+% [R13]
+\begin{defn}{Somme et somme directe de deux sous-espaces}{R13}
+Soient $E_1,E_2$ deux sous-espaces vectoriels d'un espace vectoriel $E$.
+\begin{itemize}
+\item La \textbf{somme} de $E_1$ et de $E_2$ est
+\[E_1+E_2=\{x_1+x_2\mid x_1\in E_1 \text{ et } x_2\in E_2\}.\]
+\item On dit que $E_1$ et $E_2$ sont \textbf{en somme directe} lorsque $E_1\cap E_2=\{0\}$.
+\item On dit que $E_1$ et $E_2$ sont \textbf{en somme directe dans} $E$ lorsque $E_1+E_2=E$ et $E_1\cap E_2=\{0\}$. On note alors $E=E_1\oplus E_2$.
+\end{itemize}
+\end{defn}
+
+% [R14]
+\begin{defn}{Somme et somme directe de plusieurs sous-espaces}{R14}
+Soient $E_1,E_2,\ldots,E_r$ des sous-espaces vectoriels d'un espace vectoriel $E$.
+\begin{itemize}
+\item La \textbf{somme} de $E_1,E_2,\ldots,E_r$ est
+\[E_1+E_2+\cdots+E_r=\{x_1+x_2+\cdots+x_r\mid x_1\in E_1,\ x_2\in E_2,\ \ldots,\ x_r\in E_r\}.\]
+\item On dit que $E_1,E_2,\ldots,E_r$ sont \textbf{en somme directe} lorsque
+\[\forall x_1\in E_1,\ \ldots,\ \forall x_r\in E_r,\quad x_1+\cdots+x_r=0\implies x_1=0,\ \ldots,\ x_r=0.\]
+\item On dit que $E_1,E_2,\ldots,E_r$ sont \textbf{en somme directe dans} $E$ lorsqu'ils sont en somme directe et que $E_1+E_2+\cdots+E_r=E$. On note alors $E=E_1\oplus E_2\oplus\cdots\oplus E_r$.
+\end{itemize}
+\end{defn}
+
+% [R15]
+\renvoiexemple{R15}{Droites engendrées par une famille libre ou une base}
+
+\subsubsection{Caractérisations d'une somme directe}
+
+La notion de somme directe généralise celle de base.
+
+% [R16]
+\begin{prop}{Somme directe et unicité de la décomposition (hors programme PTSI et PT au-delà de trois sous-espaces)}{R16}
+Soient $E_1,\ldots,E_r$ des sous-espaces vectoriels d'un espace vectoriel $E$. Les sous-espaces $E_1,\ldots,E_r$ sont en somme directe si et seulement si, pour tout $x\in E_1+\cdots+E_r$, il existe un unique $(x_1,\ldots,x_r)\in E_1\times\cdots\times E_r$ tel que
+\[x=x_1+x_2+\cdots+x_r.\]
+En particulier, $E=E_1\oplus\cdots\oplus E_r$ si et seulement si, pour tout $x\in E$, il existe un unique $(x_1,\ldots,x_r)\in E_1\times\cdots\times E_r$ tel que $x=x_1+x_2+\cdots+x_r$.
+\end{prop}
+\principe{Pour l'unicité, on fait la différence de deux décompositions. Pour la réciproque, on applique l'unicité à la décomposition du vecteur nul.}
+\renvoipreuve{R16}
+
+% [R17]
+\begin{propriete}{Base adaptée à une somme directe}{R17}
+Soient $E_1,\ldots,E_r$ des sous-espaces vectoriels de dimension finie d'un espace vectoriel $E$ et, pour tout $i\in\intn{1}{r}$, $\mathcal{B}_i$ une base de $E_i$. Alors $E=E_1\oplus\cdots\oplus E_r$ si et seulement si la concaténation $\mathcal{B}=\mathcal{B}_1\cup\cdots\cup\mathcal{B}_r$ est une base de $E$.
+\end{propriete}
+\principe{Dans un sens, on montre que $\mathcal{B}$ est génératrice puis libre. Dans l'autre, on regroupe les coordonnées dans $\mathcal{B}$ par sous-espace.}
+\renvoipreuve{R17}
+
+% [R18]
+\begin{prop}{Somme directe et dimensions (caractérisation hors programme PTSI et PT au-delà de trois sous-espaces)}{R18}
+Soient $E_1,\ldots,E_r$ des sous-espaces vectoriels de dimension finie d'un espace vectoriel $E$. Les sous-espaces $E_1,\ldots,E_r$ sont en somme directe si et seulement si
+\[\dim(E_1+\cdots+E_r)=\dim E_1+\cdots+\dim E_r.\]
+En particulier, si $E=E_1+\cdots+E_r$, alors $E_1,\ldots,E_r$ sont en somme directe dans $E$ si et seulement si
+\[\dim E=\dim E_1+\cdots+\dim E_r.\]
+\end{prop}
+
+\subsection{Matrices semblables et trace}
+
+\subsubsection{Matrices semblables}
+
+% [R19]
+\begin{defn}{Matrices semblables}{R19}
+Deux matrices $A$ et $B$ de $\mathcal{M}_n(\K)$ sont dites \textbf{semblables} lorsqu'il existe une matrice $P\in\mathrm{GL}_n(\K)$ telle que $B=P^{-1}AP$.
+\end{defn}
+
+% [R20]
+\begin{prop}{Matrices semblables et même endomorphisme}{R20}
+Deux matrices de $\mathcal{M}_n(\K)$ sont semblables si et seulement si elles représentent un même endomorphisme d'un $\K$-espace vectoriel de dimension $n$ relativement à deux bases de cet espace.
+\end{prop}
+\principe{Dans un sens, on applique la formule de changement de base. Dans l'autre, on prend l'endomorphisme canoniquement associé à $A$ et la base formée des colonnes de $P$.}
+\renvoipreuve{R20}
+
+% [R21]
+\begin{propriete}{La similitude est une relation d'équivalence}{R21}
+La relation « est semblable à » est une relation d'équivalence sur $\mathcal{M}_n(\K)$ :
+\begin{enumerate}
+\item toute matrice est semblable à elle-même ;
+\item si $A$ et $B$ sont semblables, alors $B$ et $A$ sont semblables ;
+\item si $A$ et $B$ sont semblables et si $B$ et $C$ sont semblables, alors $A$ et $C$ sont semblables.
+\end{enumerate}
+\end{propriete}
+\principe{On exhibe à chaque fois une matrice inversible : $I_n$, puis $P^{-1}$, puis le produit $PQ$.}
+\renvoipreuve{R21}
+
+% [R22]
+\begin{propriete}{Matrice semblable à une matrice d'homothétie}{R22}
+Pour tout $\lambda\in\K$, la seule matrice semblable à $\lambda I_n$ est $\lambda I_n$.
+\end{propriete}
+\principe{On calcule $P(\lambda I_n)P^{-1}$ pour $P$ inversible.}
+\renvoipreuve{R22}
+
+% [R23]
+\begin{prop}{Conjugaison par une matrice inversible}{R23}
+Soit $P\in\mathrm{GL}_n(\K)$ fixée. L'application $M\mapsto P^{-1}MP$ est un automorphisme de la $\K$-algèbre $\mathcal{M}_n(\K)$.
+\end{prop}
+\principe{On vérifie la linéarité, puis la compatibilité avec le produit et l'unité. On exhibe enfin l'application réciproque.}
+\renvoipreuve{R23}
+
+% [R24]
+\renvoiexemple{R24}{Matrices semblables par choix d'une autre base}
+
+\subsubsection{Trace}
+
+% [R25]
+\begin{defn}{Trace d'une matrice}{R25}
+Soit $A=(a_{i,j})\in\mathcal{M}_n(\K)$. La \textbf{trace} de $A$, notée $\operatorname{tr}(A)$, est la somme de ses coefficients diagonaux :
+\[\operatorname{tr}(A)=\sum_{i=1}^{n}a_{i,i}.\]
+\end{defn}
+
+% [R26]
+\begin{defn}{Trace d'un endomorphisme en dimension finie}{R26}
+Soient $E$ un $\K$-espace vectoriel de dimension finie non nulle et $u\in\mathcal{L}(E)$. La trace de la matrice $\operatorname{Mat}_{\mathcal{B}}(u)$ ne dépend pas du choix de la base $\mathcal{B}$ de $E$. On l'appelle \textbf{trace} de $u$, notée $\operatorname{tr}(u)$.
+\end{defn}
+\principe{Les matrices de $u$ dans deux bases sont semblables. Deux matrices semblables ont même trace.}
+\renvoipreuve{R26}
+
+% [R27]
+\begin{propriete}{Propriétés de la trace}{R27}
+Soit $E$ un $\K$-espace vectoriel de dimension finie non nulle.
+\begin{itemize}
+\item Linéarité : pour tous $u,v\in\mathcal{L}(E)$ et tous $\lambda,\mu\in\K$, $\operatorname{tr}(\lambda u+\mu v)=\lambda\operatorname{tr}(u)+\mu\operatorname{tr}(v)$.
+\item Effet sur une composée : pour tous $u,v\in\mathcal{L}(E)$ et tout $g\in\mathrm{GL}(E)$, $\operatorname{tr}(uv)=\operatorname{tr}(vu)$ et $\operatorname{tr}(gug^{-1})=\operatorname{tr}(u)$.
+\end{itemize}
+\end{propriete}
+\principe{On écrit la trace d'un produit de matrices comme une somme double. On échange les deux sommes. On passe aux endomorphismes par leurs matrices.}
+\renvoipreuve{R27}
+
+% [R28]
+\renvoiexemple{R28}{Trace d'un projecteur}
+
+\subsection{But de la réduction}
+
+\subsubsection{Chercher une base où la matrice est simple}
+
+% [R29]
+\begin{encadre}{Vocabulaire}
+En dimension finie, on peut calculer la matrice d'un endomorphisme dans n'importe quelle base, mais le résultat est plus éclairant dans certaines bases bien choisies. La réponse à cette question relève de la branche de l'algèbre linéaire appelée \textbf{réduction des endomorphismes}.
+
+\textbf{Réduire un endomorphisme} $u$, c'est trouver une base dans laquelle sa matrice est simple et facile à interpréter géométriquement : diagonale, triangulaire, pleine de zéros\ldots{} On peut aussi \textbf{réduire une matrice carrée}, c'est-à-dire réduire l'endomorphisme qui lui est canoniquement associé : cela revient à chercher une matrice diagonale ou triangulaire qui lui est semblable.
+
+On étudie des endomorphismes d'un espace vectoriel $E$ et c'est en particulier lorsque $E$ est de dimension finie que l'on cherche, si c'est possible, une telle base.
+\end{encadre}
+
+% [R29]
+\begin{encadre}{Remarque}
+On cherche la représentation matricielle la plus simple possible pour répondre à des objectifs aussi variés que le calcul des puissances successives, la résolution de systèmes différentiels linéaires, la résolution d'équations matricielles, la recherche du commutant\ldots{}
+
+Réduire $u$ revient au fond à identifier, au sein de la classe de similitude de $\mathcal{M}_n(\K)$ formée des matrices représentatives de $u$, le ou les représentants les plus adaptés à ces objectifs. Pour y parvenir, il faut « casser » l'espace $E$ en somme directe de sous-espaces stables par $u$ : dans une base adaptée, la matrice obtenue est diagonale par blocs. Il faut donc comprendre comment déterminer de tels sous-espaces et, s'ils existent, sous quelles conditions obtenir des blocs triangulaires, voire diagonaux.
+\end{encadre}
+
+% [R30]
+\begin{encadre}{Remarque}
+La forme diagonale étant de loin la plus avantageuse, supposons qu'il existe une base $\mathcal{B}=(e_1,\ldots,e_n)$ qui diagonalise $u$, c'est-à-dire pour laquelle
+\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&&\\&\ddots&\\&&\lambda_n\end{pmatrix}\qquad\text{où } \lambda_1,\ldots,\lambda_n\in\K.\]
+Nécessairement, $u(e_i)=\lambda_i e_i$ pour tout $i\in\intn{1}{n}$, c'est-à-dire $e_i\in\operatorname{Ker}(u-\lambda_i\operatorname{id}_E)$. De plus, puisque $\mathcal{B}$ est une base, les vecteurs $e_i$ ne sont pas nuls : les applications $u-\lambda_i\operatorname{id}_E$ ne sont pas injectives, donc pas bijectives. Ainsi $\det(u-\lambda_i\operatorname{id}_E)=0$. Si une telle base existe, les coefficients de la matrice diagonale sont donc à chercher parmi les valeurs de $\lambda$ pour lesquelles $\det(u-\lambda\operatorname{id}_E)=0$.
+
+Réciproquement, connaissant de telles valeurs $\lambda$, peut-on construire une base de diagonalisation ? Autrement dit, peut-on décomposer $E$ en somme directe de sous-espaces stables sur chacun desquels $u$ agit comme une homothétie ? La réponse est négative pour des endomorphismes ne respectant pas certains critères, comme les endomorphismes nilpotents. La diagonalisation d'un endomorphisme ou d'une matrice n'est donc pas une réduction « universelle ».
+\end{encadre}
+
+% [R31]
+\begin{encadre}{Remarque}
+Pour comprendre un endomorphisme, on peut le casser en endomorphismes plus petits par restriction à des sous-espaces stables. Qu'en est-il des droites stables ?
+
+Soient $E$ un $\K$-espace vectoriel de dimension finie $n\geqslant1$ et $u\in\mathcal{L}(E)$. Supposons que $u$ possède une droite stable $\operatorname{Vect}(e_1)$ avec $e_1\in E$ non nul. Alors $u(e_1)\in\operatorname{Vect}(e_1)$ par stabilité, donc $u(e_1)=\lambda_1e_1$ pour un certain $\lambda_1\in\K$. Complétons $(e_1)$ en une base $\mathcal{B}=(e_1,\ldots,e_n)$ de $E$. La matrice de $u$ dans $\mathcal{B}$ s'écrit alors
+\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&&&\\&\times&\cdots&\times\\&\vdots&&\vdots\\&\times&\cdots&\times\end{pmatrix}.\]
+Si la droite $\operatorname{Vect}(e_2)$ est elle aussi stable par $u$, avec $u(e_2)=\lambda_2e_2$, alors
+\[\operatorname{Mat}_{\mathcal{B}}(u)=\begin{pmatrix}\lambda_1&&&&\\&\lambda_2&&&\\&&\times&\cdots&\times\\&&\vdots&&\vdots\\&&\times&\cdots&\times\end{pmatrix}.\]
+Parfois, on peut mener ce raisonnement jusqu'au bout. Si la droite $\operatorname{Vect}(e_i)$ est stable par $u$ avec $u(e_i)=\lambda_ie_i$ pour tout $i\in\intn{1}{n}$, alors $\operatorname{Mat}_{\mathcal{B}}(u)=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ et on dit que $u$ est \textbf{diagonalisable}. Mais tous les endomorphismes ne le sont pas.
+\end{encadre}

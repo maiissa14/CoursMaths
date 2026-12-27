@@ -1,0 +1,491 @@
+\section{Éléments propres d'un endomorphisme}
+
+Dans toute cette partie, $\K$ désigne $\R$ ou $\C$, $E$ est un $\K$-espace vectoriel et $u$ est un endomorphisme de $E$ ; la dimension de $E$ est quelconque, sauf mention contraire.
+
+\subsection{Valeurs propres, vecteurs propres, sous-espaces propres}
+
+\subsubsection{Valeur propre, vecteur propre, spectre}
+
+% [R32]
+Avant les définitions, on observe deux transformations simples du plan.
+
+\renvoiexemple{R32}{Deux transformations du plan et leurs axes invariants}
+
+% [R33]
+\begin{defn}{Valeur propre d'un endomorphisme}{R33}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. On dit que $\lambda\in\K$ est une \textbf{valeur propre} de $u$ lorsqu'il existe un vecteur $x\in E$, $x\neq 0_E$, tel que $u(x)=\lambda x$.
+\end{defn}
+
+% [R34]
+\begin{defn}{Vecteur propre d'un endomorphisme}{R34}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. On dit qu'un vecteur $x\in E$ est un \textbf{vecteur propre} de $u$ lorsque $x\neq 0_E$ et qu'il existe $\lambda\in\K$ tel que $u(x)=\lambda x$. On dit alors que $x$ est un vecteur propre de $u$ associé à la valeur propre $\lambda$.
+\end{defn}
+
+% [R35]
+\begin{encadre}{Remarque}
+Un vecteur propre n'est jamais nul (sinon, tout scalaire serait valeur propre) : le vecteur nul n'est jamais un vecteur propre.
+\end{encadre}
+
+% [R36]
+\begin{defn}{Spectre d'un endomorphisme}{R36}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. On appelle \textbf{spectre} de $u$ l'ensemble des valeurs propres de $u$ dans $\K$. On le note $\operatorname{Sp}(u)$, ou $\operatorname{Sp}_{\K}(u)$ si l'on veut préciser le corps de base.
+\end{defn}
+
+% [R37]
+\begin{encadre}{Vocabulaire}
+Les valeurs propres, les vecteurs propres et les sous-espaces propres de $u$ sont appelés les \textbf{éléments propres} de $u$. L'équation $u(x)=\lambda x$ est appelée \textbf{équation aux éléments propres}.
+\end{encadre}
+
+% [R38]
+\begin{propriete}{Unicité de la valeur propre associée à un vecteur propre}{R38}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $x$ un vecteur propre de $u$. Le scalaire $\lambda\in\K$ tel que $u(x)=\lambda x$ est unique : un vecteur propre n'est associé qu'à une seule valeur propre.
+\end{propriete}
+\principe{Si $u(x)=\lambda x$ et $u(x)=\mu x$, alors $(\lambda-\mu)x=0_E$. Comme $x\neq 0_E$, on en déduit $\lambda=\mu$.}
+\renvoipreuve{R38}
+
+% [R39]
+\begin{propriete}{Multiples non nuls d'un vecteur propre}{R39}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. Si $x$ est un vecteur propre de $u$, alors, pour tout $\alpha\in\K\setminus\{0\}$, le vecteur $\alpha x$ est aussi un vecteur propre de $u$.
+\end{propriete}
+
+% [R39]
+\begin{encadre}{Erreur à éviter}
+L'affirmation « si $x$ est un vecteur propre de $u$, alors tout vecteur de $\operatorname{Vect}(x)$ est un vecteur propre de $u$ » est fausse : le vecteur nul $0_E=0\cdot x$ appartient à $\operatorname{Vect}(x)$ mais n'est pas un vecteur propre. Seuls les multiples \emph{non nuls} de $x$ sont des vecteurs propres.
+\end{encadre}
+
+% [R40]
+\begin{encadre}{Mise en garde}
+Il arrive parfois que l'on parle du spectre d'un endomorphisme $u$ en dimension infinie : il s'agit alors de l'ensemble des scalaires $\lambda$ tels que $u-\lambda\operatorname{id}_E$ soit non \emph{bijectif}, alors que les valeurs propres de $u$ sont les scalaires $\lambda$ tels que $u-\lambda\operatorname{id}_E$ soit non \emph{injectif}. Les éléments de ce spectre sont appelés les \textbf{valeurs spectrales} de $u$.
+\end{encadre}
+\renvoiexemple{R40}{Une valeur spectrale qui n'est pas une valeur propre}
+
+\subsubsection{Droites stables}
+
+% [R41]
+\begin{thm}{Vecteur propre et droite stable}{R41}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $x\in E$ avec $x\neq 0_E$. Le vecteur $x$ est un vecteur propre de $u$ si et seulement si la droite $\operatorname{Vect}(x)$ est stable par $u$.
+
+Ainsi, une droite vectorielle est stable par $u$ si et seulement si elle est engendrée par un vecteur propre de $u$.
+\end{thm}
+\principe{Si $u(x)=\lambda x$, on calcule $u(\alpha x)=\alpha\lambda x\in\operatorname{Vect}(x)$. Réciproquement, $x\in\operatorname{Vect}(x)$, donc $u(x)\in\operatorname{Vect}(x)$, c'est-à-dire que $u(x)$ est un multiple de $x$.}
+\renvoipreuve{R41}
+
+% [R42]
+\begin{prop}{Droite stable et homothétie}{R42}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. Une droite de $E$ est stable par $u$ si et seulement si la restriction de $u$ à cette droite est une homothétie.
+\end{prop}
+\principe{Sur une droite stable $\operatorname{Vect}(a)$, on écrit $u(a)=\lambda a$, puis $u(x)=\lambda x$ pour tout $x=ka$. La réciproque est immédiate.}
+\renvoipreuve{R42}
+
+\subsubsection{Sous-espaces propres}
+
+% [R43]
+\begin{defn}{Sous-espace propre}{R43}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. Pour tout $\lambda\in\K$, on pose
+\[
+E_{\lambda}(u)=\operatorname{Ker}(u-\lambda\operatorname{id}_E)=\{x\in E \mid u(x)=\lambda x\}.
+\]
+Lorsque $\lambda$ est une valeur propre de $u$, on dit que $E_{\lambda}(u)$ est le \textbf{sous-espace propre} de $u$ associé à la valeur propre $\lambda$.
+\end{defn}
+
+% [R44]
+\begin{propriete}{Sous-espace propre comme noyau}{R44}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $\lambda\in\K$. Alors
+\[
+E_{\lambda}(u)=\{x\in E \mid u(x)=\lambda x\}=\operatorname{Ker}(\lambda\operatorname{id}_E-u)=\operatorname{Ker}(u-\lambda\operatorname{id}_E).
+\]
+\end{propriete}
+\principe{On réécrit $u(x)=\lambda x$ sous la forme $u(x)-\lambda x=0_E$, ou $\lambda x-u(x)=0_E$, puis on reconnaît un noyau.}
+\renvoipreuve{R44}
+
+% [R45]
+\begin{thm}{\texorpdfstring{$E_{\lambda}(u)$}{E lambda (u)} est un sous-espace vectoriel}{R45}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $\lambda\in\K$. L'ensemble $E_{\lambda}(u)=\{x\in E\mid u(x)=\lambda x\}$ est un sous-espace vectoriel de $E$.
+\end{thm}
+\principe{$E_{\lambda}(u)$ est le noyau de l'endomorphisme $u-\lambda\operatorname{id}_E$. On peut aussi vérifier directement qu'il contient $0_E$ et qu'il est stable par combinaisons linéaires.}
+\renvoipreuve{R45}
+
+% [R47]
+\begin{encadre}{Remarque}
+Soit $\lambda$ une valeur propre de $u$. Les vecteurs propres de $u$ associés à $\lambda$ sont les vecteurs non nuls de $E_{\lambda}(u)$ : $E_{\lambda}(u)$ est formé des vecteurs propres associés à $\lambda$ et du vecteur nul $0_E$.
+\begin{itemize}
+\item L'ensemble des vecteurs propres associés à $\lambda$ n'est pas un sous-espace vectoriel de $E$, car il ne contient pas le vecteur nul.
+\item Le vecteur $0_E$ n'est pas un vecteur propre et pourtant $0_E\in E_{\lambda}(u)$.
+\item Si $E=\{0_E\}$, il n'y a aucun vecteur propre, et donc aucune valeur propre.
+\end{itemize}
+\end{encadre}
+
+% [R48]
+\begin{encadre}{Remarque}
+Si $\lambda\in\K$ n'est pas une valeur propre de $u$, alors $E_{\lambda}(u)=\{0_E\}$.
+\end{encadre}
+
+% [R49]
+\begin{propriete}{Sous-espaces propres pour \texorpdfstring{$0$}{0}, \texorpdfstring{$1$}{1} et \texorpdfstring{$-1$}{-1}}{R49}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. Alors
+\begin{itemize}
+\item $E_0(u)=\operatorname{Ker}u$ ; en particulier, si $0$ est valeur propre de $u$, le noyau de $u$ est le sous-espace propre associé à la valeur propre $0$ ;
+\item $E_1(u)=\operatorname{Ker}(u-\operatorname{id}_E)=\operatorname{Ker}(\operatorname{id}_E-u)$ est l'ensemble des points fixes (vecteurs invariants) de $u$ ;
+\item $E_{-1}(u)=\operatorname{Ker}(\operatorname{id}_E+u)$.
+\end{itemize}
+\end{propriete}
+
+% [R50]
+\begin{propriete}{Dimension d'un sous-espace propre}{R50}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal L(E)$ et $\lambda$ une valeur propre de $u$. Alors $\dim E_{\lambda}(u)\geqslant 1$.
+\end{propriete}
+\principe{Un vecteur propre associé à $\lambda$ est un vecteur non nul de $E_{\lambda}(u)$, qui n'est donc pas réduit à $\{0_E\}$.}
+\renvoipreuve{R50}
+
+\subsection{Reconnaître une valeur propre}
+
+\subsubsection{En dimension quelconque}
+
+% [R51]
+\begin{propriete}{Valeur propre et sous-espace propre non nul}{R51}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $\lambda\in\K$. Le scalaire $\lambda$ est une valeur propre de $u$ si et seulement si $E_{\lambda}(u)\neq\{0_E\}$, c'est-à-dire si et seulement si $\operatorname{Ker}(\lambda\operatorname{id}_E-u)\neq\{0_E\}$.
+\end{propriete}
+\principe{Dire que $\lambda$ est valeur propre, c'est dire qu'il existe un vecteur non nul dans $E_{\lambda}(u)$.}
+\renvoipreuve{R51}
+
+% [R52]
+\begin{propriete}{Valeur propre et non-injectivité}{R52}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $\lambda\in\K$. Le scalaire $\lambda$ est une valeur propre de $u$ si et seulement si l'endomorphisme $u-\lambda\operatorname{id}_E$ (ou $\lambda\operatorname{id}_E-u$) n'est pas injectif.
+\end{propriete}
+\principe{On a $u(x)=\lambda x$ si et seulement si $x\in\operatorname{Ker}(u-\lambda\operatorname{id}_E)$. Un endomorphisme est injectif si et seulement si son noyau est $\{0_E\}$.}
+\renvoipreuve{R52}
+
+% [R53]
+\begin{corol}{La valeur propre \texorpdfstring{$0$}{0}}{R53}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$.
+\begin{itemize}
+\item $0$ est valeur propre de $u$ si et seulement si $\operatorname{Ker}u\neq\{0_E\}$, c'est-à-dire si et seulement si $u$ n'est pas injectif.
+\item $u$ est injectif si et seulement si $0$ n'est pas valeur propre de $u$.
+\end{itemize}
+\end{corol}
+\principe{On remplace $\lambda$ par $0$ dans la propriété précédente, puis on prend la contraposée.}
+\renvoipreuve{R53}
+
+% [R54]
+\begin{propriete}{Sous-espace propre et image}{R54}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. Tout sous-espace propre de $u$ associé à une valeur propre non nulle est inclus dans $\operatorname{Im}u$.
+\end{propriete}
+\principe{Pour $\lambda\neq 0$ et $x\in E_{\lambda}(u)$, on écrit $x=u\left(\frac{x}{\lambda}\right)$.}
+\renvoipreuve{R54}
+
+% [R55]
+\begin{propriete}{Éléments propres de \texorpdfstring{$u+\mu\operatorname{id}_E$}{u + mu id}}{R55}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $(\lambda,\mu)\in\K^2$. Alors
+\[
+E_{\lambda}(u+\mu\operatorname{id}_E)=E_{\lambda-\mu}(u),
+\]
+donc $\lambda$ est valeur propre de $u+\mu\operatorname{id}_E$ si et seulement si $\lambda-\mu$ est valeur propre de $u$.
+\end{propriete}
+\principe{On a $(u+\mu\operatorname{id}_E)-\lambda\operatorname{id}_E=u-(\lambda-\mu)\operatorname{id}_E$ : les noyaux sont égaux.}
+\renvoipreuve{R55}
+
+% [R56]
+\begin{propriete}{Valeurs propres des puissances}{R56}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $\lambda$ une valeur propre de $u$. Pour tout $k\in\N$, $\lambda^k$ est une valeur propre de $u^k=\underbrace{u\circ\dots\circ u}_{k\text{ fois}}$.
+\end{propriete}
+\principe{Pour un vecteur propre $x$ associé à $\lambda$, on montre par récurrence sur $k$ que $u^k(x)=\lambda^k x$.}
+\renvoipreuve{R56}
+
+\subsubsection{En dimension finie}
+
+% [R57]
+\begin{propriete}{Valeur propre et bijectivité}{R57}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal L(E)$ et $\lambda\in\K$. Le scalaire $\lambda$ est une valeur propre de $u$ si et seulement si $u-\lambda\operatorname{id}_E$ n'est pas bijectif.
+\end{propriete}
+\principe{$\lambda$ est valeur propre si et seulement si $u-\lambda\operatorname{id}_E$ n'est pas injectif ; en dimension finie, pour un endomorphisme, injectivité et bijectivité sont équivalentes.}
+\renvoipreuve{R57}
+
+% [R58]
+\begin{corol}{La valeur propre \texorpdfstring{$0$}{0} en dimension finie}{R58}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal L(E)$. Alors $0$ est valeur propre de $u$ si et seulement si $u$ n'est pas bijectif (c'est-à-dire si et seulement si $u$ n'est pas un automorphisme de $E$).
+\end{corol}
+\principe{$0$ n'est pas valeur propre de $u$ si et seulement si $u$ est injectif, ce qui, en dimension finie, équivaut à $u$ bijectif.}
+\renvoipreuve{R58}
+
+% [R59]
+\begin{propriete}{Valeur propre et rang}{R59}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal L(E)$ et $\lambda\in\K$. Le scalaire $\lambda$ est une valeur propre de $u$ si et seulement si $\operatorname{rg}(u-\lambda\operatorname{id}_E)<\dim E$.
+\end{propriete}
+\principe{Par le théorème du rang, $\dim\operatorname{Ker}(u-\lambda\operatorname{id}_E)=\dim E-\operatorname{rg}(u-\lambda\operatorname{id}_E)$.}
+\renvoipreuve{R59}
+
+% [R60]
+\begin{propriete}{Valeur propre et déterminant}{R60}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal L(E)$ et $\lambda\in\K$. Le scalaire $\lambda$ est une valeur propre de $u$ si et seulement si $\det(\lambda\operatorname{id}_E-u)=0$, c'est-à-dire si et seulement si $\det(u-\lambda\operatorname{id}_E)=0$.
+\end{propriete}
+\principe{$\lambda$ est valeur propre si et seulement si $\lambda\operatorname{id}_E-u$ n'est pas injectif, donc pas bijectif (dimension finie), donc de déterminant nul.}
+\renvoipreuve{R60}
+
+% [R61]
+\begin{encadre}{Remarque}
+Résumé. Si $E$ est de dimension finie, $u\in\mathcal L(E)$ et $\lambda\in\K$, alors :
+\[
+\begin{aligned}
+\lambda \text{ valeur propre de } u
+&\iff \exists x\in E,\ x\neq 0_E,\ u(x)=\lambda x\\
+&\iff \exists x\in E,\ x\neq 0_E,\ (\lambda\operatorname{id}_E-u)(x)=0_E\\
+&\iff \{x\in E\mid u(x)=\lambda x\}\neq\{0_E\}\\
+&\iff \operatorname{Ker}(\lambda\operatorname{id}_E-u)\neq\{0_E\}\\
+&\iff \lambda\operatorname{id}_E-u \text{ non injectif}\\
+&\iff \lambda\operatorname{id}_E-u \text{ non bijectif (en dimension finie)}\\
+&\iff \det(\lambda\operatorname{id}_E-u)=0\\
+&\iff \chi_u(\lambda)=0\\
+&\iff \lambda \text{ racine de } \chi_u,
+\end{aligned}
+\]
+où $\chi_u$ est le polynôme caractéristique de $u$ (voir~\ref{e:R153}).
+\end{encadre}
+
+\subsubsection{Méthodes}
+
+% [R62]
+\renvoimethode{R62}{Trouver les valeurs propres par l'équation aux éléments propres}
+
+% [R63]
+\renvoimethode{R63}{Justifier qu'un scalaire est valeur propre}
+
+% [R64]
+\renvoimethode{R64}{Justifier qu'un vecteur est vecteur propre}
+
+% [R65]
+\renvoiexemple{R65}{Valeurs propres possibles si $u^2=3u-2\operatorname{id}_E$}
+
+% [R66]
+\renvoiexemple{R66}{Vérifier qu'un vecteur est propre}
+
+% [R67]
+\renvoiexemple{R67}{Paramètre pour que $2$ soit valeur propre}
+
+\subsection{Exemples de référence}
+
+\subsubsection{Homothéties, projecteurs, symétries}
+
+% [R68]
+\begin{propriete}{Éléments propres d'une homothétie}{R68}
+Soient $E$ un $\K$-espace vectoriel avec $E\neq\{0_E\}$, $k\in\K$ et $h=k\operatorname{id}_E$ l'homothétie de rapport $k$. Tout vecteur non nul de $E$ est un vecteur propre de $h$, la seule valeur propre de $h$ est $k$ et $E_k(h)=E$ :
+\[
+\operatorname{Sp}(h)=\{k\},\qquad E_k(h)=E.
+\]
+\end{propriete}
+\principe{Si $h(x)=\lambda x$ avec $x\neq 0_E$, alors $(k-\lambda)x=0_E$, donc $\lambda=k$. Réciproquement, tout vecteur $x$ de $E$ vérifie $h(x)=kx$.}
+\renvoipreuve{R68}
+
+% [R69]
+\begin{propriete}{Si tout vecteur est propre, c'est une homothétie}{R69}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$ tel que
+\[
+\forall x\in E\quad \exists\lambda\in\K\quad u(x)=\lambda x.
+\]
+Alors $u$ est une homothétie.
+\end{propriete}
+\principe{Chaque vecteur non nul $x$ a un coefficient $\lambda_x$. En comparant les coefficients de $x$, de $y$ et de $x+y$, on montre que ce coefficient ne dépend pas du vecteur.}
+\renvoipreuve{R69}
+
+% [R70]
+\begin{propriete}{Éléments propres d'un projecteur}{R70}
+Soient $E$ un $\K$-espace vectoriel avec $E\neq\{0_E\}$, $F$ et $G$ deux sous-espaces vectoriels supplémentaires dans $E$ et $p$ le projecteur sur $F$ parallèlement à $G$. Alors
+\[
+E_0(p)=G=\operatorname{Ker}p,\qquad E_1(p)=F=\operatorname{Im}p,\qquad \operatorname{Sp}(p)\subset\{0,1\}.
+\]
+De plus :
+\begin{itemize}
+\item si $p=0$, alors $\operatorname{Sp}(p)=\{0\}$ ;
+\item si $p=\operatorname{id}_E$, alors $\operatorname{Sp}(p)=\{1\}$ ;
+\item dans toute autre situation, $\operatorname{Sp}(p)=\{0,1\}$.
+\end{itemize}
+\end{propriete}
+\principe{Si $p(x)=\lambda x$ avec $x\neq 0_E$, la relation $p\circ p=p$ donne $\lambda=\lambda^2$. Réciproquement, $p(x)=x$ sur $F$ et $p(x)=0_E$ sur $G$. On distingue ensuite selon que $F$ ou $G$ est réduit à $\{0_E\}$.}
+\renvoipreuve{R70}
+
+% [R71]
+\begin{center}\includegraphics[width=0.45\linewidth,height=0.11\textheight,keepaspectratio]{figures/reduction-des-endomorphismes-et-matrices-1-p19-2.jpg}\end{center}
+\begin{center}\emph{Le plan $F$, la droite $G=\operatorname{Ker}p$, et $x=x_F+x_G$ avec ses deux composantes.}\end{center}
+
+% [R73]
+\begin{propriete}{Éléments propres d'une symétrie}{R73}
+Soient $E$ un $\K$-espace vectoriel avec $E\neq\{0_E\}$, $F$ et $G$ deux sous-espaces vectoriels supplémentaires dans $E$ et $s$ la symétrie par rapport à $F$ parallèlement à $G$. Alors
+\[
+E_1(s)=F,\qquad E_{-1}(s)=G,\qquad \operatorname{Sp}(s)\subset\{-1,1\}.
+\]
+De plus :
+\begin{itemize}
+\item si $s=\operatorname{id}_E$, alors $\operatorname{Sp}(s)=\{1\}$ ;
+\item si $s=-\operatorname{id}_E$, alors $\operatorname{Sp}(s)=\{-1\}$ ;
+\item dans toute autre situation, $\operatorname{Sp}(s)=\{-1,1\}$.
+\end{itemize}
+\end{propriete}
+\principe{Si $s(x)=\lambda x$ avec $x\neq 0_E$, la relation $s\circ s=\operatorname{id}_E$ donne $\lambda^2=1$. Réciproquement, $s(x)=x$ sur $F$ et $s(x)=-x$ sur $G$.}
+\renvoipreuve{R73}
+
+% [R75]
+\renvoiexemple{R75}{Endomorphisme vérifiant $u^2=-u$}
+
+% [R76]
+\renvoiexemple{R76}{Projection de $\R^n$ sur les $n-1$ premières coordonnées}
+
+\subsubsection{Dérivation, suites et polynômes}
+
+% [R77]
+\renvoiexemple{R77}{Dérivation des fonctions de classe $\mathcal C^{\infty}$}
+
+% [R78]
+\renvoiexemple{R78}{Dérivation des polynômes}
+
+% [R79]
+\renvoiexemple{R79}{L'endomorphisme $P\mapsto XP'$ de $\K[X]$}
+
+% [R80]
+\renvoiexemple{R80}{La multiplication par $X$ n'a aucune valeur propre}
+
+% [R81]
+\renvoiexemple{R81}{Décalage des suites et suites géométriques}
+
+% [R82]
+\renvoiexemple{R82}{Un endomorphisme de $\R[X]$ défini par $P(1)$ et $P(-1)$}
+
+% [R83]
+\renvoiexemple{R83}{Trois valeurs propres d'un endomorphisme de $\R^3$}
+
+\subsection{Propriétés des sous-espaces propres}
+
+\subsubsection{Stabilité, commutation et endomorphisme induit}
+
+% [R84]
+\begin{propriete}{Stabilité d'un sous-espace propre}{R84}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $\lambda$ une valeur propre de $u$. Alors :
+\begin{enumerate}
+\item $E_{\lambda}(u)$ est stable par $u$ ;
+\item l'endomorphisme induit par $u$ sur $E_{\lambda}(u)$ est l'homothétie vectorielle de rapport $\lambda$.
+\end{enumerate}
+\end{propriete}
+\principe{Pour $x\in E_{\lambda}(u)$, on a $u(x)=\lambda x$, qui appartient à $E_{\lambda}(u)$ ; l'endomorphisme induit envoie donc $x$ sur $\lambda x$.}
+\renvoipreuve{R84}
+
+% [R85]
+\begin{encadre}{Remarque}
+Soient $E$ un $\K$-espace vectoriel de dimension $n\in\N^*$, $u\in\mathcal L(E)$, $\lambda$ une valeur propre de $u$, $k\in\intn{1}{n}$ la dimension de $E_{\lambda}(u)$ et $(e_1,\dots,e_k)$ une base de $E_{\lambda}(u)$. Soient $G$ un supplémentaire de $E_{\lambda}(u)$ dans $E$ et $(e_{k+1},\dots,e_n)$ une base de $G$. Soit $\mathcal B=(e_1,\dots,e_n)$ la base de $E$ adaptée à cette décomposition en somme directe. Alors
+\[
+\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}\lambda I_k & A\\ 0_{n-k,k} & B\end{pmatrix},
+\]
+où $A\in\mathcal M_{k,n-k}(\K)$ et $B\in\mathcal M_{n-k}(\K)$.
+\end{encadre}
+
+% [R86]
+\begin{prop}{Commutation et stabilité des sous-espaces propres}{R86}
+Soient $E$ un $\K$-espace vectoriel et $u,v\in\mathcal L(E)$ tels que $u\circ v=v\circ u$. Alors tout sous-espace propre de $u$ est stable par $v$.
+\end{prop}
+\principe{Pour $x\in E_{\lambda}(u)$, on calcule $u(v(x))=v(u(x))=\lambda v(x)$.}
+\renvoipreuve{R86}
+
+% [R86]
+\begin{encadre}{Remarque}
+Si $u\circ v=v\circ u$, on peut considérer l'endomorphisme induit par $v$ sur $E_{\lambda}(u)$, pour tout $\lambda\in\operatorname{Sp}(u)$. Parmi les endomorphismes qui commutent avec $u$, on rencontre tous les polynômes en $u$.
+\end{encadre}
+
+% [R87]
+\begin{encadre}{Mise en garde}
+Lorsque $u\circ v=v\circ u$ et que $x$ est un vecteur propre de $u$, il n'est pas acquis que $v(x)$ soit un vecteur propre de $u$ : il se pourrait que $v(x)=0_E$.
+\end{encadre}
+
+% [R88]
+\renvoiexemple{R88}{Commutation et sous-espace propre de dimension $1$}
+
+% [R89]
+\begin{prop}{Éléments propres de l'endomorphisme induit}{R89}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$, $F$ un sous-espace vectoriel de $E$ stable par $u$ et $u_F$ l'endomorphisme induit par $u$ sur $F$. Les valeurs propres de $u_F$ sont les valeurs propres $\lambda$ de $u$ telles que $E_{\lambda}(u)\cap F\neq\{0_E\}$, et on a alors
+\[
+E_{\lambda}(u_F)=E_{\lambda}(u)\cap F.
+\]
+En particulier, $\operatorname{Sp}(u_F)\subset\operatorname{Sp}(u)$.
+\end{prop}
+\principe{Pour $x\in F$, on a $u_F(x)=\lambda x$ si et seulement si $u(x)=\lambda x$, d'où $E_{\lambda}(u_F)=E_{\lambda}(u)\cap F$. On conclut avec la caractérisation des valeurs propres par un sous-espace propre non nul.}
+\renvoipreuve{R89}
+
+% [R90]
+\begin{propriete}{Colonne d'un vecteur propre}{R90}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal L(E)$ et $x$ un vecteur propre de $u$ associé à la valeur propre $\lambda$. La matrice de $u$ dans une base $\mathcal B$ contenant $x$ est de la forme
+\[
+\operatorname{Mat}_{\mathcal B}(u)=\begin{pmatrix}
+* & \cdots & 0 & \cdots & *\\
+\vdots & & 0 & & \vdots\\
+* & \cdots & \lambda & \cdots & *\\
+\vdots & & 0 & & \vdots\\
+* & \cdots & 0 & \cdots & *
+\end{pmatrix},
+\]
+où la colonne écrite est celle du vecteur $x$, et $\lambda$ est sur la ligne du vecteur $x$.
+\end{propriete}
+
+\subsubsection{Somme directe des sous-espaces propres}
+
+% [R91]
+\begin{prop}{Deux sous-espaces propres en somme directe}{R91}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$ et $(\lambda,\mu)\in\K^2$ avec $\lambda\neq\mu$. Les sous-espaces $E_{\lambda}(u)$ et $E_{\mu}(u)$ sont en somme directe, c'est-à-dire
+\[
+\operatorname{Ker}(u-\lambda\operatorname{id}_E)\cap\operatorname{Ker}(u-\mu\operatorname{id}_E)=\{0_E\}.
+\]
+\end{prop}
+\principe{Si $x$ est dans les deux sous-espaces, alors $\lambda x=\mu x$, donc $x=0_E$.}
+\renvoipreuve{R91}
+
+% [R92]
+\begin{thm}{Somme directe des sous-espaces propres}{R92}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$, $p\in\N^*$ et $\lambda_1,\dots,\lambda_p$ des valeurs propres de $u$ deux à deux distinctes. Les sous-espaces propres $E_{\lambda_1}(u),\dots,E_{\lambda_p}(u)$ sont en somme directe.
+
+Autrement dit, toute somme finie de sous-espaces propres associés à des valeurs propres deux à deux distinctes est directe.
+\end{thm}
+\principe{Récurrence sur $p$ : on part d'une somme nulle $x_1+\dots+x_{p+1}=0_E$ avec $x_i\in E_{\lambda_i}(u)$, on lui applique $u$, on retranche $\lambda_{p+1}$ fois la somme de départ, puis on utilise l'hypothèse de récurrence.}
+\renvoipreuve{R92}
+
+\subsubsection{Liberté des familles de vecteurs propres}
+
+% [R94]
+\begin{corol}{Liberté des familles de vecteurs propres}{R94}
+Soient $E$ un $\K$-espace vectoriel et $u\in\mathcal L(E)$. Toute famille finie de vecteurs propres de $u$ associés à des valeurs propres deux à deux distinctes est libre.
+\end{corol}
+\principe{Les vecteurs sont non nuls et pris dans des sous-espaces en somme directe. On peut aussi procéder par récurrence directe : on applique $u$ à une combinaison nulle et on élimine le dernier vecteur.}
+\renvoipreuve{R94}
+
+% [R96]
+\begin{propriete}{Réunion de familles libres de vecteurs propres}{R96}
+Soient $E$ un $\K$-espace vectoriel, $u\in\mathcal L(E)$, $p\in\N^*$ et $\lambda_1,\dots,\lambda_p$ des valeurs propres de $u$ deux à deux distinctes. Pour chaque $i\in\intn{1}{p}$, soit $\mathcal L_i$ une famille libre de vecteurs propres de $u$ associés à la valeur propre $\lambda_i$. Alors la réunion des familles $\mathcal L_1,\dots,\mathcal L_p$ est libre.
+\end{propriete}
+\principe{Dans une combinaison nulle, on regroupe les termes par valeur propre ; la somme directe annule chaque groupe, puis la liberté de chaque famille annule les coefficients.}
+\renvoipreuve{R96}
+
+% [R97]
+\renvoiexemple{R97}{Liberté des fonctions exponentielles}
+
+% [R98]
+\renvoiexemple{R98}{Liberté des suites géométriques}
+
+\subsubsection{Nombre de valeurs propres en dimension finie}
+
+% [R99]
+\begin{corol}{Nombre de valeurs propres}{R99}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal L(E)$. Le spectre de $u$ est fini et $u$ admet au plus $\dim E$ valeurs propres deux à deux distinctes.
+
+En particulier, une matrice $A\in\mathcal M_n(\K)$ admet au plus $n$ valeurs propres.
+\end{corol}
+\principe{À $p$ valeurs propres deux à deux distinctes on associe une famille libre de $p$ vecteurs propres, donc $p\leqslant\dim E$.}
+\renvoipreuve{R99}
+
+% [R100]
+\begin{corol}{Somme des dimensions des sous-espaces propres}{R100}
+Soient $E$ un $\K$-espace vectoriel de dimension finie, $u\in\mathcal L(E)$, $p\in\N^*$ et $\lambda_1,\dots,\lambda_p$ des valeurs propres de $u$ deux à deux distinctes. Alors
+\[
+\sum_{i=1}^{p}\dim E_{\lambda_i}(u)\leqslant\dim E.
+\]
+\end{corol}
+\principe{Les sous-espaces propres sont en somme directe : la somme de leurs dimensions est la dimension de leur somme, qui est un sous-espace de $E$.}
+\renvoipreuve{R100}
+
+% [R101]
+\begin{encadre}{Remarque}
+En dimension infinie, il peut exister une infinité de valeurs propres.
+\end{encadre}

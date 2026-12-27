@@ -1,0 +1,184 @@
+\partieannexe{III}{Éléments propres d'une matrice carrée}
+
+% [R118]
+\exemple{Matrice diagonale}{R118}
+Soit $A$ la matrice diagonale
+\[
+A=\begin{pmatrix}
+\lambda_1 & 0 & \dots & \dots & 0\\
+0 & \lambda_2 & 0 & \dots & 0\\
+\vdots & \ddots & \ddots & \ddots & \vdots\\
+0 & \dots & 0 & \lambda_{n-1} & 0\\
+0 & \dots & \dots & 0 & \lambda_n
+\end{pmatrix}.
+\]
+Alors les scalaires $\lambda_1,\dots,\lambda_n$ sont des valeurs propres de $A$, admettant respectivement comme vecteurs propres associés
+\[
+X_1=\begin{pmatrix}1\\0\\ \vdots\\0\end{pmatrix},\qquad\dots,\qquad X_n=\begin{pmatrix}0\\ \vdots\\0\\1\end{pmatrix}.
+\]
+En effet, le vecteur $X_i$, dont toutes les coordonnées sont nulles sauf celle en position $i$ qui vaut $1$, vérifie
+\[
+AX_i=\begin{pmatrix}\vdots\\0\\ \lambda_i\\0\\ \vdots\end{pmatrix}=\lambda_iX_i.
+\]
+Il n'y a pas d'autres valeurs propres : si $\lambda\notin\{\lambda_1,\dots,\lambda_n\}$, alors $A-\lambda I_n$ est diagonale à coefficients diagonaux tous non nuls, donc inversible, et $\lambda$ n'est pas valeur propre de $A$. \etapeajoutee
+
+% [R120] écarté : sans correction
+
+% [R122]
+\exemple{Transposée d'une matrice compagnon}{R122}
+Soit $(a_0,\dots,a_{n-1})\in\K^n$. Déterminons les valeurs propres et les vecteurs propres de la transposée de la matrice compagnon du polynôme $P=X^n-a_{n-1}X^{n-1}-\dots-a_1X-a_0$ :
+\[
+A=\begin{pmatrix}
+0 & 1 & 0 & \dots & 0\\
+\vdots & \ddots & \ddots & \ddots & \vdots\\
+\vdots & \ddots & \ddots & \ddots & 0\\
+0 & \dots & \dots & 0 & 1\\
+a_0 & \dots & \dots & a_{n-2} & a_{n-1}
+\end{pmatrix}\in\mathcal M_n(\K).
+\]
+Soit $\lambda\in\K$. En posant $X=\begin{pmatrix}x_0\\ \vdots\\ x_{n-1}\end{pmatrix}$, le système $AX=\lambda X$ se traduit par :
+\[
+\forall i\in\intn{0}{n-2},\ x_{i+1}=\lambda x_i\qquad\text{et}\qquad a_0x_0+\dots+a_{n-1}x_{n-1}=\lambda x_{n-1}.
+\]
+On a donc $AX=\lambda X$ si et seulement si :
+\[
+\forall i\in\intn{0}{n-1},\ x_i=\lambda^ix_0\qquad\text{et}\qquad x_0\bigl(\underbrace{a_0+a_1\lambda+\dots+a_{n-1}\lambda^{n-1}-\lambda^n}_{=-P(\lambda)}\bigr)=0.
+\]
+Il y a donc une solution $X$ non nulle si et seulement si $P(\lambda)=0$. Ainsi, le scalaire $\lambda$ est valeur propre de $A$ si et seulement s'il est racine de $P$, et dans ce cas le sous-espace propre associé est la droite engendrée par le vecteur
+\[
+\begin{pmatrix}1\\ \lambda\\ \vdots\\ \lambda^{n-1}\end{pmatrix}.
+\]
+
+% [R124]
+\exemple{Une matrice d'ordre 3 : vecteurs propres et polynôme caractéristique}{R124}
+Soit $A\in\mathcal M_3(\R)$ la matrice
+\[
+A=\begin{pmatrix}1&3&3\\-2&11&-2\\8&-7&6\end{pmatrix}.
+\]
+\textbf{Vecteur $X_1$.} Vérifions que $X_1=\begin{pmatrix}-1\\0\\1\end{pmatrix}$ est vecteur propre de $A$ :
+\[
+AX_1=\begin{pmatrix}1&3&3\\-2&11&-2\\8&-7&6\end{pmatrix}\begin{pmatrix}-1\\0\\1\end{pmatrix}=\begin{pmatrix}2\\0\\-2\end{pmatrix}=-2\begin{pmatrix}-1\\0\\1\end{pmatrix}=-2X_1.
+\]
+Donc $X_1$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_1=-2$.
+
+\textbf{Vecteur $X_2$.} Vérifions que $X_2=\begin{pmatrix}0\\1\\-1\end{pmatrix}$ est vecteur propre de $A$. On calcule $AX_2$ :
+\[
+AX_2=\begin{pmatrix}0+3-3\\0+11+2\\0-7-6\end{pmatrix}=\begin{pmatrix}0\\13\\-13\end{pmatrix}=13X_2.\quad\text{\etapeajoutee}
+\]
+Donc $X_2$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_2=13$.
+
+\textbf{Valeur propre $7$.} Vérifions que $\lambda_3=7$ est valeur propre de $A$. Il s'agit de trouver un vecteur $X_3=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$ non nul tel que $AX_3=7X_3$.
+\[
+\begin{aligned}
+AX_3=7X_3
+&\iff\begin{pmatrix}1&3&3\\-2&11&-2\\8&-7&6\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=7\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}\\
+&\iff\begin{pmatrix}x_1+3x_2+3x_3\\-2x_1+11x_2-2x_3\\8x_1-7x_2+6x_3\end{pmatrix}=\begin{pmatrix}7x_1\\7x_2\\7x_3\end{pmatrix}\\
+&\iff\left\{\begin{array}{rcl}-6x_1+3x_2+3x_3&=&0\\-2x_1+4x_2-2x_3&=&0\\8x_1-7x_2-x_3&=&0\end{array}\right.
+\end{aligned}
+\]
+En divisant la première équation par $3$ et la deuxième par $2$, on obtient $-2x_1+x_2+x_3=0$ et $-x_1+2x_2-x_3=0$. Leur somme donne $-3x_1+3x_2=0$, donc $x_2=x_1$, puis $x_3=2x_1-x_2=x_1$. La troisième équation est alors vérifiée. \etapeajoutee
+
+On trouve comme ensemble de solutions $\left\{\dbinom{t}{t}\mid t\in\R\right\}$. Autrement dit, les solutions sont engendrées par le vecteur $X_3=\begin{pmatrix}1\\1\\1\end{pmatrix}$. Ainsi $AX_3=7X_3$ et $X_3$ est un vecteur propre de $A$ associé à la valeur propre $\lambda_3=7$.
+
+\textbf{Par le polynôme caractéristique.}
+\[
+\chi_A(X)=\det(XI_3-A)=-\det(A-XI_3)=-\begin{vmatrix}1-X&3&3\\-2&11-X&-2\\8&-7&6-X\end{vmatrix}.
+\]
+On remplace la première colonne par la somme des trois colonnes, puis on factorise par $7-X$ ; on soustrait ensuite la première ligne aux deux autres :
+\[
+\begin{aligned}
+\begin{vmatrix}1-X&3&3\\-2&11-X&-2\\8&-7&6-X\end{vmatrix}
+&=(7-X)\begin{vmatrix}1&3&3\\1&11-X&-2\\1&-7&6-X\end{vmatrix}
+=(7-X)\begin{vmatrix}1&3&3\\0&8-X&-5\\0&-10&3-X\end{vmatrix}\\
+&=(7-X)\bigl((8-X)(3-X)-50\bigr)=(7-X)(X^2-11X-26).
+\end{aligned}
+\]
+\etapeajoutee
+
+On obtient
+\[
+\chi_A(X)=X^3-18X^2+51X+182=(X+2)(X-7)(X-13).
+\]
+Donc les valeurs propres sont $-2$, $7$ et $13$.
+
+% [R125]
+\exemple{Le nombre d'or valeur propre}{R125}
+Soit $A=\begin{pmatrix}0&1\\1&1\end{pmatrix}$. Le réel $\alpha=\dfrac{1+\sqrt5}{2}$ est une valeur propre de $A$. En effet,
+\[
+A\begin{pmatrix}1\\ \alpha\end{pmatrix}=\alpha\begin{pmatrix}1\\ \alpha\end{pmatrix}.
+\]
+Par le polynôme caractéristique :
+\[
+\chi_A(X)=\det(XI_2-A)=\det(A-XI_2)=\begin{vmatrix}0-X&1\\1&1-X\end{vmatrix}=X^2-X-1=\Bigl(X-\frac{1-\sqrt5}{2}\Bigr)\Bigl(X-\frac{1+\sqrt5}{2}\Bigr),
+\]
+donc les valeurs propres sont $\dfrac{1-\sqrt5}{2}$ et $\dfrac{1+\sqrt5}{2}$.
+
+% [R126]
+\exemple{Éléments propres d'une matrice d'ordre 3 par système}{R126}
+La matrice $A=\begin{pmatrix}-1&3&3\\3&-1&-3\\-3&3&5\end{pmatrix}$ possède exactement deux valeurs propres, à savoir $2$ et $-1$. De plus,
+\[
+\operatorname{Ker}(A-2I_3)=\operatorname{Vect}\bigl((1,1,0),(1,0,1)\bigr)\qquad\text{et}\qquad\operatorname{Ker}(A+I_3)=\operatorname{Vect}\bigl((1,-1,1)\bigr).
+\]
+Il s'agit de résoudre, pour tout $\lambda\in\R$, le système $AX=\lambda X$ d'inconnue $X\in\R^3$. On peut le faire matriciellement par des opérations élémentaires sur les lignes. Fixons $\lambda\in\R$. Avec l'opération $L_2\gets L_1+L_2$ :
+\[
+\operatorname{Ker}(A-\lambda I_3)=\operatorname{Ker}\begin{pmatrix}-(\lambda+1)&3&3\\3&-(\lambda+1)&-3\\-3&3&5-\lambda\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}-(\lambda+1)&3&3\\2-\lambda&2-\lambda&0\\-3&3&5-\lambda\end{pmatrix}.
+\]
+Pour $\lambda=2$, la deuxième équation sous-jacente disparaît :
+\[
+\begin{aligned}
+\operatorname{Ker}(A-2I_3)&=\operatorname{Ker}\begin{pmatrix}-3&3&3\\-3&3&3\end{pmatrix}=\{(x,y,z)\in\R^3\mid x=y+z\}\\
+&=\{(y+z,y,z)\mid y,z\in\R\}=\operatorname{Vect}\bigl((1,1,0),(1,0,1)\bigr).
+\end{aligned}
+\]
+Poursuivons les calculs dans le cas où $\lambda\neq2$. Avec $L_1\gets L_1-3L_2$ et $L_3\gets L_3-3L_2$, puis $L_3\gets 3L_3-(5-\lambda)L_1$ :
+\[
+\begin{aligned}
+\operatorname{Ker}(A-\lambda I_3)&=\operatorname{Ker}\begin{pmatrix}-(\lambda+1)&3&3\\1&1&0\\-3&3&5-\lambda\end{pmatrix}=\operatorname{Ker}\begin{pmatrix}-(\lambda+4)&0&3\\1&1&0\\-6&0&5-\lambda\end{pmatrix}\\
+&=\operatorname{Ker}\begin{pmatrix}-(\lambda+4)&0&3\\1&1&0\\(2-\lambda)(\lambda+1)&0&0\end{pmatrix}.
+\end{aligned}
+\]
+Pour $\lambda=-1$, la troisième équation sous-jacente disparaît :
+\[
+\operatorname{Ker}(A+I_3)=\operatorname{Ker}\begin{pmatrix}-3&0&3\\1&1&0\end{pmatrix}=\{(x,y,z)\in\R^3\mid y=-x\text{ et }z=x\}=\operatorname{Vect}\bigl((1,-1,1)\bigr).
+\]
+Enfin, si $\lambda$ ne vaut ni $2$ ni $-1$, alors
+\[
+\operatorname{Ker}(A-\lambda I_3)=\operatorname{Ker}\begin{pmatrix}-(\lambda+4)&0&3\\1&1&0\\1&0&0\end{pmatrix}=\{(0,0,0)\},
+\]
+car la matrice obtenue est inversible.
+
+% [R127]
+\exemple{Axe d'une rotation de l'espace}{R127}
+Soit
+\[
+A_\theta=\begin{pmatrix}\cos\theta&-\sin\theta&0\\ \sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}
+\]
+la matrice de la rotation de l'espace d'angle $\theta$ et d'axe $(Oz)$. Soit $X_3=\begin{pmatrix}0\\0\\1\end{pmatrix}$. Alors $A_\theta X_3=X_3$. Donc $X_3$ est un vecteur propre de $A_\theta$ et la valeur propre associée est $1$.
+
+% [R131]
+\exemple{Rotation d'angle droit : aucune valeur propre réelle}{R131}
+Soit $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in\mathcal M_2(\R)$. Pour $\lambda\in\C$, on a $\det(A-\lambda I_2)=\lambda^2+1$, donc la matrice $A-\lambda I_2$ est non inversible si et seulement si $\lambda=\pm i$. On a donc $\operatorname{Sp}_{\C}(A)=\{i,-i\}$ et $\operatorname{Sp}_{\R}(A)=\varnothing$.
+
+On peut aussi vérifier directement que
+\[
+A\begin{pmatrix}1\\-i\end{pmatrix}=\begin{pmatrix}i\\1\end{pmatrix}=i\begin{pmatrix}1\\-i\end{pmatrix}
+\qquad\text{et}\qquad
+A\begin{pmatrix}1\\i\end{pmatrix}=\begin{pmatrix}-i\\1\end{pmatrix}=-i\begin{pmatrix}1\\i\end{pmatrix}.
+\]
+De même, pour $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, on a $\chi_A=\begin{vmatrix}X&-1\\1&X\end{vmatrix}=X^2+1$, donc $\operatorname{Sp}_{\C}(A)=\{\pm i\}$ et $\operatorname{Sp}_{\R}(A)=\varnothing$.
+
+% [R132]
+\exemple{Le nombre complexe \texorpdfstring{$j$}{j} valeur propre d'une matrice réelle}{R132}
+Soit $A=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$. Le complexe $j=-\dfrac12+i\dfrac{\sqrt3}{2}=e^{\frac{2i\pi}{3}}$ est une valeur propre de $A$. En effet,
+\[
+A\begin{pmatrix}1\\j\end{pmatrix}=j\begin{pmatrix}1\\j\end{pmatrix}.
+\]
+Par le polynôme caractéristique :
+\[
+\chi_A(X)=\det(XI_2-A)=\det(A-XI_2)=\begin{vmatrix}0-X&1\\-1&-1-X\end{vmatrix}=X^2+X+1=(X-j)(X-\overline j).
+\]
+Bilan :
+\begin{itemize}
+\item sur $\K=\R$, la matrice $A$ n'a aucune valeur propre ;
+\item sur $\K=\C$, la matrice $A$ a deux valeurs propres : $j$ et $\overline j$.
+\end{itemize}
