@@ -61,7 +61,7 @@
 | R59 | Valeur propre et rang | propriété | L26.7 | II.B.2 | garder L26, à compléter : preuve par le théorème du rang |
 | R60 | Valeur propre et déterminant | propriété + preuve | L18.44,L18.45,L23.4,L26.7 | II.B.2 | mixte |
 | R61 | Résumé des caractérisations d'une valeur propre | remarque | L18.69,L19.29 | II.B.2 | mixte |
-| R62 | Trouver les valeurs propres par l'équation aux éléments propres | méthode | L23.59,L24.11,L28.11 | II.B.3 | mixte |
+| R62 | Trouver les valeurs propres par l'équation aux éléments propres | méthode | L23.59,L24.11,L28.11,L25.97 | II.B.3 | mixte |
 | R63 | Justifier qu'un scalaire est valeur propre | méthode | L23.63 | II.B.3 | garder L23 |
 | R64 | Justifier qu'un vecteur est vecteur propre | méthode | L23.65 | II.B.3 | garder L23 |
 | R65 | Valeurs propres possibles si f²=3f-2id | exercice | L20.3 | II.B.3 | garder L20, à compléter : corrigé (λ²x=3λx-2x avec x non nul, donc λ=1 ou λ=2) |
@@ -116,7 +116,7 @@
 | R114 | Valeur propre : inversibilité, rang, déterminant | propriété + preuve | L15.25,L21.12,L21.13,L23.11,L24.37,L26.10,L28.37 | III.B.1 | mixte |
 | R115 | Dimension d'un sous-espace propre par le rang | propriété | L20.24,L24.37,L26.27,L28.37 | III.B.1 | mixte |
 | R116 | 0 valeur propre et inversibilité | corollaire | L19.38,L20.26,L26.11 | III.B.1 | mixte |
-| R117 | Trouver les éléments propres d'une matrice | méthode | L24.39,L24.40,L28.39,L28.40 | III.B.1 | garder L24, sans parler de polynôme annulateur |
+| R117 | Trouver les éléments propres d'une matrice | méthode | L24.39,L24.40,L28.39,L28.40,L25.97 | III.B.1 | garder L24, sans parler de polynôme annulateur |
 | R118 | Valeurs propres d'une matrice diagonale | exemple | L21.7 | III.B.2 | garder L21, à compléter : il n'y en a pas d'autres, par inversibilité de A-λI |
 | R119 | Valeurs propres d'une matrice triangulaire | propriété | L20.28,L24.41,L28.41 | III.B.2 | mixte |
 | R120 | Somme constante des coefficients de chaque ligne | propriété | L18.104,L20.27 | III.B.2 | garder L18, préciser qu'il s'agit de la somme des colonnes, donc des coefficients de chaque ligne |
@@ -135,14 +135,14 @@
 | R133 | Éléments propres conjugués d'une matrice réelle | proposition + preuve | L24.48,L24.49,L26.17,L28.48,L28.49 | III.C.2 | mixte |
 | R134 | Spectre de la matrice conjuguée | remarque | L24.53,L28.53 | III.C.2 | mixte |
 | R135 | Polynôme caractéristique d'une matrice | définition | L18.49,L19.31,L20.22,L21.14,L23.12,L24.58,L26.18,L28.58 | IV.A.1 | mixte |
-| R136 | Le déterminant de XI-A est un polynôme | propriété + preuve | L19.32,L24.57,L28.57 | IV.A.1 | mixte |
+| R136 | Le déterminant de XI-A est un polynôme | propriété + preuve | L19.32,L24.57,L28.57,L28.170 | IV.A.1 | mixte |
 | R137 | Unicité du polynôme caractéristique | remarque | L24.59,L28.59 | IV.A.1 | mixte |
 | R138 | Notation det(XI-A) et fractions rationnelles | remarque | L19.30,L24.60,L28.60 | IV.A.1 | mixte |
 | R139 | Autre convention det(A-XI) et passage de l'une à l'autre | remarque | L21.15,L24.73,L28.73 | IV.A.1 | mixte |
 | R140 | Même polynôme caractéristique sur R et sur C | remarque | L24.61,L28.61 | IV.A.1 | mixte |
 | R141 | Polynôme caractéristique d'un endomorphisme | définition | L18.46,L18.51,L19.35,L20.11,L22.27,L22.28,L23.6,L24.82,L25.21,L26.22,L28.82 | IV.A.2 | mixte |
 | R142 | Pas de polynôme caractéristique en dimension infinie | mise en garde | L24.83,L28.83 | IV.A.2 | mixte |
-| R143 | Degré, trace et déterminant dans le polynôme caractéristique | théorème + preuve | L18.50,L19.41,L19.42,L20.11,L21.26,L21.29,L22.34,L22.35,L23.5,L23.7,L23.13,L24.63,L24.64,L25.30,L26.20,L28.63,L28.64 | IV.A.3 | mixte, démonstration HP PT/PTSI (permutations) |
+| R143 | Degré, trace et déterminant dans le polynôme caractéristique | théorème + preuve | L18.50,L19.41,L19.42,L20.11,L21.26,L21.29,L22.34,L22.35,L23.5,L23.7,L23.13,L24.63,L24.64,L25.30,L26.20,L28.63,L28.64,L28.171 | IV.A.3 | mixte, démonstration HP PT/PTSI (permutations) |
 | R144 | Degré et terme constant par développement | preuve | L18.52 | IV.A.3 | autre preuve de R143, à compléter : coefficient de X^{n-1} |
 | R145 | Polynôme caractéristique en dimension 2 | propriété | L20.12,L21.27,L24.65,L25.30,L28.65 | IV.A.3 | mixte |
 | R146 | Autres coefficients et matrice de taille nulle | remarque | L24.66,L28.66 | IV.A.3 | mixte |
@@ -193,7 +193,7 @@
 | R191 | Nombre de valeurs propres comptées avec multiplicité | proposition | L19.43,L20.17 | V.A.2 | mixte |
 | R192 | Valeurs propres conjuguées de même multiplicité | proposition | L19.49 | V.A.2 | garder L19, à compléter : preuve par conjugaison de la factorisation de χ, à coefficients réels |
 | R193 | n-1 valeurs propres réelles en donnent n | remarque | L18.99 | V.A.2 | garder L18, à compléter : valeurs propres comptées avec multiplicité, la dernière est réelle par la trace |
-| R194 | Polynôme caractéristique de l'endomorphisme induit | proposition + preuve | L19.50,L19.51,L22.71,L24.89,L25.27,L25.52,L28.89 | V.B.1 | mixte |
+| R194 | Polynôme caractéristique de l'endomorphisme induit | proposition + preuve | L19.50,L19.51,L22.71,L24.89,L25.27,L25.52,L28.89,L28.172 | V.B.1 | mixte |
 | R195 | Polynôme caractéristique et décomposition en sous-espaces stables | propriété | L24.91,L25.54,L28.91 | V.B.1 | mixte |
 | R196 | Dimension d'un sous-espace propre et multiplicité | théorème + preuve | L18.65,L18.66,L19.52,L20.18,L22.56,L22.66,L23.30,L24.96,L25.28,L26.27,L28.96 | V.B.2 | mixte |
 | R197 | Encadrement par l'homothétie induite | preuve | L19.53,L24.97,L28.97 | V.B.2 | autre preuve de R196, après R194 |
@@ -216,15 +216,15 @@
 | R214 | Diagonale formée des valeurs propres avec multiplicité | propriété + preuve | L15.45,L15.46,L18.102,L19.58,L19.59,L20.33 | VI.A.3 | mixte |
 | R215 | Colonnes de P et relation AP=PD | propriété + preuve | L15.48,L15.49,L18.103,L20.42,L23.40,L24.116,L26.30,L28.116 | VI.A.3 | mixte |
 | R216 | Ordre des colonnes, P et D non uniques | remarque | L25.69,L26.31 | VI.A.3 | mixte |
-| R217 | Diagonalisable et somme directe des sous-espaces propres | théorème + preuve | L15.56,L15.58,L18.89,L18.90,L19.66,L19.67,L20.38,L22.48,L22.49,L23.35,L24.121,L25.34,L28.121 | VI.B.1 | mixte |
-| R218 | Diagonalisable et somme des dimensions | théorème + preuve | L15.56,L18.91,L18.92,L19.69,L20.38,L24.121,L25.37,L26.29,L28.121 | VI.B.1 | mixte |
+| R217 | Diagonalisable et somme directe des sous-espaces propres | théorème + preuve | L15.56,L15.58,L18.89,L18.90,L19.66,L19.67,L20.38,L22.48,L22.49,L23.35,L24.121,L25.34,L28.121,L28.175 | VI.B.1 | mixte |
+| R218 | Diagonalisable et somme des dimensions | théorème + preuve | L15.56,L18.91,L18.92,L19.69,L20.38,L24.121,L25.37,L26.29,L28.121,L28.175 | VI.B.1 | mixte |
 | R219 | Sous-espaces stables où u induit des homothéties | propriété | L24.130,L25.36,L28.130 | VI.B.1 | mixte |
 | R220 | Il suffit d'une somme des dimensions au moins n | méthode | L24.128,L28.128 | VI.B.1 | mixte |
 | R221 | Critère par le polynôme caractéristique | théorème + preuve | L18.93,L18.94,L19.70,L19.71,L20.38,L22.57,L22.67,L23.35,L24.136,L24.137,L25.38,L26.29,L28.136,L28.137 | VI.B.2 | mixte |
 | R222 | Se limiter aux valeurs propres multiples | remarque | L24.138,L28.138 | VI.B.2 | mixte |
 | R223 | Polynôme caractéristique non scindé | corollaire | L19.73,L20.39 | VI.B.2 | mixte |
-| R224 | Caractérisations d'une matrice diagonalisable | théorème | L18.106,L22.58,L23.43,L23.44,L24.122,L28.122 | VI.B.2 | mixte |
-| R225 | n valeurs propres distinctes | théorème + preuve | L15.51,L15.53,L18.95,L18.96,L20.40,L21.36,L22.39,L24.118,L28.118 | VI.B.3 | mixte |
+| R224 | Caractérisations d'une matrice diagonalisable | théorème | L18.106,L22.58,L23.43,L23.44,L24.122,L28.122,L25.100 | VI.B.2 | mixte |
+| R225 | n valeurs propres distinctes | théorème + preuve | L15.51,L15.53,L18.95,L18.96,L20.40,L21.36,L22.39,L24.118,L28.118,L28.173 | VI.B.3 | mixte |
 | R226 | D=P^{-1}AP colonne par colonne | preuve | L21.37 | VI.B.3 | autre preuve de R225 |
 | R227 | Polynôme caractéristique scindé à racines simples | théorème + preuve | L18.97,L18.98,L18.107,L19.74,L19.75,L20.40,L22.59,L23.36,L23.45,L24.133,L24.134,L25.39,L26.32,L28.133,L28.134 | VI.B.3 | mixte |
 | R228 | Conditions suffisantes mais pas nécessaires | mise en garde | L15.52,L24.120,L24.135,L25.40,L28.120,L28.135 | VI.B.3 | mixte |
@@ -248,7 +248,7 @@
 | R246 | Permutation circulaire diagonalisable sur C | exemple | L22.61,L22.62 | VI.C.5 | garder L22, à compléter : base de vecteurs propres formée des puissances des racines n-ièmes de l'unité |
 | R247 | Diagonalisabilité d'une matrice compagnon | propriété | L19.81 | VI.C.5 | garder L19, à compléter : diagonalisable si et seulement si le polynôme est scindé à racines simples, car les sous-espaces propres sont des droites (R122, R236) |
 | R248 | Endomorphisme A donne A+tr(A)I | exemple | L24.132,L28.132 | VI.C.5 | mixte |
-| R249 | Étudier la diagonalisabilité et diagonaliser | méthode | L15.60,L19.77,L20.48,L21.38,L22.64,L23.68,L23.70,L24.139,L27.2,L28.139 | VI.D.1 | mixte |
+| R249 | Étudier la diagonalisabilité et diagonaliser | méthode | L15.60,L19.77,L20.48,L21.38,L22.64,L23.68,L23.70,L24.139,L27.2,L28.139,L25.100,L25.104 | VI.D.1 | mixte |
 | R250 | Diagonalisation 2x2, valeurs propres 2 et 3 | exemple | L21.39 | VI.D.2 | garder L21 |
 | R251 | Diagonalisation 2x2 par relations entre colonnes | exemple | L24.117,L28.117 | VI.D.2 | mixte |
 | R252 | Diagonalisation d'une matrice triangulaire inférieure 3x3 | exemple | L21.40 | VI.D.2 | garder L21 |
@@ -299,7 +299,7 @@
 | R297 | Trigonaliser une matrice 3x3, valeurs propres 1 double et 2 | exemple | L23.75 | VII.C.2 | HP PT/PTSI |
 | R298 | Trigonaliser une matrice 3x3, valeurs propres 0 et -1 double | exemple | L24.167,L28.167 | VII.C.2 | HP PT/PTSI |
 | R299 | Réduire la matrice B de valeurs propres 1 double et 2 | exercice | L19.91 | VII.C.2 | HP PT/PTSI, à compléter : corrigé avec E_1 dirigé par (1,1,-3) et E_2 par (2,2,-5) |
-| R300 | Trigonaliser une matrice 3x3 à valeur propre triple | exemple | L25.86 | VII.C.2 | HP PT/PTSI, à compléter : début perdu, prendre u_1=(1,0,1), u_2=(3,1,0) base de E_1(A), T de lignes (1,0,-2), (0,1,1), (0,0,1) |
+| R300 | Trigonaliser une matrice 3x3 à valeur propre triple | exemple | L25.86,L25.107 | VII.C.2 | HP PT/PTSI, à compléter : début perdu, prendre u_1=(1,0,1), u_2=(3,1,0) base de E_1(A), T de lignes (1,0,-2), (0,1,1), (0,0,1) |
 | R301 | Endomorphisme nilpotent, indice de nilpotence | définition | L19.92 | VII.D.1 | garder L19, à compléter : exposant k au moins 1 |
 | R302 | Matrice 3x3 nilpotente | exemple | L19.93 | VII.D.1 | garder L19, à compléter : calculer M² puis M³=0, indice 3 |
 | R303 | Indice de nilpotence au plus dim E | proposition + preuve | L19.94,L19.95 | VII.D.1 | garder L19 |
@@ -350,3 +350,15 @@
 | R348 | Ordre 2, deux valeurs propres réelles | propriété | L19.115 | VIII.D.2 | garder L19 |
 | R349 | Ordre 2, deux valeurs propres conjuguées | propriété | L19.116 | VIII.D.2 | garder L19 |
 | R350 | Ordre 2, valeur propre double | propriété | L19.118 | VIII.D.2 | garder L19, y(t) désigne y_1(t) |
+| R351 | Endomorphisme intégrale : aucune valeur propre | exemple | L25.95 | II.C.2 | garder L25, lire k e^(x/λ) à la ligne l572 |
+| R352 | Sous-espaces stables pour simplifier la recherche des éléments propres | méthode | L25.98 | III.B.1 | garder L25, renvoyer à l'exemple R353 |
+| R353 | Matrice en croix de taille 2p | exemple | L25.99 | III.B.3 | garder L25, lire e_(2p+1-i) au lieu de e_(2p-i), à compléter : supposer b non nul (si b=0, A=aI), trouver a-b par le calcul direct sur e_i-e_(2p+1-i), et pas d'autre valeur propre car les 2p vecteurs propres forment une base |
+| R354 | Trouver les valeurs propres sans calculer χ | méthode | L25.94 | V.C.1 | garder L25, à compléter : si le rang est 2, la trace ne donne que la somme des deux valeurs propres restantes, il faut une autre relation, par exemple tr(A²) |
+| R355 | Valeurs propres de la matrice (ij) | exemple | L25.96 | V.C.1 | garder L25, supposer n au moins 2, le vecteur de la ligne l580 a pour coordonnées 1, 2, ..., n |
+| R356 | Matrice de rang 1 : M²=(tr M)M | propriété + preuve | L25.102 | VI.C.2 | garder L25, écrite comme un produit colonne par ligne |
+| R357 | Rang 1 diagonalisable si et seulement si trace non nulle, par M²=(tr M)M | preuve | L25.103 | VI.C.2 | autre preuve de R234, à compléter : sans polynôme annulateur (D2), avec t=tr M : si t non nul, X=(X-MX/t)+MX/t avec MX/t dans E_t(M) et X-MX/t dans Ker M ; si t=0, M²=0, donc M diagonalisable serait nulle, impossible en rang 1 |
+| R358 | Sous-espaces propres de dimension 1 par encadrement des dimensions | preuve | L28.174 | VI.B.3 | autre preuve de R225, pour la dimension 1 des sous-espaces propres |
+| R359 | Critère par le polynôme caractéristique avec le facteur sans racine Q | preuve | L28.176 | VI.B.2 | autre preuve de R221 |
+| R360 | Diagonalisation 3x3, valeurs propres 0, 3 et 5 | exemple | L25.106 | VI.D.2 | garder L25 |
+| R361 | Matrice 4x4 à paramètres x, y, z | exemple | L25.101 | VI.D.4 | garder L25, ensemble S : les triplets tels que xz=(b-a)y |
+| R362 | Montrer que A est semblable à une matrice triangulaire donnée | méthode | L25.105 | VII.C.1 | HP PT/PTSI, renvoyer à l'exemple R300 |

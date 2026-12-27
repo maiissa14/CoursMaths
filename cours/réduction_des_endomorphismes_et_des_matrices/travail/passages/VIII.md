@@ -200,6 +200,7 @@ R304 Indice de nilpotence maximal
 R306 0 seule valeur propre d'un nilpotent
 R307 Nilpotent et trigonalisable avec 0 seule valeur propre
 R308 Conditions équivalentes de nilpotence
+R356 Matrice de rang 1 : M²=(tr M)M
 
 ## Erreurs des sources déjà repérées
 
@@ -995,7 +996,7 @@ $$
 
 Vocabulaire : Soit $A \in \mathcal{M}_{n}(\mathbb{K})$. On dit qu'un polynôme $P \in \mathbb{K}[X]$ est un polynôme annulateur de $A$ lorsque $P(A) = 0$.
 
-## L25 p. 19, lignes 410-544
+## L25 p. 19, lignes 410-552
 $$
 \begin{array}{l l} f (u_{3}) = -2 u_{1} + u_{2} + u_{3} & \Leftrightarrow \left( \begin{array}{ccc} 2 & -3 & -1 \\ 1 & -2 & -1 \\ -2 & 6 & 3 \end{array} \right) \left( \begin{array}{c} x \\ y \\ z \end{array} \right) = \left( \begin{array}{c} 1 \\ 1 \\ -2 \end{array} \right) + \left( \begin{array}{c} x \\ y \\ z \end{array} \right) \\ & \Leftrightarrow x - 3 y - z = 1. \end{array}
 $$
@@ -1130,6 +1131,14 @@ On retiendra le résultat obtenu pour ce polynôme caractéristique et la métho
 ▶ L'équation  $P(X)=0$  est l'équation caractéristique de la récurrence linéaire ( $\star$ ) d'ordre p.
 
 Remarque : On rencontrera ultérieurement d'autres applications de la réduction des matrices carrées lors de l'étude des systèmes différentiels linéaires.
+
+En dimension finie $n$:
+
+- les valeurs propres sont, bien sûr, les racines du polynôme caractéristique;
+
+- les valeurs propres d'une matrice triangulaire sont ses éléments diagonaux;
+
+- si l'endomorphisme (la matrice) n'est pas de rang $n$, alors 0 est valeur propre et, d'après le théorème du rang, le sous-espace propre associé est de dimension $n - r$, $r$ étant le rang de l'endomorphisme (la matrice);
 
 ## L27 p. 6, lignes 297-435
 Soit $A\in \mathbf{M}_4(\mathbb{R})$ telle que:

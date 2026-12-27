@@ -77,6 +77,7 @@ VIII. Applications de la réduction
 | L28:l621-1347 | E est de dimension finie n |
 | L25:l93-223 | E est de dimension finie n |
 | L26:l112-224 | E est de dimension finie n |
+| L28:l1388-1451 | E est de dimension finie n, K est R ou C |
 
 ## Énoncés des autres parties (pour les renvois)
 
@@ -201,20 +202,21 @@ R346 Équation d'ordre n ramenée à un système
 R348 Ordre 2, deux valeurs propres réelles
 R349 Ordre 2, deux valeurs propres conjuguées
 R350 Ordre 2, valeur propre double
+R356 Matrice de rang 1 : M²=(tr M)M
 
 ## Lignes du tableau
 
 | id | notion | nature | sources | place | décision |
 |---|---|---|---|---|---|
 | R135 | Polynôme caractéristique d'une matrice | définition | L18:l393-397,L19:l192-193,L20:l115-117,L21:l267-285,L23:l66-70,L24:l448-454,L26:l112-118,L28:l421-427 | IV.A.1 | mixte |
-| R136 | Le déterminant de XI-A est un polynôme | propriété + preuve | L19:l195-199,L24:l440-446,L28:l413-419 | IV.A.1 | mixte |
+| R136 | Le déterminant de XI-A est un polynôme | propriété + preuve | L19:l195-199,L24:l440-446,L28:l413-419,L28:l1388-1394 | IV.A.1 | mixte |
 | R137 | Unicité du polynôme caractéristique | remarque | L24:l456-458,L28:l429-431 | IV.A.1 | mixte |
 | R138 | Notation det(XI-A) et fractions rationnelles | remarque | L19:l190,L24:l460,L28:l433 | IV.A.1 | mixte |
 | R139 | Autre convention det(A-XI) et passage de l'une à l'autre | remarque | L21:l287-293,L24:l588,L28:l561 | IV.A.1 | mixte |
 | R140 | Même polynôme caractéristique sur R et sur C | remarque | L24:l462,L28:l435 | IV.A.1 | mixte |
 | R141 | Polynôme caractéristique d'un endomorphisme | définition | L18:l374-378,L18:l407,L19:l215-217,L20:l66-72,L22:l378-392,L22:l394-404,L23:l31-39,L24:l648-656,L25:l93-103,L26:l130,L28:l621-629 | IV.A.2 | mixte |
 | R142 | Pas de polynôme caractéristique en dimension infinie | mise en garde | L24:l658,L28:l631 | IV.A.2 | mixte |
-| R143 | Degré, trace et déterminant dans le polynôme caractéristique | théorème + preuve | L18:l399-405,L19:l242-248,L19:l250-266,L20:l66-72,L21:l426-434,L21:l460-478,L22:l451-471,L22:l474-510,L23:l29,L23:l41-47,L23:l72,L24:l474-484,L24:l486-492,L25:l125,L26:l124-126,L28:l447-457,L28:l459-465 | IV.A.3 | mixte, démonstration HP PT/PTSI (permutations) |
+| R143 | Degré, trace et déterminant dans le polynôme caractéristique | théorème + preuve | L18:l399-405,L19:l242-248,L19:l250-266,L20:l66-72,L21:l426-434,L21:l460-478,L22:l451-471,L22:l474-510,L23:l29,L23:l41-47,L23:l72,L24:l474-484,L24:l486-492,L25:l125,L26:l124-126,L28:l447-457,L28:l459-465,L28:l1396-1410 | IV.A.3 | mixte, démonstration HP PT/PTSI (permutations) |
 | R144 | Degré et terme constant par développement | preuve | L18:l409-417 | IV.A.3 | autre preuve de R143, à compléter : coefficient de X^{n-1} |
 | R145 | Polynôme caractéristique en dimension 2 | propriété | L20:l74,L21:l436-442,L24:l497-499,L25:l125,L28:l470-472 | IV.A.3 | mixte |
 | R146 | Autres coefficients et matrice de taille nulle | remarque | L24:l501-507,L28:l474-480 | IV.A.3 | mixte |
@@ -1810,7 +1812,7 @@ Remarque : Si $\mathbb K$ est un sous-corps de $\mathbb K'$ et si $M\in\mathcal 
 
 Définition : Une matrice est diagonalisable (resp. trigonalisable) lorsqu'elle est semblable à une matrice diagonale (resp. triangulaire supérieure).
 
-## L25 p. 21, lignes 522-544
+## L25 p. 21, lignes 522-550
 ▶ On pose  $A = \begin{pmatrix} 0 & 1 & 0 & \cdots & 0 \\ \vdots & \ddots & \ddots & \ddots & \vdots \\ \vdots & & \ddots & 1 & 0 \\ 0 & \cdots & \cdots & 0 & 1 \\ a_{0} & \cdots & \cdots & a_{p-2} & a_{p-1} \end{pmatrix}$  et  $\forall n \geq n_{0}, U_{n} = \begin{pmatrix} u_{n} \\ u_{n+1} \\ \vdots \\ u_{n+p-2} \\ u_{n+p-1} \end{pmatrix}$.
 
 $(u_{n})_{n\geq n_{0}}\in\mathbb{K}^{\mathbb{N}}$  vérifie ( $\star$ ) si, et seulement si: pour tout  $n\geq n_{0}, U_{n+1}=AU_{n}$.
@@ -1834,6 +1836,12 @@ On retiendra le résultat obtenu pour ce polynôme caractéristique et la métho
 ▶ L'équation  $P(X)=0$  est l'équation caractéristique de la récurrence linéaire ( $\star$ ) d'ordre p.
 
 Remarque : On rencontrera ultérieurement d'autres applications de la réduction des matrices carrées lors de l'étude des systèmes différentiels linéaires.
+
+En dimension finie $n$:
+
+- les valeurs propres sont, bien sûr, les racines du polynôme caractéristique;
+
+- les valeurs propres d'une matrice triangulaire sont ses éléments diagonaux;
 
 ## L26 p. 3, lignes 104-140
 $$
@@ -2212,3 +2220,41 @@ Il n'est donc pas scindé sur $\mathbb{R}$, puisque ses racines $e^{i\theta}$ et
 Dans cette section, $u \in \mathcal{L}(E)$ où E est supposé de dimension finie n, et $A \in \mathcal{M}_{n}(\mathbb{K})$
 
 ### 1 Définitions et premières propriétés
+
+## L28 p. 28, lignes 1380-1418
+Principe de démonstration.
+
+- Si $u$ est trigonalisable, son polynôme caractéristique est scindé, et il est annulateur d'après le théorème de Cayley-Hamilton.
+
+- Pour la réciproque, on procède par récurrence, à l'aide du point méthode de la page 116.
+
+Proposition 14 Soit $A = (a_{i,j})_{1 \leqslant i,j \leqslant n}$. Le déterminant de la matrice $(\lambda I_n - A)$ étant donné par :
+
+$$
+\sum_{\sigma \in S_{n}} \varepsilon (\sigma) \left(\lambda \delta_{\sigma (1), 1} - a_{\sigma (1), 1}\right) \dots \left(\lambda \delta_{\sigma (n), n} - a_{\sigma (n), n}\right),
+$$
+
+la fonction $\lambda\mapsto\det\left(\lambda I_{n}-A\right)$ est polynomiale de degré inférieur ou égal à $n$.
+
+Soit $\sigma\in S_{n}$ différente de l'identité. Il existe alors au moins deux éléments distincts $i$ et $j$ de $[1,n]$ tels que $\delta_{\sigma(i),i}$ et $\delta_{\sigma(j),j}$ soient nuls et le terme :
+
+$$
+\varepsilon (\sigma) \left(X \delta_{\sigma (1), 1} - a_{\sigma (1), 1}\right) \dots \left(X \delta_{\sigma (n), n} - a_{\sigma (n), n}\right)
+$$
+
+est de degré inférieur ou égal à $n-2$. Les termes de degré $n$ et $n-1$ de $\chi_{A}$ sont donc ceux du produit qui correspond à $\sigma=\mathrm{Id}_{[1,n]}$ :
+
+$$
+\left(X - a_{1, 1}\right) \dots \left(X - a_{n, n}\right),
+$$
+
+soit respectivement $X^{n}$ et $-(a_{1,1}+\cdots+a_{n,n})X^{n-1}=-\operatorname{tr}(A)X^{n-1}$.
+
+On obtient finalement le terme constant de $\chi_{A}$ en évaluant en 0.
+
+Proposition 19 Soit p la dimension de F et $\mathcal{B} = (e_{1}, \ldots, e_{n})$ une base de E adaptée à F, c'est-à-dire telle que $\mathcal{B}_{\mathcal{F}} = (e_{1}, \ldots, e_{p})$ soit une base de F.
+
+La matrice de u dans B est alors de la forme $\left(\begin{array}{cc}A & B \\ 0 & D\end{array}\right)$, où A est la matrice de $u_{F}$ dans la base $B_{F}$. Le polynôme caractéristique de u, égal à $\chi_{A}\chi_{D}$ (cf. exemple 15 de la page 102), est donc divisible par le polynôme caractéristique $\chi_{A}$ de $u_{F}$.
+
+<!-- p. 33 -->
+### Chapitre 3. Réduction des endomorphismes

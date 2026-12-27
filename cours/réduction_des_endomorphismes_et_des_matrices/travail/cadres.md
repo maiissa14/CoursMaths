@@ -17,3 +17,5 @@
 | L25:l93-223 | E est de dimension finie n |
 | L26:l112-224 | E est de dimension finie n |
 | L27:l63-666 | SEP(A,λ) est le sous-espace propre E_λ(A), vp veut dire valeur propre ; χ_A(λ)=det(A-λI) |
+| L25:l546-556 | E est de dimension finie n |
+| L28:l1388-1451 | E est de dimension finie n, K est R ou C |

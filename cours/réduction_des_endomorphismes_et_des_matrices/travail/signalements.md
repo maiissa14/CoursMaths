@@ -199,3 +199,4 @@ CONTRADICTION | R75 | - | L22 p.8, L23 p.5 | une symétrie vérifie f²=-f, ou s
 CONTRADICTION | R104 | - | L18 p.12, L23 p.3 | E_λ(A) est l'ensemble des vecteurs propres, ou le noyau de A-λI | L23, le noyau contient aussi le vecteur nul
 CONTRADICTION | R179 | - | L19 p.5, L20 p.3 | multiplicité p si P=(X-α)^p Q, avec ou sans Q(α) non nul | L20, avec Q(α) non nul et, pour les dérivées, P^(p)(α) non nul (X² s'écrit aussi (X-0)Q avec Q=X)
 ILLISIBLE | L25 p.19 | début de l'exemple de trigonalisation (choix de u_1 et u_2, matrice T), reconstitué dans la décision
+ERREUR | R353 | - | L25 p.16 | u(e_i)=a e_i+b e_(2p-i) | u(e_i)=a e_i+b e_(2p+1-i) | pour i=1 la dernière colonne est la colonne 2p, et e_(2p-i) redonnerait e_p pour i=p

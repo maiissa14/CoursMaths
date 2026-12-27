@@ -74,6 +74,8 @@ VIII. Applications de la réduction
 | L25:l93-223 | E est de dimension finie n |
 | L26:l112-224 | E est de dimension finie n |
 | L27:l63-666 | SEP(A,λ) est le sous-espace propre E_λ(A), vp veut dire valeur propre ; χ_A(λ)=det(A-λI) |
+| L25:l546-556 | E est de dimension finie n |
+| L28:l1388-1451 | E est de dimension finie n, K est R ou C |
 
 ## Énoncés des autres parties (pour les renvois)
 
@@ -206,6 +208,7 @@ R346 Équation d'ordre n ramenée à un système
 R348 Ordre 2, deux valeurs propres réelles
 R349 Ordre 2, deux valeurs propres conjuguées
 R350 Ordre 2, valeur propre double
+R356 Matrice de rang 1 : M²=(tr M)M
 
 ## Erreurs des sources déjà repérées
 
@@ -232,7 +235,7 @@ ERREUR | R204 | - | L18 p.24 | -1 n'est pas valeur propre | -1 est valeur propre
 | R191 | Nombre de valeurs propres comptées avec multiplicité | proposition | L19:l268-274,L20:l91-97 | V.A.2 | mixte |
 | R192 | Valeurs propres conjuguées de même multiplicité | proposition | L19:l301-303 | V.A.2 | garder L19, à compléter : preuve par conjugaison de la factorisation de χ, à coefficients réels |
 | R193 | n-1 valeurs propres réelles en donnent n | remarque | L18:l800 | V.A.2 | garder L18, à compléter : valeurs propres comptées avec multiplicité, la dernière est réelle par la trace |
-| R194 | Polynôme caractéristique de l'endomorphisme induit | proposition + preuve | L19:l305-309,L19:l311-319,L22:l1011,L24:l709-713,L25:l119,L25:l208-214,L28:l682-686 | V.B.1 | mixte |
+| R194 | Polynôme caractéristique de l'endomorphisme induit | proposition + preuve | L19:l305-309,L19:l311-319,L22:l1011,L24:l709-713,L25:l119,L25:l208-214,L28:l682-686,L28:l1412-1414 | V.B.1 | mixte |
 | R195 | Polynôme caractéristique et décomposition en sous-espaces stables | propriété | L24:l719-735,L25:l219,l223,L28:l692-708 | V.B.1 | mixte |
 | R196 | Dimension d'un sous-espace propre et multiplicité | théorème + preuve | L18:l482-484,L18:l486-504,L19:l321-323,L20:l99-101,L22:l748-758,l938-948,L22:l950-962,L23:l148-154,L24:l753-759,L25:l121,L26:l151-159,L28:l726-732 | V.B.2 | mixte |
 | R197 | Encadrement par l'homothétie induite | preuve | L19:l325-332,L24:l761-763,L28:l734-736 | V.B.2 | autre preuve de R196, après R194 |
@@ -244,6 +247,8 @@ ERREUR | R204 | - | L18 p.24 | -1 n'est pas valeur propre | -1 est valeur propre
 | R203 | Contrôler ses calculs par la trace et par AP=PD | méthode | L27:l144,l122,l205,l256 | V.C.1 | garder L27 |
 | R204 | Valeurs propres sans calcul par la trace | exemple | L18:l853,L18:l1551-1623 | V.C.1 | garder L18, ignorer l600 : -1 est bien valeur propre |
 | R205 | Valeurs propres de tête | exemple | L18:l883-887 | V.C.1 | garder L18, à compléter : corrigé (5 par la somme des lignes, 4 par la deuxième colonne, -1 par la trace) |
+| R354 | Trouver les valeurs propres sans calculer χ | méthode | L25:l546-556 | V.C.1 | garder L25, à compléter : si le rang est 2, la trace ne donne que la somme des deux valeurs propres restantes, il faut une autre relation, par exemple tr(A²) |
+| R355 | Valeurs propres de la matrice (ij) | exemple | L25:l578-591 | V.C.1 | garder L25, supposer n au moins 2, le vecteur de la ligne l580 a pour coordonnées 1, 2, ..., n |
 
 # Extraits des sources
 
@@ -1460,6 +1465,67 @@ Définition : Matrices semblables —. Deux matrices A et B de $\mathcal{M}_{n}(
 
 Proposition 4.47.— Caractérisation de la similitude de deux matrices —. Deux matrices carrées de $\mathcal{M}_{n}(\mathbb{K})$ sont semblables si, et seulement si, elles représentent un même endomorphisme d'un $\mathbb{K}$ -espace vectoriel de dimension $n$ relativement à deux bases de cet espace.
 
+## L25 p. 21, lignes 538-564
+développant par rapport à la première colonne), où  $P(X)=X^{p}-\sum_{j=0}^{p-1}a_{j}X^{j}$.
+
+On retiendra le résultat obtenu pour ce polynôme caractéristique et la méthode utilisée pour le calculer.
+
+▶ L'équation  $P(X)=0$  est l'équation caractéristique de la récurrence linéaire ( $\star$ ) d'ordre p.
+
+Remarque : On rencontrera ultérieurement d'autres applications de la réduction des matrices carrées lors de l'étude des systèmes différentiels linéaires.
+
+En dimension finie $n$:
+
+- les valeurs propres sont, bien sûr, les racines du polynôme caractéristique;
+
+- les valeurs propres d'une matrice triangulaire sont ses éléments diagonaux;
+
+- si l'endomorphisme (la matrice) n'est pas de rang $n$, alors 0 est valeur propre et, d'après le théorème du rang, le sous-espace propre associé est de dimension $n - r$, $r$ étant le rang de l'endomorphisme (la matrice);
+
+- si le polynôme caractéristique est scindé, alors la trace de l'endomorphisme (la matrice) est la somme de ses valeurs propres, ce qui permet de trouver les valeurs propres non nulles lorsque le rang est 1 ou 2;
+
+- si les sommes des éléments de chaque ligne d'une matrice sont toutes égales, cette somme est valeur propre et le vecteur dont toutes les coordonnées sont 1 est un vecteur propre associé.
+
+Mise en œuvre : Tous les exercices du chapitre.
+
+Exemple : E étant le R-espace vectoriel $C^{1}([0,1],\mathbb{R})$, trouver l'ensemble des valeurs propres de l'endomorphisme T défini par :
+
+$$
+\forall f \in E, T (f): x \mapsto \int_{0}^{x} f (t) \mathrm{d} t.
+$$
+
+## L25 p. 21, lignes 570-599
+Dans ce cas : $\forall x\in[0,1],T(f)(x)=\lambda f(x)$, d'où, par dérivation : $\forall x\in[0,1],f(x)=\lambda f'(x)$.
+
+λ ne peut être nul, sinon f serait nulle, donc λ est non nul et f est nécessairement de la forme $x \mapsto k e^{\frac{x}{x}}, k \in R$.
+
+De plus, on a, en $x = 0 : \lambda f(0) = T(f)(0) = 0$, donc k = 0 et f est nulle.
+
+En conclusion : l'ensemble des valeurs propres de T est vide.
+
+Exemple : Quelles sont les valeurs propres de la matrice $A = (ij)_{1 \leqslant i, j \leqslant n}$ ?
+
+C'est une matrice de rang 1, sa j-ième colonne étant le produit par j du vecteur $\begin{pmatrix}\frac{1}{2}\\ \vdots\\ n\end{pmatrix}\in\mathcal{M}_{n,1}(\mathbb{R})$.
+
+0 est donc une valeur propre de A d'ordre de multiplicité au moins n - 1, son sous-espace propre associé, c'est-à-dire le noyau de A, étant de dimension n - 1.
+
+Le polynôme caractéristique $\chi_A$ de $A$ est un polynôme de $\mathbb{R}_n[X]$ factorisable par $X^{n-1}$ :
+
+$$
+\chi_{A} (X) = X^{n - 1} (X - \alpha).
+$$
+
+<!-- p. 16 -->
+$\chi_{A}$ est scindé, donc $\mathrm{Tr}(A)$ est la somme des valeurs propres de A, chacune étant comptée autant de fois que son ordre de multiplicité. Or : $\mathrm{Tr}(A) = \sum_{i=1}^{n} i^{2} = \frac{n(n+1)(2n+1)}{6}$. Donc : $\mathsf{Sp}(A) = \left\{0, \frac{n(n+1)(2n+1)}{6}\right\}, 0$ étant d'ordre n-1 et $\frac{n(n+1)(2n+1)}{6}$ étant simple.
+
+- Comment déterminer les éléments propres d'un endomorphisme ou d'une matrice
+
+- Méthode 4.7.— On cherche, ici, les valeurs propres et les sous-espaces propres associés. Il est entendu que déterminer un sous-espace propre, c'est en donner une base.
+
+- En dimension quelconque, on revient à la définition.
+
+- En dimension finie n et si on connaît déjà les valeurs propres, on résout le système linéaire découlant de $u(x) = \lambda x$, c'est-à-dire : $AX = \lambda X$.
+
 ## L26 p. 3, lignes 126-169
 $$
 
@@ -1735,3 +1801,23 @@ Par exemple, la rotation d'angle $\theta \not\equiv 0$ [π] du plan euclidien $\
 $$
 R (\theta) = \left( \begin{array}{cc} \cos \theta & -\sin \theta \\ \sin \theta & \cos \theta \end{array} \right)
 $$
+
+## L28 p. 28, lignes 1404-1422
+$$
+\left(X - a_{1, 1}\right) \dots \left(X - a_{n, n}\right),
+$$
+
+soit respectivement $X^{n}$ et $-(a_{1,1}+\cdots+a_{n,n})X^{n-1}=-\operatorname{tr}(A)X^{n-1}$.
+
+On obtient finalement le terme constant de $\chi_{A}$ en évaluant en 0.
+
+Proposition 19 Soit p la dimension de F et $\mathcal{B} = (e_{1}, \ldots, e_{n})$ une base de E adaptée à F, c'est-à-dire telle que $\mathcal{B}_{\mathcal{F}} = (e_{1}, \ldots, e_{p})$ soit une base de F.
+
+La matrice de u dans B est alors de la forme $\left(\begin{array}{cc}A & B \\ 0 & D\end{array}\right)$, où A est la matrice de $u_{F}$ dans la base $B_{F}$. Le polynôme caractéristique de u, égal à $\chi_{A}\chi_{D}$ (cf. exemple 15 de la page 102), est donc divisible par le polynôme caractéristique $\chi_{A}$ de $u_{F}$.
+
+<!-- p. 33 -->
+### Chapitre 3. Réduction des endomorphismes
+
+Proposition 25 Supposons que u possède n valeurs propres $\lambda_{1},\ldots,\lambda_{n}$ distinctes.
+
+Pour chaque $i \in [1, n]$, il existe un vecteur propre $e_i$ associé à $\lambda_i$, et les vecteurs $e_1, \ldots, e_n$ sont linéairement indépendants puisque ce sont des vecteurs propres associés à des valeurs propres distinctes (cf. corollaire 4 de la page 95). Donc $(e_1, \ldots, e_n)$ est une base de $E$, puisque $\dim E = n$, constituée de vecteurs propres pour $u$, ce qui prouve que $u$ est diagonalisable.

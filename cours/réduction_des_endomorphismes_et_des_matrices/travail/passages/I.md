@@ -292,6 +292,7 @@ R346 Équation d'ordre n ramenée à un système
 R348 Ordre 2, deux valeurs propres réelles
 R349 Ordre 2, deux valeurs propres conjuguées
 R350 Ordre 2, valeur propre double
+R356 Matrice de rang 1 : M²=(tr M)M
 
 ## Lignes du tableau
 

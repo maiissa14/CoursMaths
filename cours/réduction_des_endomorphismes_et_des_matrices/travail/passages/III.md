@@ -201,6 +201,11 @@ R346 Équation d'ordre n ramenée à un système
 R348 Ordre 2, deux valeurs propres réelles
 R349 Ordre 2, deux valeurs propres conjuguées
 R350 Ordre 2, valeur propre double
+R356 Matrice de rang 1 : M²=(tr M)M
+
+## Erreurs des sources déjà repérées
+
+ERREUR | R353 | - | L25 p.16 | u(e_i)=a e_i+b e_(2p-i) | u(e_i)=a e_i+b e_(2p+1-i) | pour i=1 la dernière colonne est la colonne 2p, et e_(2p-i) redonnerait e_p pour i=p
 
 ## Lignes du tableau
 
@@ -221,7 +226,7 @@ R350 Ordre 2, valeur propre double
 | R114 | Valeur propre : inversibilité, rang, déterminant | propriété + preuve | L15:l102,L21:l247-261,L21:l263-265,L23:l64,L24:l265-269,L26:l59-69,L28:l238-242 | III.B.1 | mixte |
 | R115 | Dimension d'un sous-espace propre par le rang | propriété | L20:l119-123,L24:l265-269,L26:l151-159,L28:l238-242 | III.B.1 | mixte |
 | R116 | 0 valeur propre et inversibilité | corollaire | L19:l233,L20:l134-138,L26:l71 | III.B.1 | mixte |
-| R117 | Trouver les éléments propres d'une matrice | méthode | L24:l277,L24:l280,L28:l250,L28:l253 | III.B.1 | garder L24, sans parler de polynôme annulateur |
+| R117 | Trouver les éléments propres d'une matrice | méthode | L24:l277,L24:l280,L28:l250,L28:l253,L25:l593-599 | III.B.1 | garder L24, sans parler de polynôme annulateur |
 | R118 | Valeurs propres d'une matrice diagonale | exemple | L21:l132-157 | III.B.2 | garder L21, à compléter : il n'y en a pas d'autres, par inversibilité de A-λI |
 | R119 | Valeurs propres d'une matrice triangulaire | propriété | L20:l142,L24:l284,L28:l257 | III.B.2 | mixte |
 | R120 | Somme constante des coefficients de chaque ligne | propriété | L18:l829-851,L20:l140 | III.B.2 | garder L18, préciser qu'il s'agit de la somme des colonnes, donc des coefficients de chaque ligne |
@@ -239,6 +244,8 @@ R350 Ordre 2, valeur propre double
 | R132 | Nombre j valeur propre d'une matrice réelle | exemple | L21:l118-130,L21:l361-377 | III.C.1 | garder L21 |
 | R133 | Éléments propres conjugués d'une matrice réelle | proposition + preuve | L24:l354-358,L24:l360-374,L26:l108-110,L28:l327-331,L28:l333-347 | III.C.2 | mixte |
 | R134 | Spectre de la matrice conjuguée | remarque | L24:l401-403,L28:l374-376 | III.C.2 | mixte |
+| R352 | Sous-espaces stables pour simplifier la recherche des éléments propres | méthode | L25:l601 | III.B.1 | garder L25, renvoyer à l'exemple R353 |
+| R353 | Matrice en croix de taille 2p | exemple | L25:l605-609 | III.B.3 | garder L25, lire e_(2p+1-i) au lieu de e_(2p-i), à compléter : supposer b non nul (si b=0, A=aI), trouver a-b par le calcul direct sur e_i-e_(2p+1-i), et pas d'autre valeur propre car les 2p vecteurs propres forment une base |
 
 # Extraits des sources
 
@@ -1135,6 +1142,40 @@ M = P D P^{-1}
 $$
 
 Remarque : Si $M$ est diagonalisable, alors elle s'écrit sous la forme $M=PDP^{-1}$, où $D$ est diagonale avec les valeurs propres sur la diagonale et où $P$ est la matrice de passage de la base canonique vers une base de vecteurs propres de $M$. Il est important de noter que l'ordre choisi pour les vecteurs propres en tant que colonnes de $P$ détermine celui des valeurs propres associées sur la diagonale de $D$.
+
+## L25 p. 21, lignes 585-617
+$$
+\chi_{A} (X) = X^{n - 1} (X - \alpha).
+$$
+
+<!-- p. 16 -->
+$\chi_{A}$ est scindé, donc $\mathrm{Tr}(A)$ est la somme des valeurs propres de A, chacune étant comptée autant de fois que son ordre de multiplicité. Or : $\mathrm{Tr}(A) = \sum_{i=1}^{n} i^{2} = \frac{n(n+1)(2n+1)}{6}$. Donc : $\mathsf{Sp}(A) = \left\{0, \frac{n(n+1)(2n+1)}{6}\right\}, 0$ étant d'ordre n-1 et $\frac{n(n+1)(2n+1)}{6}$ étant simple.
+
+- Comment déterminer les éléments propres d'un endomorphisme ou d'une matrice
+
+- Méthode 4.7.— On cherche, ici, les valeurs propres et les sous-espaces propres associés. Il est entendu que déterminer un sous-espace propre, c'est en donner une base.
+
+- En dimension quelconque, on revient à la définition.
+
+- En dimension finie n et si on connaît déjà les valeurs propres, on résout le système linéaire découlant de $u(x) = \lambda x$, c'est-à-dire : $AX = \lambda X$.
+
+La mise en évidence de sous-espaces stables par $u$ peut simplifier les calculs en diminuant la taille des systèmes linéaires à résoudre.
+
+Mise en œuvre : de l'exercice 4.6 à l'exercice 4.13.
+
+Example : Déterminer les éléments propres de $A = \begin{pmatrix} a & 0 & \cdots & 0 & b \\ 0 & a & \cdots & b & 0 \\ \vdots & \vdots & \ddots & \vdots & \vdots \\ 0 & b & \cdots & a & 0 \\ b & 0 & \cdots & 0 & a \end{pmatrix} \in \mathcal{M}_{2p}(\mathbb{K})$.
+
+Soit $u$ l'endomorphisme de $\mathbb{K}^{2p}$ canoniquement associé à $A$. On constate que: $\forall i \in [[1, p]]$, $u(e_i) = ae_i + be_{2p-i}$ et $u(e_{2p-i}) = be_i + ae_{2p-i}$.
+
+$\forall i \in [1, p]$, $u(e_i) = ae_i + be_{2p-i}$ et $u(e_{2p-i}) = be_i + ae_{2p-i}$. Pour tout $i \in [1, p]$, le sous-espace vectoriel $F_i = \mathsf{Vect}(e_i, e_{2p-i})$ est stable par $u$. L'endomorphisme $u_i$ induit par $u$ sur $F_i$ est représenté dans la base $(e_i, e_{2p-i})$ par la matrice $A_i = \begin{pmatrix} a & b \\ b & a \end{pmatrix}$. $a + b$ est une valeur propre de $u_i$, un vecteur propre associé étant $e_i + e_{2p-i}$. En utilisant la trace de $A_i$, on constate que $a - b$ est l'autre valeur propre, un vecteur propre associé étant $e_i - e_{2p-i}$. Ce sont aussi des éléments propres de $u$ et on peut conclure: $a + b$ et $a - b$ sont les deux seules valeurs propres de $u$, $E_{a+b}(A) = \mathsf{Vect}((e_i + e_{2p-i})_{1 \leqslant i \leqslant p})$ et $E_{a-b}(A) = \mathsf{Vect}((e_i - e_{2p-i})_{1 \leqslant i \leqslant p})$.
+
+- Comment montrer qu'un endomorphisme ou une matrice est diagonalisable
+
+Méthode 4.8.— Il ressort du cours six conditions nécessaires et suffisantes (définition 4 et propositions 4.30, 4.31, 4.29, 4.32, 4.34) et une condition suffisante (proposition 4.33) qu'il faut, bien entendu, connaître par cœur. Ultérieurement (théorème 8.42), on verra que les matrices symétriques réelles sont diagonalisables dans une base orthonormée de vecteurs propres.
+
+Mise en œuvre : de l'exercice 4.14 à l'exercice 4.20.
+
+<!-- p. 17 -->
 
 ## L26 p. 1, lignes 43-118
 \Longleftrightarrow \det (\lambda \mathrm{Id}_{E} - f) = 0.

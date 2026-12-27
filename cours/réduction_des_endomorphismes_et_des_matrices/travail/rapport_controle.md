@@ -1,4 +1,6 @@
-Notions : 350 ; traitées : 350 ; hors programme : 17 ; figures : 1
+Notions : 362 ; traitées : 350 ; hors programme : 18 ; figures : 1
+BLOQUANT : NOTIONS MANQUANTES : R351 (II.C.2), R352 (III.B.1), R353 (III.B.3), R354 (V.C.1), R355 (V.C.1), R356 (VI.C.2), R357 (VI.C.2), R358 (VI.B.3), R359 (VI.B.2), R360 (VI.D.2), R361 (VI.D.4), R362 (VII.C.1)
+BLOQUANT : Parties à relancer : II, III, V, VI, VII
 Avis : cours/réduction_des_endomorphismes_et_des_matrices/latex/corps/IV.tex:19 formule dans un titre sans \texorpdfstring
 Avis : cours/réduction_des_endomorphismes_et_des_matrices/latex/corps/IV.tex:128 formule dans un titre sans \texorpdfstring
 Avis : cours/réduction_des_endomorphismes_et_des_matrices/latex/corps/IV.tex:156 formule dans un titre sans \texorpdfstring
@@ -15,4 +17,4 @@ Avis : cours/réduction_des_endomorphismes_et_des_matrices/latex/methodes/VIII.t
 Avis : cours/réduction_des_endomorphismes_et_des_matrices/latex/methodes/VIII.tex:88 formule dans un titre sans \texorpdfstring
 Avis : cours/réduction_des_endomorphismes_et_des_matrices/latex/methodes/VIII.tex:106 formule dans un titre sans \texorpdfstring
 Avis : cours/réduction_des_endomorphismes_et_des_matrices/latex/methodes/VIII.tex:120 formule dans un titre sans \texorpdfstring
-RÉSULTAT : OK
+RÉSULTAT : À CORRIGER

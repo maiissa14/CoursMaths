@@ -204,6 +204,7 @@ R346 Équation d'ordre n ramenée à un système
 R348 Ordre 2, deux valeurs propres réelles
 R349 Ordre 2, deux valeurs propres conjuguées
 R350 Ordre 2, valeur propre double
+R356 Matrice de rang 1 : M²=(tr M)M
 
 ## Erreurs des sources déjà repérées
 
@@ -244,7 +245,7 @@ ERREUR | R310 | - | L27 p.9 | det(P(I+N)P^-1) | det(P(I+T)P^-1) | N=PTP^-1 donc 
 | R297 | Trigonaliser une matrice 3x3, valeurs propres 1 double et 2 | exemple | L23:l674-711 | VII.C.2 | HP PT/PTSI |
 | R298 | Trigonaliser une matrice 3x3, valeurs propres 0 et -1 double | exemple | L24:l1333-1363,l1366-1374,L28:l1306-1336,l1339-1347 | VII.C.2 | HP PT/PTSI |
 | R299 | Réduire la matrice B de valeurs propres 1 double et 2 | exercice | L19:l638-640 | VII.C.2 | HP PT/PTSI, à compléter : corrigé avec E_1 dirigé par (1,1,-3) et E_2 par (2,2,-5) |
-| R300 | Trigonaliser une matrice 3x3 à valeur propre triple | exemple | L25:l380-382,l409-416 | VII.C.2 | HP PT/PTSI, à compléter : début perdu, prendre u_1=(1,0,1), u_2=(3,1,0) base de E_1(A), T de lignes (1,0,-2), (0,1,1), (0,0,1) |
+| R300 | Trigonaliser une matrice 3x3 à valeur propre triple | exemple | L25:l380-382,l409-416,L25:l665-678 | VII.C.2 | HP PT/PTSI, à compléter : début perdu, prendre u_1=(1,0,1), u_2=(3,1,0) base de E_1(A), T de lignes (1,0,-2), (0,1,1), (0,0,1) |
 | R301 | Endomorphisme nilpotent, indice de nilpotence | définition | L19:l642-652 | VII.D.1 | garder L19, à compléter : exposant k au moins 1 |
 | R302 | Matrice 3x3 nilpotente | exemple | L19:l654-656 | VII.D.1 | garder L19, à compléter : calculer M² puis M³=0, indice 3 |
 | R303 | Indice de nilpotence au plus dim E | proposition + preuve | L19:l658-660,L19:l662-676 | VII.D.1 | garder L19 |
@@ -255,6 +256,7 @@ ERREUR | R310 | - | L27 p.9 | det(P(I+N)P^-1) | det(P(I+T)P^-1) | N=PTP^-1 donc 
 | R308 | Conditions équivalentes de nilpotence | proposition | L25:l162-169,l173-179 | VII.D.2 | garder L25, sans la condition sur le polynôme minimal, à compléter : preuve par R307 et R303 |
 | R309 | Un nilpotent diagonalisable est nul | exemple | L24:l1004,L28:l977 | VII.D.2 | mixte |
 | R310 | det(I+N)=1 pour N nilpotente | exemple | L27:l494-502,l516-530 | VII.D.2 | garder L27, corriger l527 : det(P(I+T)P^{-1}) |
+| R362 | Montrer que A est semblable à une matrice triangulaire donnée | méthode | L25:l657 | VII.C.1 | HP PT/PTSI, renvoyer à l'exemple R300 |
 
 # Extraits des sources
 
@@ -1332,6 +1334,38 @@ Ainsi $A$ et $T$ sont semblables.
 Mise en œuvre : de l'exercice 4.28 à l'exercice 4.30.
 
 Example : Calculer $A^{n}$ pour $A = \left( \begin{array}{ccc} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 1 & 1 & 1 \end{array} \right)$ et $n \in N^{*}$.
+
+## L25 p. 18, lignes 649-678
+- On recherche les éléments propres de la matrice $A$ (on a vu ci-dessus que ceci ne passe pas forcément par le calcul du polynôme caractéristique).
+
+- Si $A$ est diagonalisable:
+
+▷ en réunissant des bases de chaque sous-espace propre, on obtient une base de $K^{n}$ formée de vecteurs propres de A et la matrice de passage P de la base canonique à cette base;
+
+$\triangleright D = P^{-1}AP$ est, sans qu'on ait besoin de réaliser effectivement le calcul, une matrice diagonale dont les éléments diagonaux sont les valeurs propres de $A$ rangées dans le même ordre que le sont les vecteurs propres associés dans les colonnes de la matrice $P$.
+
+- Si elle est seulement trigonalisable, l'énoncé donne, en général, une matrice triangulaire $B$ à laquelle $A$ doit être semblable. La base de $\mathbb{K}^{n}$ dans laquelle $B$ représente $u$ comporte surtout des vecteurs propres que l'on complète par des vecteurs satisfaisants. Là encore, la diagonale de $B$ est formée avec valeurs propres de $A$.
+
+Mise en œuvre : de l'exercice 4.9 à l'exercice 4.12, exercice 4.20.
+
+Exemple : Réduire la matrice $A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 4 & 0 \\ -4 & 8 & 3 \end{pmatrix}$.
+
+On calcule le polynôme caractéristique en développant le déterminant caractéristique par rapport à la troisième colonne. On obtient : $\chi_A = X(X - 3)(X - 5)$. Les valeurs propres sont donc 0, 3 et 5. Les sous-espaces propres sont dirigés respectivement par $u_0 = (6, -3, 16)$, $u_3 = (0, 0, 1)$ et $u_5 = (1, 2, 6)$. Les sous-espaces propres étant en somme directe, $\mathcal{B} = (u_0, u_3, u_5)$ est une base de $\mathbb{R}^3$. Si $P = \begin{pmatrix} 6 & 0 & 1 \\ -3 & 0 & 2 \\ 16 & 1 & 6 \end{pmatrix}$, on a : $P^{-1}AP = D = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}$.
+
+Example : Montrer que la matrice $A = \begin{pmatrix} 2 & -3 & -1 \\ 1 & -2 & -1 \\ -2 & 6 & 3 \end{pmatrix}$ est semblable à $T = \begin{pmatrix} 1 & 0 & -2 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+Le calcul du polynôme caractéristique donne $\chi_A = (X - 1)^3$. Le sous-espace propre associé est le plan $P$ d'équation $x - 3y - z = 0$. Choisissons $u_1 = (1,0,1)$ et $u_2 = (3,1,0)$ dans ce plan. Il est clair qu'ils sont linéairement indépendants.
+
+Il reste à trouver un vecteur $u_{3}=(x,y,z)$ tel que $\mathcal{B}=(u_{1},u_{2},u_{3})$ soit une base de $\mathbb{R}^{3}$ et vérifiant :
+
+<!-- p. 19 -->
+$f(u_{3}) = -2u_{1} + u_{2} + u_{3}$ ( $f$ étant l'endomorphisme associé à $A$ dans la base canonique de $\mathbb{R}^{3}$ ).
+
+$$
+\begin{array}{l l} f (u_{3}) = -2 u_{1} + u_{2} + u_{3} & \Leftrightarrow \left( \begin{array}{ccc} 2 & -3 & -1 \\ 1 & -2 & -1 \\ -2 & 6 & 3 \end{array} \right) \left( \begin{array}{c} x \\ y \\ z \end{array} \right) = \left( \begin{array}{c} 1 \\ 1 \\ -2 \end{array} \right) + \left( \begin{array}{c} x \\ y \\ z \end{array} \right) \\ & \Leftrightarrow x - 3 y - z = 1. \end{array}
+$$
+
+On peut choisir $u_3 = (2,0,1)$. $u_3 \notin P$, donc $\mathcal{B} = (u_1, u_2, u_3)$ est bien une base de $\mathbb{R}^3$. Par construction, la matrice représentant $f$ dans $\mathcal{B}$ est $T$.
 
 ## L26 p. 5, lignes 204-224
 - Si $f$ est un endomorphisme symétrique d'un espace euclidien $E$, $f$ est diagonalisable dans une base orthonormale.

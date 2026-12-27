@@ -200,6 +200,7 @@ R346 Équation d'ordre n ramenée à un système
 R348 Ordre 2, deux valeurs propres réelles
 R349 Ordre 2, deux valeurs propres conjuguées
 R350 Ordre 2, valeur propre double
+R356 Matrice de rang 1 : M²=(tr M)M
 
 ## Lignes du tableau
 
@@ -235,7 +236,7 @@ R350 Ordre 2, valeur propre double
 | R59 | Valeur propre et rang | propriété | L26:l30-44 | II.B.2 | garder L26, à compléter : preuve par le théorème du rang |
 | R60 | Valeur propre et déterminant | propriété + preuve | L18:l356-362,L18:l364-372,L23:l25-27,L26:l30-44 | II.B.2 | mixte |
 | R61 | Résumé des caractérisations d'une valeur propre | remarque | L18:l515-525,L19:l180-188 | II.B.2 | mixte |
-| R62 | Trouver les valeurs propres par l'équation aux éléments propres | méthode | L23:l320-330,L24:l84,L28:l57 | II.B.3 | mixte |
+| R62 | Trouver les valeurs propres par l'équation aux éléments propres | méthode | L23:l320-330,L24:l84,L28:l57,L25:l593-599 | II.B.3 | mixte |
 | R63 | Justifier qu'un scalaire est valeur propre | méthode | L23:l438-444 | II.B.3 | garder L23 |
 | R64 | Justifier qu'un vecteur est vecteur propre | méthode | L23:l458-466 | II.B.3 | garder L23 |
 | R65 | Valeurs propres possibles si f²=3f-2id | exercice | L20:l31-35 | II.B.3 | garder L20, à compléter : corrigé (λ²x=3λx-2x avec x non nul, donc λ=1 ou λ=2) |
@@ -275,6 +276,7 @@ R350 Ordre 2, valeur propre double
 | R99 | Au plus dim E valeurs propres | corollaire + preuve | L15:l181-183,l187,L18:l354,L19:l145-147,L19:l149-151,L22:l171,L24:l239-241,L24:l243,L24:l271-275,L28:l212-214,L28:l216,L28:l244-248 | II.D.4 | mixte |
 | R100 | Somme des dimensions des sous-espaces propres | corollaire + preuve | L24:l208-216,L24:l218-222,L24:l1010,L28:l181-189,L28:l191-195,L28:l983 | II.D.4 | mixte |
 | R101 | Infinité de valeurs propres en dimension infinie | remarque | L19:l153 | II.D.4 | garder L19 |
+| R351 | Endomorphisme intégrale : aucune valeur propre | exemple | L25:l560-576 | II.C.2 | garder L25, lire k e^(x/λ) à la ligne l572 |
 
 # Extraits des sources
 
@@ -2349,6 +2351,64 @@ Remarque : Dans un espace euclidien, on pourra penser à utiliser le résultat s
 
 <!-- p. 12 -->
 ### Comment reconnaître matriciellement la stabilité d'un sous-espace vectoriel par un endomorphisme
+
+## L25 p. 21, lignes 552-607
+- si l'endomorphisme (la matrice) n'est pas de rang $n$, alors 0 est valeur propre et, d'après le théorème du rang, le sous-espace propre associé est de dimension $n - r$, $r$ étant le rang de l'endomorphisme (la matrice);
+
+- si le polynôme caractéristique est scindé, alors la trace de l'endomorphisme (la matrice) est la somme de ses valeurs propres, ce qui permet de trouver les valeurs propres non nulles lorsque le rang est 1 ou 2;
+
+- si les sommes des éléments de chaque ligne d'une matrice sont toutes égales, cette somme est valeur propre et le vecteur dont toutes les coordonnées sont 1 est un vecteur propre associé.
+
+Mise en œuvre : Tous les exercices du chapitre.
+
+Exemple : E étant le R-espace vectoriel $C^{1}([0,1],\mathbb{R})$, trouver l'ensemble des valeurs propres de l'endomorphisme T défini par :
+
+$$
+\forall f \in E, T (f): x \mapsto \int_{0}^{x} f (t) \mathrm{d} t.
+$$
+
+$\triangleright T$ est linéaire du fait de la linéarité de l'intégrale et $T(f)$, en tant que primitive de $f$ sur $[0,1]$, est $\mathcal{C}^1$ sur ce segment: $T$ est bien un endomorphisme de $E$.
+
+$\triangleright \lambda$ est une valeur propre de $T$ si, et seulement si, il existe une fonction non nulle $f \in E$ telle que $T(f) = \lambda f$.
+
+Dans ce cas : $\forall x\in[0,1],T(f)(x)=\lambda f(x)$, d'où, par dérivation : $\forall x\in[0,1],f(x)=\lambda f'(x)$.
+
+λ ne peut être nul, sinon f serait nulle, donc λ est non nul et f est nécessairement de la forme $x \mapsto k e^{\frac{x}{x}}, k \in R$.
+
+De plus, on a, en $x = 0 : \lambda f(0) = T(f)(0) = 0$, donc k = 0 et f est nulle.
+
+En conclusion : l'ensemble des valeurs propres de T est vide.
+
+Exemple : Quelles sont les valeurs propres de la matrice $A = (ij)_{1 \leqslant i, j \leqslant n}$ ?
+
+C'est une matrice de rang 1, sa j-ième colonne étant le produit par j du vecteur $\begin{pmatrix}\frac{1}{2}\\ \vdots\\ n\end{pmatrix}\in\mathcal{M}_{n,1}(\mathbb{R})$.
+
+0 est donc une valeur propre de A d'ordre de multiplicité au moins n - 1, son sous-espace propre associé, c'est-à-dire le noyau de A, étant de dimension n - 1.
+
+Le polynôme caractéristique $\chi_A$ de $A$ est un polynôme de $\mathbb{R}_n[X]$ factorisable par $X^{n-1}$ :
+
+$$
+\chi_{A} (X) = X^{n - 1} (X - \alpha).
+$$
+
+<!-- p. 16 -->
+$\chi_{A}$ est scindé, donc $\mathrm{Tr}(A)$ est la somme des valeurs propres de A, chacune étant comptée autant de fois que son ordre de multiplicité. Or : $\mathrm{Tr}(A) = \sum_{i=1}^{n} i^{2} = \frac{n(n+1)(2n+1)}{6}$. Donc : $\mathsf{Sp}(A) = \left\{0, \frac{n(n+1)(2n+1)}{6}\right\}, 0$ étant d'ordre n-1 et $\frac{n(n+1)(2n+1)}{6}$ étant simple.
+
+- Comment déterminer les éléments propres d'un endomorphisme ou d'une matrice
+
+- Méthode 4.7.— On cherche, ici, les valeurs propres et les sous-espaces propres associés. Il est entendu que déterminer un sous-espace propre, c'est en donner une base.
+
+- En dimension quelconque, on revient à la définition.
+
+- En dimension finie n et si on connaît déjà les valeurs propres, on résout le système linéaire découlant de $u(x) = \lambda x$, c'est-à-dire : $AX = \lambda X$.
+
+La mise en évidence de sous-espaces stables par $u$ peut simplifier les calculs en diminuant la taille des systèmes linéaires à résoudre.
+
+Mise en œuvre : de l'exercice 4.6 à l'exercice 4.13.
+
+Example : Déterminer les éléments propres de $A = \begin{pmatrix} a & 0 & \cdots & 0 & b \\ 0 & a & \cdots & b & 0 \\ \vdots & \vdots & \ddots & \vdots & \vdots \\ 0 & b & \cdots & a & 0 \\ b & 0 & \cdots & 0 & a \end{pmatrix} \in \mathcal{M}_{2p}(\mathbb{K})$.
+
+Soit $u$ l'endomorphisme de $\mathbb{K}^{2p}$ canoniquement associé à $A$. On constate que: $\forall i \in [[1, p]]$, $u(e_i) = ae_i + be_{2p-i}$ et $u(e_{2p-i}) = be_i + ae_{2p-i}$.
 
 ## L26 p. 1, lignes 1-56
 <!-- p. 1 -->

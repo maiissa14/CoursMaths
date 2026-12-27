@@ -1,8 +1,10 @@
 # Bilan : réduction_des_endomorphismes_et_des_matrices
 
-350 notions, dont 17 hors programme ; 1 figures.
+362 notions, dont 18 hors programme ; 1 figures.
 
-Contrôle réussi.
+**À régler avant publication :**
+- NOTIONS MANQUANTES : R351 (II.C.2), R352 (III.B.1), R353 (III.B.3), R354 (V.C.1), R355 (V.C.1), R356 (VI.C.2), R357 (VI.C.2), R358 (VI.B.3), R359 (VI.B.2), R360 (VI.D.2), R361 (VI.D.4), R362 (VII.C.1)
+- Parties à relancer : II, III, V, VI, VII
 
 ## Erreurs de maths corrigées : 29
 
@@ -215,6 +217,3 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
-## Publication
-
-PDF publié : bibliotheque/Nouveaux cours/réduction_des_endomorphismes_et_des_matrices.pdf

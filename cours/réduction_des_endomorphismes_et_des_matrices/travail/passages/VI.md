@@ -84,6 +84,7 @@ VIII. Applications de la réduction
 | L25:l93-223 | E est de dimension finie n |
 | L26:l112-224 | E est de dimension finie n |
 | L27:l63-666 | SEP(A,λ) est le sous-espace propre E_λ(A), vp veut dire valeur propre ; χ_A(λ)=det(A-λI) |
+| L28:l1388-1451 | E est de dimension finie n, K est R ou C |
 
 ## Énoncés des autres parties (pour les renvois)
 
@@ -220,15 +221,15 @@ R350 Ordre 2, valeur propre double
 | R214 | Diagonale formée des valeurs propres avec multiplicité | propriété + preuve | L15:l206,L15:l214-220,L18:l814,L19:l358-360,L19:l362-366,L20:l160 | VI.A.3 | mixte |
 | R215 | Colonnes de P et relation AP=PD | propriété + preuve | L15:l210,L15:l222-226,L18:l816-826,L20:l232,L23:l196-200,L24:l931-935,L26:l183-191,L28:l904-908 | VI.A.3 | mixte |
 | R216 | Ordre des colonnes, P et D non uniques | remarque | L25:l289-293,L26:l193 | VI.A.3 | mixte |
-| R217 | Diagonalisable et somme directe des sous-espaces propres | théorème + preuve | L15:l241-245,L15:l255-257,L18:l649-656,L18:l658-705,L19:l399-401,L19:l403-413,l417,L20:l201-211,L22:l645-655,L22:l657-661,L23:l168-176,L24:l965-975,L25:l138,L28:l938-948 | VI.B.1 | mixte |
-| R218 | Diagonalisable et somme des dimensions | théorème + preuve | L15:l241-245,L18:l709-711,L18:l713-721,L19:l419-421,L20:l201-211,L24:l965-975,L25:l144,L26:l163-181,L28:l938-948 | VI.B.1 | mixte |
+| R217 | Diagonalisable et somme directe des sous-espaces propres | théorème + preuve | L15:l241-245,L15:l255-257,L18:l649-656,L18:l658-705,L19:l399-401,L19:l403-413,l417,L20:l201-211,L22:l645-655,L22:l657-661,L23:l168-176,L24:l965-975,L25:l138,L28:l938-948,L28:l1431-1443 | VI.B.1 | mixte |
+| R218 | Diagonalisable et somme des dimensions | théorème + preuve | L15:l241-245,L18:l709-711,L18:l713-721,L19:l419-421,L20:l201-211,L24:l965-975,L25:l144,L26:l163-181,L28:l938-948,L28:l1431-1443 | VI.B.1 | mixte |
 | R219 | Sous-espaces stables où u induit des homothéties | propriété | L24:l1041-1043,L25:l142,L28:l1014-1016 | VI.B.1 | mixte |
 | R220 | Il suffit d'une somme des dimensions au moins n | méthode | L24:l1012,L28:l985 | VI.B.1 | mixte |
 | R221 | Critère par le polynôme caractéristique | théorème + preuve | L18:l725-729,L18:l731-767,L19:l423-424,L19:l427-429,l433-445,L20:l201-211,L22:l760-773,l964-972,L22:l974-993,L23:l168-176,L24:l1074-1090,L24:l1092-1094,L25:l146,L26:l163-181,L28:l1047-1063,L28:l1065-1067 | VI.B.2 | mixte |
 | R222 | Se limiter aux valeurs propres multiples | remarque | L24:l1096-1102,L28:l1069-1075 | VI.B.2 | mixte |
 | R223 | Polynôme caractéristique non scindé | corollaire | L19:l447-449,L20:l213-217 | VI.B.2 | mixte |
-| R224 | Caractérisations d'une matrice diagonalisable | théorème | L18:l855-873,L22:l775-779,L23:l206-214,L23:l216-224,L24:l978-988,L28:l951-961 | VI.B.2 | mixte |
-| R225 | n valeurs propres distinctes | théorème + preuve | L15:l228-230,L15:l234,L18:l769-770,L18:l772-784,L20:l220-224,L21:l575-588,L22:l537-541,L24:l949-955,L28:l922-928 | VI.B.3 | mixte |
+| R224 | Caractérisations d'une matrice diagonalisable | théorème | L18:l855-873,L22:l775-779,L23:l206-214,L23:l216-224,L24:l978-988,L28:l951-961,L25:l611-613 | VI.B.2 | mixte |
+| R225 | n valeurs propres distinctes | théorème + preuve | L15:l228-230,L15:l234,L18:l769-770,L18:l772-784,L20:l220-224,L21:l575-588,L22:l537-541,L24:l949-955,L28:l922-928,L28:l1419-1421 | VI.B.3 | mixte |
 | R226 | D=P^{-1}AP colonne par colonne | preuve | L21:l590-608 | VI.B.3 | autre preuve de R225 |
 | R227 | Polynôme caractéristique scindé à racines simples | théorème + preuve | L18:l788-789,L18:l791-796,L18:l875-879,L19:l451-453,L19:l455-457,L20:l220-224,L22:l781-785,L23:l178,L23:l226,L24:l1061-1067,L24:l1069,L25:l148,L26:l196-200,L28:l1034-1040,L28:l1042 | VI.B.3 | mixte |
 | R228 | Conditions suffisantes mais pas nécessaires | mise en garde | L15:l232,L24:l963,L24:l1072,L25:l150,L28:l936,L28:l1045 | VI.B.3 | mixte |
@@ -252,7 +253,7 @@ R350 Ordre 2, valeur propre double
 | R246 | Permutation circulaire diagonalisable sur C | exemple | L22:l813-838,L22:l840 | VI.C.5 | garder L22, à compléter : base de vecteurs propres formée des puissances des racines n-ièmes de l'unité |
 | R247 | Diagonalisabilité d'une matrice compagnon | propriété | L19:l491-493 | VI.C.5 | garder L19, à compléter : diagonalisable si et seulement si le polynôme est scindé à racines simples, car les sous-espaces propres sont des droites (R122, R236) |
 | R248 | Endomorphisme A donne A+tr(A)I | exemple | L24:l1051-1057,L28:l1024-1030 | VI.C.5 | mixte |
-| R249 | Étudier la diagonalisabilité et diagonaliser | méthode | L15:l269,L19:l461-473,L20:l273-293,L21:l610-626,L22:l858-880,L23:l487-496,L23:l536-548,L24:l1104-1108,L27:l63-67,l73-79,L28:l1077-1081 | VI.D.1 | mixte |
+| R249 | Étudier la diagonalisabilité et diagonaliser | méthode | L15:l269,L19:l461-473,L20:l273-293,L21:l610-626,L22:l858-880,L23:l487-496,L23:l536-548,L24:l1104-1108,L27:l63-67,l73-79,L28:l1077-1081,L25:l611-613,L25:l647-655 | VI.D.1 | mixte |
 | R250 | Diagonalisation 2x2, valeurs propres 2 et 3 | exemple | L21:l629-671 | VI.D.2 | garder L21 |
 | R251 | Diagonalisation 2x2 par relations entre colonnes | exemple | L24:l937-947,L28:l910-920 | VI.D.2 | mixte |
 | R252 | Diagonalisation d'une matrice triangulaire inférieure 3x3 | exemple | L21:l673-710 | VI.D.2 | garder L21 |
@@ -273,6 +274,12 @@ R350 Ordre 2, valeur propre double
 | R267 | Trois matrices 3x3 à étudier | exemple | L19:l475-483,L20:l254-270 | VI.D.3 | mixte, à compléter : A a pour vecteurs propres (0,1,1) pour 2, (1,0,1) pour 4, (1,1,0) pour 6 |
 | R268 | Triangulaire à paramètres a, b, c | exemple | L24:l1110-1120,L28:l1083-1093 | VI.D.4 | mixte |
 | R269 | Matrice 4x4 à paramètre k | exemple | L24:l1014-1022,l1027-1037,L28:l987-995,l1000-1010 | VI.D.4 | mixte |
+| R356 | Matrice de rang 1 : M²=(tr M)M | propriété + preuve | L25:l632,l636-638 | VI.C.2 | garder L25, écrite comme un produit colonne par ligne |
+| R357 | Rang 1 diagonalisable si et seulement si trace non nulle, par M²=(tr M)M | preuve | L25:l634,l640-644 | VI.C.2 | autre preuve de R234, à compléter : sans polynôme annulateur (D2), avec t=tr M : si t non nul, X=(X-MX/t)+MX/t avec MX/t dans E_t(M) et X-MX/t dans Ker M ; si t=0, M²=0, donc M diagonalisable serait nulle, impossible en rang 1 |
+| R358 | Sous-espaces propres de dimension 1 par encadrement des dimensions | preuve | L28:l1423-1429 | VI.B.3 | autre preuve de R225, pour la dimension 1 des sous-espaces propres |
+| R359 | Critère par le polynôme caractéristique avec le facteur sans racine Q | preuve | L28:l1445-1451 | VI.B.2 | autre preuve de R221 |
+| R360 | Diagonalisation 3x3, valeurs propres 0, 3 et 5 | exemple | L25:l661-663 | VI.D.2 | garder L25 |
+| R361 | Matrice 4x4 à paramètres x, y, z | exemple | L25:l618-630 | VI.D.4 | garder L25, ensemble S : les triplets tels que xz=(b-a)y |
 
 # Extraits des sources
 
@@ -2316,6 +2323,77 @@ $$
 
 Il est très utile de connaître un polynôme annulateur non nul d'une matrice A. Cela permet de justifier l'utilisation d'un résultat du cours (par exemple, s'il est scindé, A est trigonalisable), mais aussi de faciliter certaines tâches calculatoires.
 
+## L25 p. 16, lignes 603-671
+Mise en œuvre : de l'exercice 4.6 à l'exercice 4.13.
+
+Example : Déterminer les éléments propres de $A = \begin{pmatrix} a & 0 & \cdots & 0 & b \\ 0 & a & \cdots & b & 0 \\ \vdots & \vdots & \ddots & \vdots & \vdots \\ 0 & b & \cdots & a & 0 \\ b & 0 & \cdots & 0 & a \end{pmatrix} \in \mathcal{M}_{2p}(\mathbb{K})$.
+
+Soit $u$ l'endomorphisme de $\mathbb{K}^{2p}$ canoniquement associé à $A$. On constate que: $\forall i \in [[1, p]]$, $u(e_i) = ae_i + be_{2p-i}$ et $u(e_{2p-i}) = be_i + ae_{2p-i}$.
+
+$\forall i \in [1, p]$, $u(e_i) = ae_i + be_{2p-i}$ et $u(e_{2p-i}) = be_i + ae_{2p-i}$. Pour tout $i \in [1, p]$, le sous-espace vectoriel $F_i = \mathsf{Vect}(e_i, e_{2p-i})$ est stable par $u$. L'endomorphisme $u_i$ induit par $u$ sur $F_i$ est représenté dans la base $(e_i, e_{2p-i})$ par la matrice $A_i = \begin{pmatrix} a & b \\ b & a \end{pmatrix}$. $a + b$ est une valeur propre de $u_i$, un vecteur propre associé étant $e_i + e_{2p-i}$. En utilisant la trace de $A_i$, on constate que $a - b$ est l'autre valeur propre, un vecteur propre associé étant $e_i - e_{2p-i}$. Ce sont aussi des éléments propres de $u$ et on peut conclure: $a + b$ et $a - b$ sont les deux seules valeurs propres de $u$, $E_{a+b}(A) = \mathsf{Vect}((e_i + e_{2p-i})_{1 \leqslant i \leqslant p})$ et $E_{a-b}(A) = \mathsf{Vect}((e_i - e_{2p-i})_{1 \leqslant i \leqslant p})$.
+
+- Comment montrer qu'un endomorphisme ou une matrice est diagonalisable
+
+Méthode 4.8.— Il ressort du cours six conditions nécessaires et suffisantes (définition 4 et propositions 4.30, 4.31, 4.29, 4.32, 4.34) et une condition suffisante (proposition 4.33) qu'il faut, bien entendu, connaître par cœur. Ultérieurement (théorème 8.42), on verra que les matrices symétriques réelles sont diagonalisables dans une base orthonormée de vecteurs propres.
+
+Mise en œuvre : de l'exercice 4.14 à l'exercice 4.20.
+
+<!-- p. 17 -->
+Exemple : Soit deux réels a et b distincts. Trouver l'ensemble S des triplets $(x,y,z)$ de $R^{3}$ tels que
+
+la matrice $A = \left( \begin{array}{cccc}a & x & y & z\\ 0 & b & z & -y\\ 0 & 0 & a & x\\ 0 & 0 & 0 & b \end{array} \right)$ soit diagonalisable.
+
+a et b sont les deux seules valeurs propres et elles sont toutes les deux d'ordre 2. A, dont le polynôme caractéristique est clairement scindé, est diagonalisable si, et seulement si, les sous-espaces propres correspondants sont de dimension 2 (proposition 4.32).
+
+Le seul problème étant de déterminer les dimensions de $\mathsf{Ker}(A - aI_4)$ et $\mathsf{Ker}(A - bI_4)$, on peut étudier le rang des matrices $A - aI_4$ et $A - bI_4$, puis utiliser le théorème du rang.
+
+$A - aI_{4} = \left( \begin{array}{cccc}0 & x & y & z\\ 0 & b - a & z & -y\\ 0 & 0 & 0 & x\\ 0 & 0 & 0 & b - a \end{array} \right)$ est de rang au moins 2 puisque ses seconde et dernière colonnes ne sont pas colinéaires. Elle sera de rang exactement 2 si, et seulement si, la seconde et la troisième sont colinéaires, donc si, et seulement si : $xz - y(b - a) = 0$.
+
+$A - bI_{4} = \left( \begin{array}{cccc}a - b & x & y & z\\ 0 & 0 & z & -y\\ 0 & 0 & a - b & x\\ 0 & 0 & 0 & 0 \end{array} \right)$ est de rang au moins 2 puisque ses première et troisième lignes ne sont pas colinéaires. Elle sera de rang exactement 2 si, et seulement si, la seconde et la troisième lignes sont colinéaires, donc si, et seulement si : $xz + y(a - b) = 0$.
+
+Finalement, A est diagonalisable si, et seulement si, $xz - y(b - a) = 0$.
+
+Exemple : Montrer que, si M est une matrice de $\mathcal{M}_{n}(\mathbb{R})$ de rang 1, alors : $M^{2} = (\mathrm{Tr}M)M$.
+
+En déduire une condition nécessaire et suffisante pour qu'une matrice de rang 1 soit diagonalisable.
+
+Si $M = (m_{ij}) \in \mathcal{M}_n(\mathbb{R})$ est une matrice de rang 1, alors toutes ses colonnes sont colinéaires à un même vecteur non nul $\begin{pmatrix} \lambda_1 \\ \lambda_2 \\ \vdots \\ \lambda_n \end{pmatrix} \in \mathcal{M}_{n,1}(\mathbb{R})$. Au moins une de ses colonnes doit être non nulle, sinon $M$ n'est pas de rang 1. Il existe donc deux $n$ -uplets non nuls $(a_i)_{1 \leqslant i \leqslant n}$ et $(\lambda_j)_{1 \leqslant j \leqslant n}$ tels que: $\forall (i,j) \in [[1,n]]^2$, $m_{ij} = \lambda_i a_j$.
+
+Si $M^2 = (c_{ij})$, alors $c_{ij} = \sum_{k=1}^{n} m_{ik} m_{kj} = \sum_{k=1}^{n} \lambda_i a_k \lambda_k a_j = (\sum_{k=1}^{n} \lambda_k a_k) \lambda_i a_j$, d'où le résultat attendu.
+
+$X^{2}-(\mathrm{Tr}\;M)X$ est ainsi un polynôme annulateur de $M$.
+
+$\triangleright$ Si Tr $M$ est non nulle, il est scindé à racines simples, donc $M$ est diagonalisable (proposition 4.34). $\triangleright$ Si Tr $M$ est nulle, alors $X^2$ est un polynôme annulateur de $M$ qui a donc au plus une valeur propre : 0. Si elle n'en a pas, elle n'est pas diagonalisable. Si 0 est la seule et si $M$ était diagonalisable, elle serait semblable à la matrice nulle, donc elle-même nulle. Or, étant de rang 1, elle ne peut pas l'être.
+
+En conclusion : une matrice de rang 1 est diagonalisable si, et seulement si, sa trace est non nulle.
+
+<!-- p. 18 -->
+Méthode 4.9.— De nombreux exercices se résolvent en réduisant une matrice $A \in \mathcal{M}_{n}(\mathbb{K})$, c'est-à-dire en trouvant une matrice $B$ semblable à $A$ qui soit diagonale, ou à défaut triangulaire supérieure. Il est bien sûr nécessaire que le polynôme caractéristique soit scindé. On note $u$ l'endomorphisme de $\mathbb{K}^{n}$ canoniquement associé à $A$.
+
+- On recherche les éléments propres de la matrice $A$ (on a vu ci-dessus que ceci ne passe pas forcément par le calcul du polynôme caractéristique).
+
+- Si $A$ est diagonalisable:
+
+▷ en réunissant des bases de chaque sous-espace propre, on obtient une base de $K^{n}$ formée de vecteurs propres de A et la matrice de passage P de la base canonique à cette base;
+
+$\triangleright D = P^{-1}AP$ est, sans qu'on ait besoin de réaliser effectivement le calcul, une matrice diagonale dont les éléments diagonaux sont les valeurs propres de $A$ rangées dans le même ordre que le sont les vecteurs propres associés dans les colonnes de la matrice $P$.
+
+- Si elle est seulement trigonalisable, l'énoncé donne, en général, une matrice triangulaire $B$ à laquelle $A$ doit être semblable. La base de $\mathbb{K}^{n}$ dans laquelle $B$ représente $u$ comporte surtout des vecteurs propres que l'on complète par des vecteurs satisfaisants. Là encore, la diagonale de $B$ est formée avec valeurs propres de $A$.
+
+Mise en œuvre : de l'exercice 4.9 à l'exercice 4.12, exercice 4.20.
+
+Exemple : Réduire la matrice $A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 4 & 0 \\ -4 & 8 & 3 \end{pmatrix}$.
+
+On calcule le polynôme caractéristique en développant le déterminant caractéristique par rapport à la troisième colonne. On obtient : $\chi_A = X(X - 3)(X - 5)$. Les valeurs propres sont donc 0, 3 et 5. Les sous-espaces propres sont dirigés respectivement par $u_0 = (6, -3, 16)$, $u_3 = (0, 0, 1)$ et $u_5 = (1, 2, 6)$. Les sous-espaces propres étant en somme directe, $\mathcal{B} = (u_0, u_3, u_5)$ est une base de $\mathbb{R}^3$. Si $P = \begin{pmatrix} 6 & 0 & 1 \\ -3 & 0 & 2 \\ 16 & 1 & 6 \end{pmatrix}$, on a : $P^{-1}AP = D = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}$.
+
+Example : Montrer que la matrice $A = \begin{pmatrix} 2 & -3 & -1 \\ 1 & -2 & -1 \\ -2 & 6 & 3 \end{pmatrix}$ est semblable à $T = \begin{pmatrix} 1 & 0 & -2 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+Le calcul du polynôme caractéristique donne $\chi_A = (X - 1)^3$. Le sous-espace propre associé est le plan $P$ d'équation $x - 3y - z = 0$. Choisissons $u_1 = (1,0,1)$ et $u_2 = (3,1,0)$ dans ce plan. Il est clair qu'ils sont linéairement indépendants.
+
+Il reste à trouver un vecteur $u_{3}=(x,y,z)$ tel que $\mathcal{B}=(u_{1},u_{2},u_{3})$ soit une base de $\mathbb{R}^{3}$ et vérifiant :
+
+<!-- p. 19 -->
+
 ## L26 p. 4, lignes 155-218
 $$
 
@@ -2882,3 +2960,45 @@ Ex. 38. Retrouvons que si la matrice $M = \left( \begin{array}{cc} A & C \\ 0 & 
 Dans cette section, $u \in \mathcal{L}(E)$ où E est supposé de dimension finie n, et $A \in \mathcal{M}_{n}(\mathbb{K})$
 
 ### 1 Définitions
+
+## L28 p. 28, lignes 1411-1451
+Proposition 19 Soit p la dimension de F et $\mathcal{B} = (e_{1}, \ldots, e_{n})$ une base de E adaptée à F, c'est-à-dire telle que $\mathcal{B}_{\mathcal{F}} = (e_{1}, \ldots, e_{p})$ soit une base de F.
+
+La matrice de u dans B est alors de la forme $\left(\begin{array}{cc}A & B \\ 0 & D\end{array}\right)$, où A est la matrice de $u_{F}$ dans la base $B_{F}$. Le polynôme caractéristique de u, égal à $\chi_{A}\chi_{D}$ (cf. exemple 15 de la page 102), est donc divisible par le polynôme caractéristique $\chi_{A}$ de $u_{F}$.
+
+<!-- p. 33 -->
+### Chapitre 3. Réduction des endomorphismes
+
+Proposition 25 Supposons que u possède n valeurs propres $\lambda_{1},\ldots,\lambda_{n}$ distinctes.
+
+Pour chaque $i \in [1, n]$, il existe un vecteur propre $e_i$ associé à $\lambda_i$, et les vecteurs $e_1, \ldots, e_n$ sont linéairement indépendants puisque ce sont des vecteurs propres associés à des valeurs propres distinctes (cf. corollaire 4 de la page 95). Donc $(e_1, \ldots, e_n)$ est une base de $E$, puisque $\dim E = n$, constituée de vecteurs propres pour $u$, ce qui prouve que $u$ est diagonalisable.
+
+D'autre part, les sous-espaces propres $E_{\lambda_1}(u), \ldots, E_{\lambda_n}(u)$ sont en somme directe, d'après la proposition 3 de la page 95, et chacun est de dimension au moins 1. On en déduit :
+
+$$
+n \leqslant \sum_{i = 1}^{n} \dim E_{\lambda_{i}} (u) \leqslant \dim E = n
+$$
+
+Donc les $E_{\lambda_{i}}(u)$ sont tous de dimension 1, ce qui prouve que les sous-espaces propres sont des droites (il n'y a pas d'autre valeur propre d'après le corollaire 6 de la page 96).
+
+### Proposition 26
+
+- Supposons (i). Puisqu'il existe une base de $E$ constituée de vecteurs propres de $u$, la somme directe $\bigoplus_{\lambda \in \mathrm{Sp}(u)} E_{\lambda}(u)$ contient une base de $E$, ce qui implique (ii).
+
+- La somme $\bigoplus_{\lambda \in \mathrm{Sp}(u)} E_{\lambda}(u)$ étant directe d'après la proposition 3 de la page 95, on a :
+
+$$
+\dim \left(\bigoplus_{\lambda \in \operatorname{Sp} (u)} E_{\lambda} (u)\right) = \sum_{\lambda \in \operatorname{Sp} (u)} \dim E_{\lambda} (u).
+$$
+
+On en déduit que $(ii) \Rightarrow (iii)$.
+
+- Supposons (iii). En concatenant des bases de chaque sous-espace propre de $u$, on obtient une famille libre de $E$, puisque les sous-espaces propres sont en somme directe (cf. proposition 3 de la page 95). Cette famille libre est constituée de $\dim E$ vecteurs de $E$. Il s'agit ainsi d'une base de $E$ constituée de vecteurs propres de $u$ ; cela prouve (i).
+
+Théorème 29 Écrivons $\chi_{u}=Q\prod_{\lambda\in\mathrm{Sp}(u)}(X-\lambda)^{m(\lambda)}$, où $Q$ n'a pas de racine dans $\mathbb{K}$. On a :
+
+$$
+\sum_{\lambda \in \operatorname{Sp} (u)} \dim E_{\lambda} (u) \leqslant \sum_{\lambda \in \operatorname{Sp} (u)} m (\lambda) = \dim E - \deg Q.
+$$
+
+L'endomorphisme $u$ est diagonalisable si, et seulement si, $\sum_{\lambda \in \mathrm{Sp}(u)} \dim E_{\lambda}(u) = \dim E$ d'après la proposition 26 de la page 110, c'est-à-dire si, et seulement si, $\deg Q = 0$ et $\dim E_{\lambda}(u) = m(\lambda)$ pour tout $\lambda \in \mathrm{Sp}(u)$, ce qui est la caractérisation annoncée.
