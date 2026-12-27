@@ -1,0 +1,166 @@
+\section{Théorème de Cayley-Hamilton}
+
+Le polynôme caractéristique, que l'on note $\chi_u=\det(X\,\mathrm{id}_E-u)$ (il est unitaire), fournit un polynôme annulateur de $u$ : on énonce ce résultat, on le démontre de deux façons, puis on en tire des conséquences.
+
+\subsection{Énoncé et vérifications}
+
+\subsubsection{Théorème}
+
+% [R79]
+\begin{thm}{Théorème de Cayley-Hamilton (hors programme PTSI et PT)}{R79}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u\in\mathcal{L}(E)$. Alors
+\[\chi_u(u)=0_{\mathcal{L}(E)}.\]
+De même, pour tout $A\in\mathcal{M}_n(\K)$,
+\[\chi_A(A)=0.\]
+\end{thm}
+
+% [R79]
+L'égalité $\chi_A(A)=0$ signifie que le polynôme caractéristique appliqué à $A$ donne la matrice nulle. L'égalité $\chi_u(u)=0$ signifie que le polynôme caractéristique appliqué à $u$ donne l'application nulle. Autrement dit, le polynôme caractéristique de la matrice $A$ (resp. de l'endomorphisme $u$) est un \textbf{polynôme annulateur} de $A$ (resp. de $u$).
+
+\renvoipreuve{R79}
+
+\subsubsection{Exemples}
+
+% [R80]
+\renvoiexemple{R80}{Vérification sur une matrice $2\times 2$ numérique}
+
+% [R81]
+\renvoiexemple{R81}{Vérification pour une matrice $2\times 2$ quelconque}
+
+% [R82]
+\renvoiexemple{R82}{Une matrice nilpotente et une matrice cyclique}
+
+\subsection{Démonstrations}
+
+\subsubsection{Par le sous-espace engendré par un vecteur}
+
+% [R83]
+\principe{
+\begin{enumerate}
+\item Fixer un vecteur $x\neq 0$ et considérer la plus grande famille libre $(x,u(x),\ldots,u^{p-1}(x))$ ; le sous-espace $F$ qu'elle engendre est stable par $u$.
+\item La matrice de l'endomorphisme induit $u_F$ dans cette base est une matrice compagnon.
+\item En déduire que $\chi_{u_F}(u)(x)=0$.
+\item Conclure avec le fait que $\chi_{u_F}$ divise $\chi_u$.
+\end{enumerate}}
+
+% [R84]
+\begin{prop}{Polynôme caractéristique d'une matrice compagnon}{R84}
+Soient $p\in\N^*$, $a_0,\ldots,a_{p-1}\in\K$ et
+\[M=\begin{pmatrix}
+0&0&\cdots&0&a_0\\
+1&0&\ddots&\vdots&a_1\\
+0&\ddots&\ddots&0&\vdots\\
+\vdots&\ddots&\ddots&0&a_{p-2}\\
+0&\cdots&0&1&a_{p-1}
+\end{pmatrix}\in\mathcal{M}_p(\K).\]
+Alors
+\[\chi_M=X^p-\sum_{k=0}^{p-1}a_kX^k.\]
+\end{prop}
+
+\renvoipreuve{R84}
+
+\subsubsection{Par trigonalisation}
+
+% [R85]
+\principe{
+\begin{enumerate}
+\item Traiter d'abord un endomorphisme trigonalisable : dans une base $(e_1,\ldots,e_n)$ de trigonalisation, chaque facteur $u-\lambda_k\,\mathrm{id}_E$ envoie $\mathrm{Vect}(e_1,\ldots,e_k)$ dans $\mathrm{Vect}(e_1,\ldots,e_{k-1})$.
+\item La composée de ces facteurs est donc nulle.
+\item Sur $\C$, tout endomorphisme est trigonalisable ; dans le cas général, on voit la matrice comme une matrice complexe.
+\end{enumerate}}
+
+\subsection{Conséquences}
+
+\subsubsection{Polynôme minimal et polynôme caractéristique}
+
+% [R86]
+\begin{corol}{Le polynôme minimal divise le polynôme caractéristique (hors programme PTSI et PT)}{R86}
+Soient $E$ un $\K$-espace vectoriel non nul de dimension finie $n$ et $u\in\mathcal{L}(E)$. Alors $\pi_u$ divise $\chi_u$, et donc $\deg(\pi_u)\leq n$.
+
+De même, pour toute matrice $A\in\mathcal{M}_n(\K)$, $\pi_A$ divise $\chi_A$ et $\deg(\pi_A)\leq n$.
+\end{corol}
+
+\renvoipreuve{R86}
+
+% [R87]
+\begin{lemme}{Forme du polynôme minimal (hors programme PTSI et PT)}{R87}
+Soient $E$ un $\K$-espace vectoriel non nul de dimension finie et $u\in\mathcal{L}(E)$. On suppose que $\chi_u$ est scindé :
+\[\chi_u=\prod_{i=1}^{r}(X-\lambda_i)^{m_i},\]
+où $\lambda_1,\ldots,\lambda_r\in\K$ sont deux à deux distincts et $m_1,\ldots,m_r\geq 1$. Alors
+\[\pi_u=\prod_{i=1}^{r}(X-\lambda_i)^{d_i}\]
+pour certains entiers $d_i$ tels que, pour tout $i\in\intn{1}{r}$, $1\leq d_i\leq m_i$.
+
+De même pour toute matrice $A\in\mathcal{M}_n(\K)$ dont le polynôme caractéristique est scindé.
+\end{lemme}
+
+\renvoipreuve{R87}
+
+% [R88]
+\begin{encadre}{Remarque}
+(Hors programme PTSI et PT.) Cas particulier important : si $\dim E=n$ et $\chi_u=(X-\lambda)^n$, alors $\pi_u=(X-\lambda)^d$ avec $1\leq d\leq n$.
+\end{encadre}
+
+% [R89]
+Le théorème de Cayley-Hamilton donne aussi une autre démonstration de l'existence et de l'unicité du polynôme minimal (\ref{e:R49}), pour $E$ non nul de dimension finie (hors programme PTSI et PT).
+
+\principe{
+\begin{enumerate}
+\item Par Cayley-Hamilton, il existe un polynôme annulateur non nul : en choisir un, $Q$, de degré minimal.
+\item Par division euclidienne, $Q$ divise tout polynôme annulateur.
+\item Deux tels polynômes unitaires se divisent mutuellement, donc sont égaux.
+\end{enumerate}}
+
+\renvoipreuve{R89}
+
+% [R90]
+On retrouve également par Cayley-Hamilton que les racines du polynôme minimal sont exactement les valeurs propres (\ref{e:R71}) (hors programme PTSI et PT).
+
+\principe{
+\begin{enumerate}
+\item Si $\pi_u(\lambda)=0$, alors $\chi_u(\lambda)=0$ car $\pi_u$ divise $\chi_u$.
+\item Si $x$ est un vecteur propre associé à $\lambda$, alors $\pi_u(u)(x)=\pi_u(\lambda)x=0$.
+\end{enumerate}}
+
+\renvoipreuve{R90}
+
+\subsubsection{Recherche du polynôme minimal}
+
+% [R91]
+\renvoimethode{R91}{Trouver le polynôme minimal à partir du polynôme caractéristique}
+
+% [R92]
+\renvoiexemple{R92}{Trois matrices nilpotentes de même polynôme caractéristique}
+
+% [R93]
+\renvoiexemple{R93}{Polynôme minimal d'une matrice $3\times 3$}
+
+% [R94]
+\renvoiexemple{R94}{Polynômes minimal et caractéristique d'une matrice diagonale}
+
+\subsubsection{Endomorphismes nilpotents}
+
+% [R95]
+\begin{corol}{Nilpotence et polynôme caractéristique (hors programme PTSI et PT)}{R95}
+\begin{itemize}
+\item Si $\dim E=n$, un endomorphisme $u$ de $E$ est nilpotent si, et seulement si, $\chi_u=X^n$.
+\item Une matrice $A\in\mathcal{M}_n(\K)$ est nilpotente si, et seulement si, $\chi_A=X^n$.
+\end{itemize}
+\end{corol}
+
+% [R96,R95]
+\principe{
+\begin{enumerate}
+\item Sur $\C$ : une matrice nilpotente a pour seule valeur propre $0$, donc $\chi_A=X^n$.
+\item Réciproquement, si $\chi_A=X^n$, le théorème de Cayley-Hamilton donne $A^n=0$.
+\item Sur $\K$ quelconque, voir la matrice comme une matrice complexe.
+\end{enumerate}}
+
+\renvoipreuve{R95}
+
+% [R97]
+\begin{propriete}{Majoration de l'indice de nilpotence (hors programme PTSI et PT)}{R97}
+Soient $E$ un $\K$-espace vectoriel de dimension finie et $u$ un endomorphisme nilpotent de $E$. Alors l'indice de nilpotence de $u$ est inférieur ou égal à $\dim E$.
+\end{propriete}
+
+% [R97]
+On retrouve ainsi, à l'aide du théorème de Cayley-Hamilton, la majoration de l'indice de nilpotence par la dimension de l'espace.

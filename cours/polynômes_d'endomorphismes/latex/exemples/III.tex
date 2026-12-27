@@ -1,0 +1,69 @@
+\partieannexe{III}{Théorème de Cayley-Hamilton}
+
+% [R80]
+\exemple{Vérification sur une matrice \texorpdfstring{$2\times 2$}{2x2} numérique}{R80}
+Soit $A=\begin{pmatrix}1&-2\\1&-1\end{pmatrix}\in\mathcal{M}_2(\R)$. Le polynôme caractéristique de $A$ est
+\[\chi_A=\det(XI_2-A)=\begin{vmatrix}X-1&2\\-1&X+1\end{vmatrix}=(X-1)(X+1)+2=X^2+1.\]
+Vérifions le théorème de Cayley-Hamilton sur cet exemple, en calculant $\chi_A(A)$ :
+\[\chi_A(A)=A^2+I_2=-I_2+I_2=0.\]
+
+% [R81]
+\exemple{Vérification pour une matrice \texorpdfstring{$2\times 2$}{2x2} quelconque}{R81}
+Plus généralement, en dimension $2$, posons $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathcal{M}_2(\R)$. On sait que
+\[\chi_A=X^2-(a+d)X+ad-bc.\]
+Vérifions que $\chi_A(A)=0$ :
+\[\begin{aligned}
+\chi_A(A)&=A^2-(a+d)A+(ad-bc)I_2\\
+&=\begin{pmatrix}a^2+bc&ab+bd\\ac+cd&bc+d^2\end{pmatrix}-(a+d)\begin{pmatrix}a&b\\c&d\end{pmatrix}+\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}\\
+&=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\end{aligned}\]
+
+% [R82]
+\exemple{Une matrice nilpotente et une matrice cyclique}{R82}
+Soient les deux matrices de $\mathcal{M}_n(\K)$ suivantes :
+\[N=\begin{pmatrix}
+0&1&0&\cdots&0\\
+\vdots&\ddots&\ddots&\ddots&\vdots\\
+\vdots&&\ddots&\ddots&0\\
+\vdots&&&\ddots&1\\
+0&\cdots&\cdots&\cdots&0
+\end{pmatrix}
+\quad\text{et}\quad
+J=\begin{pmatrix}
+0&\cdots&\cdots&0&1\\
+1&0&\cdots&\cdots&0\\
+0&1&\ddots&&\vdots\\
+\vdots&\ddots&\ddots&\ddots&\vdots\\
+0&\cdots&0&1&0
+\end{pmatrix}.\]
+D'une part, $\chi_N=X^n$ et on a bien $N^n=0$. D'autre part, $\chi_J=X^n-1$ et on a bien $J^n=I_n$.
+
+% [R92]
+\exemple{Trois matrices nilpotentes de même polynôme caractéristique}{R92}
+Considérons les trois matrices
+\[A_1=\begin{pmatrix}0&1&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&0\end{pmatrix},\quad
+A_2=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\quad
+A_3=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{pmatrix}.\]
+On a $\chi_{A_1}=\chi_{A_2}=\chi_{A_3}=X^4$, alors que
+\[\pi_{A_1}=X^2,\qquad\pi_{A_2}=X^3,\qquad\pi_{A_3}=X^4.\]
+En effet, chaque $\pi_{A_i}$ divise $X^4$ : c'est $X^d$, où $d$ est le plus petit entier tel que $A_i^d=0$.
+\begin{itemize}
+\item $A_1\neq 0$ et $A_1^2=0$.
+\item $A_2^2=\begin{pmatrix}0&0&1&0\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}\neq 0$ et $A_2^3=0$.
+\item $A_3^2=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix}$, $A_3^3=\begin{pmatrix}0&0&0&1\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}\neq 0$ et $A_3^4=0$.
+\end{itemize}
+\etapeajoutee
+
+% [R93]
+\exemple{Polynôme minimal d'une matrice \texorpdfstring{$3\times 3$}{3x3}}{R93}
+Déterminons le polynôme minimal de $A=\begin{pmatrix}2&-3&-1\\1&-2&-1\\-2&6&3\end{pmatrix}$.
+
+Le calcul du polynôme caractéristique donne $\chi_A=(X-1)^3$. Le polynôme minimal de $A$ est donc de la forme $(X-1)^k$ avec $1\leq k\leq 3$. On élimine tout de suite $X-1$ (car sinon $A$ serait la matrice identité). Considérons alors
+\[A-I_3=\begin{pmatrix}1&-3&-1\\1&-3&-1\\-2&6&2\end{pmatrix}.\]
+Le calcul de $(A-I_3)^2$ donne la matrice nulle : donc le polynôme minimal de $A$ est $(X-1)^2$.
+
+(Si on avait trouvé $(A-I_3)^2\neq 0$, on aurait pu conclure que le polynôme minimal est $(X-1)^3$.)
+
+% [R94]
+\exemple{Polynômes minimal et caractéristique d'une matrice diagonale}{R94}
+Soit $D=\begin{pmatrix}2&0&0\\0&2&0\\0&0&-5\end{pmatrix}$. Ses coefficients diagonaux sont $2$, $2$ et $-5$. Donc $\mathrm{Sp}(D)=\{2,-5\}$, les valeurs propres étant comptées sans multiplicité. Le polynôme minimal d'une matrice diagonale est $\prod_{\lambda\in\mathrm{Sp}(D)}(X-\lambda)$ (\ref{e:R56}), donc ici $\pi_D=(X-2)(X+5)$. Le polynôme caractéristique, quant à lui, est $\chi_D=(X-2)^2(X+5)$.

@@ -1,0 +1,134 @@
+\partieannexe{III}{Théorème de Cayley-Hamilton}
+
+% [R79]
+\preuve{Théorème~\ref{e:R79}}{R79}
+% [R83]
+\textbf{Première preuve.} (Par le sous-espace engendré par un vecteur.)
+
+Soient $E$ un espace vectoriel de dimension finie $n$ et $u\in\mathcal{L}(E)$. Montrer que $\chi_u(u)=0_{\mathcal{L}(E)}$ revient à montrer que
+\[\forall x\in E,\quad \chi_u(u)(x)=0_E.\]
+La propriété étant immédiate pour $x=0_E$, on considère dans la suite un vecteur $x$ fixé non nul.
+
+\begin{itemize}
+\item $E$ étant de dimension finie, l'ensemble non vide
+\[\mathcal{N}_x=\{k\in\N^*\mid (x,u(x),\ldots,u^{k-1}(x))\text{ est libre}\}\]
+est majoré. Notons $p$ son plus grand élément ($1\leq p\leq n$) et $F=\mathrm{Vect}(x,u(x),\ldots,u^{p-1}(x))$. Par maximalité de $p$, la famille $(x,u(x),\ldots,u^{p}(x))$ est liée et, plus précisément, il existe $a_0,a_1,\ldots,a_{p-1}\in\K$ tels que
+\[u^p(x)=a_0x+a_1u(x)+\cdots+a_{p-1}u^{p-1}(x).\qquad (1)\]
+
+\item $F$ est un sous-espace vectoriel de $E$, de dimension $p$, stable par $u$. En effet, notons $v_0=x$, $v_1=u(x)$, \ldots, $v_{p-1}=u^{p-1}(x)$. Pour tout $k\in\intn{0}{p-2}$, on a $u(v_k)=v_{k+1}\in F$ ; et, par la relation (1),
+\[u(v_{p-1})=u^p(x)=a_0v_0+a_1v_1+\cdots+a_{p-1}v_{p-1}\in F.\]
+($F$ est le plus petit sous-espace vectoriel de $E$ contenant $x$ et stable par $u$.)
+
+\item La matrice de l'endomorphisme induit $u_F$ dans la base $(x,u(x),\ldots,u^{p-1}(x))$ est la matrice compagnon
+\[M=\begin{pmatrix}
+0&0&\cdots&0&a_0\\
+1&0&\ddots&\vdots&a_1\\
+0&\ddots&\ddots&0&\vdots\\
+\vdots&\ddots&\ddots&0&a_{p-2}\\
+0&\cdots&0&1&a_{p-1}
+\end{pmatrix}.\]
+D'après la propriété~\ref{e:R84},
+\[\chi_{u_F}=\chi_M=X^p-\sum_{k=0}^{p-1}a_kX^k.\]
+Comme $u^p(x)=a_0x+a_1u(x)+\cdots+a_{p-1}u^{p-1}(x)$, on vient de montrer que $\chi_{u_F}(u)(x)=0_E$.
+
+\item Comme $\chi_{u_F}$ divise $\chi_u$ (\ref{e:R34}), il existe $P\in\K[X]$ tel que $\chi_u=P\times\chi_{u_F}$. Alors $\chi_u(u)=P(u)\circ\chi_{u_F}(u)$, donc
+\[\chi_u(u)(x)=P(u)\big(\chi_{u_F}(u)(x)\big)=P(u)(0_E)=0_E.\]
+\end{itemize}
+Ainsi $\chi_u(u)(x)=0_E$ pour tout vecteur $x$ de $E$, donc $\chi_u(u)=0_{\mathcal{L}(E)}$. Le résultat pour les matrices s'en déduit en considérant l'endomorphisme canoniquement associé.
+
+Cette démonstration est valable sans supposer que $\K$ est un sous-corps de $\C$.
+
+% [R85]
+\textbf{Deuxième preuve.} (Par trigonalisation.) On suppose que $\K$ est un sous-corps de $\C$.
+
+On commence par montrer le résultat dans le cas d'un endomorphisme trigonalisable, puis pour toute matrice de $\mathcal{M}_n(\K)$, ce qui le prouvera également pour tout endomorphisme.
+
+\begin{itemize}
+\item Montrons le résultat pour un endomorphisme trigonalisable. Supposons donc que la matrice de $u$ dans une base $\mathcal{B}=(e_1,\ldots,e_n)$ soit triangulaire supérieure. Dans la suite, on note $(\lambda_1,\ldots,\lambda_n)$ sa diagonale (les $\lambda_k$ ne sont pas supposés distincts). Posons, pour tout $k\in\intn{0}{n}$, $F_k=\mathrm{Vect}(e_1,\ldots,e_k)$, avec donc $F_0=\{0\}$ et $F_n=E$.
+
+Soit $k\in\intn{1}{n}$. Par la forme triangulaire supérieure de la matrice de $u$ dans $\mathcal{B}$, on a :
+\begin{itemize}
+\item pour tout $i\in\intn{1}{k-1}$, $(u-\lambda_k\mathrm{id}_E)(e_i)\in F_i\subset F_{k-1}$ ;
+\item $u(e_k)=\lambda_ke_k+x$, avec $x\in F_{k-1}$. Donc $(u-\lambda_k\mathrm{id}_E)(e_k)\in F_{k-1}$.
+\end{itemize}
+On a alors :
+\[E=F_n\xrightarrow{u-\lambda_n\mathrm{id}_E}F_{n-1}\to\cdots\to F_1\xrightarrow{u-\lambda_1\mathrm{id}_E}F_0=\{0\},\]
+ce qui donne $\big((u-\lambda_1\mathrm{id}_E)\circ\cdots\circ(u-\lambda_n\mathrm{id}_E)\big)(u)=0$, c'est-à-dire $\chi_u(u)=0$.
+
+Lorsque $\K=\C$, on a donc le résultat puisque tout endomorphisme est trigonalisable.
+
+\item Dans le cas général, puisque $\K$ est supposé être un sous-corps de $\C$, il suffit de considérer toute matrice de $\mathcal{M}_n(\K)$ comme matrice de $\mathcal{M}_n(\C)$ et d'appliquer le résultat précédent.
+\end{itemize}
+\finpreuve
+
+% [R84]
+\preuve{Propriété~\ref{e:R84}}{R84}
+On a
+\[\chi_M=\det(XI_p-M)=\begin{vmatrix}
+X&0&\cdots&0&-a_0\\
+-1&X&\ddots&\vdots&-a_1\\
+0&\ddots&\ddots&0&\vdots\\
+\vdots&\ddots&\ddots&X&-a_{p-2}\\
+0&\cdots&0&-1&X-a_{p-1}
+\end{vmatrix}=X^p-\sum_{k=0}^{p-1}a_kX^k,\]
+au moyen de l'opération $L_1\leftarrow\sum_{k=1}^{p}X^{k-1}L_k$.
+
+Détaillons cette opération. Si $p=1$, $\chi_M=X-a_0$. Supposons $p\geq 2$ et posons $P=X^p-\sum_{k=0}^{p-1}a_kX^k$. L'opération ne change pas le déterminant, car le coefficient de $L_1$ dans la combinaison vaut $1$. Pour tout $j\in\intn{1}{p-1}$, la colonne $j$ ne contient que $X$ en ligne $j$ et $-1$ en ligne $j+1$ : le nouveau coefficient de la ligne $1$ est donc $X^{j-1}\times X+X^{j}\times(-1)=0$. Dans la colonne $p$, il vaut
+\[\sum_{k=1}^{p-1}X^{k-1}(-a_{k-1})+X^{p-1}(X-a_{p-1})=P.\]
+La nouvelle première ligne est $(0,\ldots,0,P)$. On développe par rapport à elle :
+\[\chi_M=(-1)^{1+p}\,P\,\Delta,\]
+où $\Delta$ est le déterminant obtenu en supprimant la ligne $1$ et la colonne $p$. Ce déterminant d'ordre $p-1$ est triangulaire supérieur, de coefficients diagonaux tous égaux à $-1$, donc $\Delta=(-1)^{p-1}$. Ainsi $\chi_M=(-1)^{2p}P=P$. \etapeajoutee
+\finpreuve
+
+% [R86]
+\preuve{Corollaire~\ref{e:R86}}{R86}
+Le polynôme minimal divise tout polynôme annulateur (\ref{e:R50}). Or, d'après le théorème~\ref{e:R79}, $\chi_u$ est un polynôme annulateur de $u$. Donc $\pi_u$ divise $\chi_u$, qui est de degré $n$. Ainsi $\deg(\pi_u)\leq n$. Le raisonnement est le même pour une matrice carrée de taille $n$.
+\finpreuve
+
+% [R87]
+\preuve{Lemme~\ref{e:R87}}{R87}
+Les valeurs propres distinctes de $u$ sont $\lambda_1,\ldots,\lambda_r$. Elles sont déjà racines de $\pi_u$, en tant que polynôme annulateur (\ref{e:R64}) :
+\[(X-\lambda_1)\times\cdots\times(X-\lambda_r)\mid\pi_u.\]
+Mais comme le polynôme minimal divise le polynôme caractéristique (\ref{e:R86}), on a, en notant $m_i$ la multiplicité de la valeur propre $\lambda_i$,
+\[\pi_u\mid(X-\lambda_1)^{m_1}\times\cdots\times(X-\lambda_r)^{m_r}.\]
+$\pi_u$ est donc de la forme $(X-\lambda_1)^{d_1}\times\cdots\times(X-\lambda_r)^{d_r}$ avec, pour tout $i\in\intn{1}{r}$, $1\leq d_i\leq m_i$.
+\finpreuve
+
+% [R89]
+\preuve{Existence et unicité du polynôme minimal (\ref{e:R49}), autre démonstration}{R89}
+Soient $E$ un espace vectoriel non nul de dimension finie $n$ et $u\in\mathcal{L}(E)$.
+\begin{itemize}
+\item Par le théorème~\ref{e:R79}, le polynôme $\chi_u$ annule $u$. Ainsi, l'ensemble des polynômes $P$ non nuls vérifiant $P(u)=0$ n'est pas vide. Choisissons dans cet ensemble un polynôme $Q$ de degré minimal.
+
+\item Tout polynôme multiple de $Q$ annule également $u$. En effet, si $P=BQ$, alors $P(u)=B(u)\circ Q(u)=0$ car $Q(u)=0$.
+
+\item Réciproquement, soit $P\in\K[X]$ tel que $P(u)=0$. On effectue la division euclidienne de $P$ par $Q$ : on obtient $P=BQ+R$ avec $\deg R<\deg Q$. Ainsi
+\[P(u)=B(u)\circ Q(u)+R(u)=0.\]
+Comme de plus $Q(u)=0$, on en déduit que $R(u)=0$. Par l'absurde, si $R$ n'est pas le polynôme nul, on a obtenu un polynôme non nul qui annule $u$ et qui est de degré strictement inférieur à celui de $Q$ ; cela contredit le choix de $Q$. Bilan : $R=0$. D'où $P=BQ$, c'est-à-dire que $Q$ divise $P$.
+
+\item Vérifions l'unicité d'un tel $Q$ s'il est choisi unitaire. Supposons qu'il existe $Q_1$ et $Q_2$, tous deux de degré minimal, unitaires et annulant $u$. Alors, par ce qui précède, $Q_1$ divise $Q_2$ et de même $Q_2$ divise $Q_1$, ce qui prouve que $Q_1=Q_2$.
+\end{itemize}
+\finpreuve
+
+% [R90]
+\preuve{Racines du polynôme minimal (\ref{e:R71}), autre démonstration}{R90}
+Soit $\lambda\in\K$. Montrons que $\lambda$ est valeur propre de $u$ si, et seulement si, $\pi_u(\lambda)=0$.
+\begin{itemize}
+\item $\Longleftarrow$. On sait que $\pi_u$ divise $\chi_u$ (\ref{e:R86}) : $\chi_u=B\times\pi_u$ avec $B\in\K[X]$. Si $\lambda$ est racine du polynôme minimal, $\pi_u(\lambda)=0$ et donc $\chi_u(\lambda)=B(\lambda)\times\pi_u(\lambda)=0$. Donc $\lambda$ est racine du polynôme caractéristique : c'est donc une valeur propre de $u$.
+
+\item $\Longrightarrow$. Réciproquement, supposons que $\lambda$ soit une valeur propre de $u$ et notons $x$ un vecteur propre, de sorte que $u(x)=\lambda x$. Alors, pour tout $k\geq 0$, $u^k(x)=\lambda^kx$ et plus généralement, pour tout polynôme $P\in\K[X]$, $P(u)(x)=P(\lambda)x$. Donc $P(\lambda)$ est valeur propre de l'endomorphisme $P(u)$. On applique ceci au polynôme minimal $\pi_u$ : $\pi_u(u)(x)=\pi_u(\lambda)x$. Or, par définition du polynôme minimal, $\pi_u(u)$ est l'endomorphisme nul. Ainsi $\pi_u(u)(x)=0$, donc $\pi_u(\lambda)x=0$. Comme $x\neq 0$, alors $\pi_u(\lambda)=0$.
+\end{itemize}
+\finpreuve
+
+% [R96,R95]
+\preuve{Corollaire~\ref{e:R95}}{R95}
+% [R96]
+\textbf{Cas $\K=\C$.} Soit $M\in\mathcal{M}_n(\C)$.
+
+$\Longrightarrow$ Si $M$ est nilpotente, il existe $p\in\N^*$ tel que $X^p$ annule $M$. $0$ est donc la seule valeur propre possible de $M$. Comme $M$ admet au moins une valeur propre (complexe), $\mathrm{Sp}(M)=\{0\}$ puis $\chi_M=X^n$.
+
+$\Longleftarrow$ Si $\chi_M=X^n$, d'après le théorème de Cayley-Hamilton (\ref{e:R79}), $M^n=0$ donc $M$ est nilpotente.
+
+% [R95]
+\textbf{Cas général.} Soit $A\in\mathcal{M}_n(\K)$, vue comme une matrice de $\mathcal{M}_n(\C)$ : ni ses puissances ni son polynôme caractéristique ne changent. D'après le cas complexe, $A$ est nilpotente si, et seulement si, $\chi_A=X^n$. Pour un endomorphisme $u$ de $E$ avec $\dim E=n$, on applique ce résultat à sa matrice dans une base de $E$. \etapeajoutee
+\finpreuve

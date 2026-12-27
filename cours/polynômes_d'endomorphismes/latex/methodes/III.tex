@@ -1,0 +1,17 @@
+\partieannexe{III}{Théorème de Cayley-Hamilton}
+
+% [R91]
+\begin{methode}{Trouver le polynôme minimal à partir du polynôme caractéristique}{R91}
+\seraccrocheA{III.C.2}
+\Pour trouver le polynôme minimal d'une matrice (hors programme PTSI et PT).
+
+Le polynôme minimal divise le polynôme caractéristique et a pour racines les valeurs propres : sa forme est donnée par le lemme~\ref{e:R87}, ce qui facilite la recherche.
+\begin{enumerate}
+\item Calculer et factoriser le polynôme caractéristique.
+\item Écrire les expressions possibles du polynôme minimal.
+\item Les départager en calculant des produits de matrices.
+\end{enumerate}
+Par exemple, si $\chi_M=(X-2)^2(X-5)$, il n'y a que deux expressions possibles pour $\pi_M$ :
+\[\pi_M=(X-2)(X-5)\quad\text{ou}\quad\pi_M=(X-2)^2(X-5).\]
+Il suffit alors de calculer $(M-2I_n)(M-5I_n)$ pour pouvoir conclure.
+\end{methode}
