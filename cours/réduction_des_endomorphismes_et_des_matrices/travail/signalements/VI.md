@@ -20,3 +20,4 @@ ERREUR | R252 | exemples/VI.tex | L21 p.12 | ensemble des solutions et X_2 à de
 ERREUR | R255 | exemples/VI.tex | L27 p.3 | x+4y+z=0 | x-4y+z=0 | deuxième équation de AX=-X, recopiée telle quelle
 ERREUR | R256 | exemples/VI.tex | L18 p.25 | dim E_2(A)=dim E_2(A)=dim E_4(A)=1 | dim E_{-2}(A)=dim E_2(A)=dim E_4(A)=1 | recopié tel quel
 ERREUR | R257 | exemples/VI.tex | L22 p.16 | E_1 = {(x,-x+y)} et E_2 = {(0,0_z)} à deux composantes | (x,y,-x+y) et (0,0,z) | versions correctes écrites, d'après x-y+z=0 et X_3=(0,0,1) de la même source
+COMPLETE | R357 | preuves/VI.tex | L25 p.17 | preuve par polynôme annulateur, hors de ce cours | décomposition X=(X-MX/t)+MX/t et cas t=0

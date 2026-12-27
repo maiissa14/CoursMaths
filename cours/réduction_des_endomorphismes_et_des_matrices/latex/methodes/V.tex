@@ -7,3 +7,17 @@
 
 \Pour contrôler une diagonalisation $A=PDP^{-1}$ : vérifier que $P$ est bien inversible (par exemple, $P$ triangulaire à termes diagonaux tous non nuls), puis que les produits matriciels $AP$ et $PD$ sont égaux.
 \end{methode}
+
+% [R354]
+\begin{methode}{Trouver les valeurs propres sans calculer le polynôme caractéristique}{R354}
+\seraccrocheA{V.C.1}
+\Pour trouver les valeurs propres d'un endomorphisme d'un espace de dimension finie $n$, ou d'une matrice carrée d'ordre $n$.
+
+\begin{itemize}
+\item Les valeurs propres sont, bien sûr, les racines du polynôme caractéristique.
+\item Les valeurs propres d'une matrice triangulaire sont ses éléments diagonaux.
+\item Si l'endomorphisme (la matrice) n'est pas de rang $n$, alors $0$ est valeur propre et, d'après le théorème du rang, le sous-espace propre associé est de dimension $n-r$, $r$ étant le rang de l'endomorphisme (de la matrice).
+\item Si le polynôme caractéristique est scindé, alors la trace de l'endomorphisme (de la matrice) est la somme de ses valeurs propres (\ref{e:R201}), ce qui permet de trouver les valeurs propres non nulles lorsque le rang est $1$ ou $2$. Si le rang est $2$, la trace ne donne que la somme des deux valeurs propres restantes $\alpha$ et $\beta$ : il faut une autre relation, par exemple $\operatorname{tr}(A^2)=\alpha^2+\beta^2$ (\ref{e:R288}) \etapeajoutee.
+\item Si les sommes des éléments de chaque ligne d'une matrice sont toutes égales, cette somme est valeur propre et le vecteur dont toutes les coordonnées sont $1$ est un vecteur propre associé.
+\end{itemize}
+\end{methode}

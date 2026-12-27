@@ -26,3 +26,4 @@ EVITEE | R78 | - | L18 p.21 | système « na_n=0, 2a_n=0 » mal lu : réécrit d
 EVITEE | R79 | - | L18 p.7 | formule φ(P)=XP ignorée (décision)
 EVITEE | R85 | - | L18 p.8 | « A de taille (n-k)×k, bloc O_{n-k} » : écrit A de taille k×(n-k), bloc nul (n-k)×k en bas à gauche (décision)
 EVITEE | R92 | - | L22 p.5 | « famille de n-1 vecteurs » (au lieu de r-1) non reproduit
+ERREUR | R351 | exemples/II.tex | L25 p.15 | exp(x/x) | exp(x/λ) | solution de f = λf'

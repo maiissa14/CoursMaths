@@ -24,3 +24,5 @@ EVITEE | R204 | - | L18 p.24 | « -1 n'est pas valeur propre » non recopié
 COMPLETE | R204 | exemples/V.tex | L18 p.24 | justification de la multiplicité de 4 et de l'existence de la troisième valeur propre | dim E_4 ≥ 2 puis R196 et R193
 COMPLETE | R205 | exemples/V.tex | L18 p.16 | exercice sans corrigé, demandé par la décision | 5, 4 et -1
 COMPLETE | R200 | exemples/V.tex | L18 p.23 | opération sur les lignes non écrite | L3←L3−L1
+COMPLETE | R354 | methodes/V.tex | L25 p.15 | rang 2 : la trace ne suffit pas | relation supplémentaire par la trace de A²
+COMPLETE | R355 | exemples/V.tex | L25 p.15 | hypothèse n au moins 2 oubliée | n au moins 2

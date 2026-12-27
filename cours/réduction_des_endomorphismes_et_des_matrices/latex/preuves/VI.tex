@@ -140,6 +140,13 @@ Notons $F=E_{\lambda_1}(u)+\dots+E_{\lambda_r}(u)$. Les sous-espaces propres son
 \dim F=\sum_{i=1}^r\dim E_{\lambda_i}(u)=\sum_{i=1}^rm(\lambda_i)=\deg\chi_u=\dim E.
 \]
 On en conclut, puisque $F\subset E$ et $\dim F=\dim E$, que $F=E$. Pour chaque $i\in\intn{1}{r}$, soit $\mathcal B_i$ une base de $E_{\lambda_i}(u)$, et soit $\mathcal B=\displaystyle\bigcup_{i=1}^r\mathcal B_i$. Alors $\mathcal B$ est une base de $E$ (puisque c'est une base de $F$) formée de vecteurs propres de $u$, ce qui prouve que $u$ est diagonalisable.
+
+% [R359]
+\textbf{Troisième preuve.} Écrivons $\chi_u=Q\displaystyle\prod_{\lambda\in\operatorname{Sp}(u)}(X-\lambda)^{m(\lambda)}$, où $Q$ n'a pas de racine dans $\K$. On a (\ref{e:R196}) :
+\[
+\sum_{\lambda\in\operatorname{Sp}(u)}\dim E_\lambda(u)\leq\sum_{\lambda\in\operatorname{Sp}(u)}m(\lambda)=\dim E-\deg Q.
+\]
+L'endomorphisme $u$ est diagonalisable si et seulement si $\displaystyle\sum_{\lambda\in\operatorname{Sp}(u)}\dim E_\lambda(u)=\dim E$ (\ref{e:R218}), c'est-à-dire si et seulement si $\deg Q=0$ et $\dim E_\lambda(u)=m(\lambda)$ pour tout $\lambda\in\operatorname{Sp}(u)$, ce qui est la caractérisation annoncée.
 \finpreuve
 
 % [R225]
@@ -163,6 +170,15 @@ On a utilisé le fait que $X_i$ est un vecteur propre associé à la valeur prop
 \[
 D=\begin{pmatrix}\lambda_1&0&\dots&0\\0&\lambda_2&\ddots&\vdots\\\vdots&\ddots&\ddots&0\\0&\dots&0&\lambda_n\end{pmatrix}.
 \]
+
+% [R358]
+\textbf{Troisième preuve.} Supposons que $u$ possède $n$ valeurs propres $\lambda_1,\dots,\lambda_n$ distinctes. Pour chaque $i\in\intn{1}{n}$, il existe un vecteur propre $e_i$ associé à $\lambda_i$, et les vecteurs $e_1,\dots,e_n$ sont linéairement indépendants puisque ce sont des vecteurs propres associés à des valeurs propres distinctes (\ref{e:R94}). Donc $(e_1,\dots,e_n)$ est une base de $E$, puisque $\dim E=n$, constituée de vecteurs propres de $u$, ce qui prouve que $u$ est diagonalisable.
+
+D'autre part, les sous-espaces propres $E_{\lambda_1}(u),\dots,E_{\lambda_n}(u)$ sont en somme directe (\ref{e:R92}), et chacun est de dimension au moins $1$. On en déduit :
+\[
+n\leq\sum_{i=1}^n\dim E_{\lambda_i}(u)\leq\dim E=n.
+\]
+Donc les $E_{\lambda_i}(u)$ sont tous de dimension $1$, ce qui prouve que les sous-espaces propres sont des droites (il n'y a pas d'autre valeur propre).
 \finpreuve
 
 % [R227]
@@ -210,11 +226,37 @@ Ainsi $u=\displaystyle\sum_{\lambda\in\operatorname{Sp}(u)}\lambda\,p_\lambda$. 
 
 % [R234]
 \preuve{Propriété~\ref{e:R234}}{R234}
-D'après la propriété~\ref{e:R169}, appliquée à l'endomorphisme canoniquement associé à $A$, on a $\chi_A=X^{n-1}\bigl(X-\operatorname{tr}(A)\bigr)$. De plus, $\dim E_0(A)=\dim\operatorname{Ker}A=n-\operatorname{rg}A=n-1$.
+\textbf{Première preuve.} D'après la propriété~\ref{e:R169}, appliquée à l'endomorphisme canoniquement associé à $A$, on a $\chi_A=X^{n-1}\bigl(X-\operatorname{tr}(A)\bigr)$. De plus, $\dim E_0(A)=\dim\operatorname{Ker}A=n-\operatorname{rg}A=n-1$.
 
 Si $\operatorname{tr}(A)=\lambda\neq0$ : si $n=1$, $A$ est déjà diagonale. Si $n\geq2$, $\chi_A$ est scindé, $0$ est valeur propre de multiplicité $n-1=\dim E_0(A)$ et $\lambda$ est valeur propre simple, donc $\dim E_\lambda(A)=1$ (\ref{e:R198}). D'après le théorème~\ref{e:R221}, $A$ est diagonalisable.
 
 Si $\operatorname{tr}(A)=0$ : alors $n\geq2$ (une matrice d'ordre $1$ et de rang $1$ a une trace non nulle) et $\chi_A=X^n$. La seule valeur propre est $0$, de multiplicité $n$, mais $\dim E_0(A)=n-1<n$. D'après le théorème~\ref{e:R221}, $A$ n'est pas diagonalisable. \etapeajoutee
+
+% [R357]
+\textbf{Deuxième preuve} (pour une matrice réelle, à partir de la propriété~\ref{e:R356}). Soit $M\in\mathcal M_n(\R)$ de rang $1$ et $t=\operatorname{tr}M$. On a $M^2=tM$.
+
+Si $t\neq0$ : pour tout $X\in\mathcal M_{n,1}(\R)$, on écrit
+\[
+X=\Bigl(X-\frac1tMX\Bigr)+\frac1tMX.
+\]
+On a $M\bigl(\frac1tMX\bigr)=\frac1tM^2X=MX=t\,\bigl(\frac1tMX\bigr)$, donc $\frac1tMX\in E_t(M)$, et $M\bigl(X-\frac1tMX\bigr)=MX-\frac1tM^2X=0$, donc $X-\frac1tMX\in\operatorname{Ker}M$. Ainsi $\mathcal M_{n,1}(\R)=\operatorname{Ker}M+E_t(M)$ : les vecteurs propres de $M$ engendrent l'espace, donc $M$ est diagonalisable. Comme $\dim\operatorname{Ker}M=n-1$ et que la somme est directe, $\dim E_t(M)=1$ ; les ordres de multiplicité de $0$ et de $t$ sont donc $n-1$ et $1$ (\ref{e:R221}). \etapeajoutee
+
+Si $t=0$ : alors $M^2=0$. Si $MX=\lambda X$ avec $X\neq0$, alors $0=M^2X=\lambda^2X$, donc $\lambda=0$ : $M$ a au plus une valeur propre, $0$. Si $M$ était diagonalisable, elle serait semblable à la matrice nulle, donc elle-même nulle. Or, étant de rang $1$, elle ne peut pas l'être. Donc $M$ n'est pas diagonalisable. \etapeajoutee
+\finpreuve
+
+% [R356]
+\preuve{Propriété~\ref{e:R356}}{R356}
+Soit $M=(m_{ij})\in\mathcal M_n(\R)$ une matrice de rang $1$. Toutes ses colonnes sont colinéaires à un même vecteur non nul $\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}\in\mathcal M_{n,1}(\R)$. Au moins une de ses colonnes doit être non nulle, sinon $M$ n'est pas de rang $1$. Il existe donc deux $n$-uplets non nuls $(\lambda_i)_{1\leq i\leq n}$ et $(a_j)_{1\leq j\leq n}$ tels que
+\[
+\forall(i,j)\in\intn{1}{n}^2,\qquad m_{ij}=\lambda_ia_j,
+\]
+c'est-à-dire que $M$ est le produit de la colonne des $\lambda_i$ par la ligne des $a_j$.
+
+Si $M^2=(c_{ij})$, alors
+\[
+c_{ij}=\sum_{k=1}^nm_{ik}m_{kj}=\sum_{k=1}^n\lambda_ia_k\lambda_ka_j=\Bigl(\sum_{k=1}^n\lambda_ka_k\Bigr)\lambda_ia_j,
+\]
+d'où le résultat attendu, puisque $\displaystyle\sum_{k=1}^n\lambda_ka_k=\sum_{k=1}^nm_{kk}=\operatorname{tr}M$.
 \finpreuve
 
 % [R236]

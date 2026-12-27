@@ -43,6 +43,7 @@ EVITEE | R78 | - | L18 p.21 | système « na_n=0, 2a_n=0 » mal lu : réécrit d
 EVITEE | R79 | - | L18 p.7 | formule φ(P)=XP ignorée (décision)
 EVITEE | R85 | - | L18 p.8 | « A de taille (n-k)×k, bloc O_{n-k} » : écrit A de taille k×(n-k), bloc nul (n-k)×k en bas à gauche (décision)
 EVITEE | R92 | - | L22 p.5 | « famille de n-1 vecteurs » (au lieu de r-1) non reproduit
+ERREUR | R351 | exemples/II.tex | L25 p.15 | exp(x/x) | exp(x/λ) | solution de f = λf'
 
 ## III
 
@@ -58,6 +59,10 @@ COMPLETE | R129 | preuves/III.tex | L24 p.9 | cas général du sous-corps non d�
 COMPLETE | R134 | preuves/III.tex | L24 p.9 | preuve remplacée par « en adaptant la démonstration » | conjugaison de AX = λX
 ERREUR | R123 | preuves/III.tex | L24 p.7 | A = (matrice de la forme de A - λI_n) | A - λI_n = (matrice) | la phrase annonce la forme de A - λI_n
 ERREUR | R124 | exemples/III.tex | L21 p.2 | ensemble des solutions formé des colonnes (t, t) à deux lignes | colonnes (t, t, t) | le système a trois inconnues et X_3 = (1, 1, 1)
+ERREUR | R353 | exemples/III.tex | L25 p.16 | u(e_i)=a e_i+b e_(2p-i) | u(e_i)=a e_i+b e_(2p+1-i) | la dernière colonne est la colonne 2p
+COMPLETE | R353 | exemples/III.tex | L25 p.16 | cas b=0 non traité | A=aI, seule valeur propre a
+COMPLETE | R353 | exemples/III.tex | L25 p.16 | valeur a-b obtenue par la seule trace | calcul direct de u(e_i-e_(2p+1-i))
+COMPLETE | R353 | exemples/III.tex | L25 p.16 | absence d'autre valeur propre | base de 2p vecteurs propres et dimensions p
 
 ## IV
 
@@ -103,6 +108,8 @@ EVITEE | R204 | - | L18 p.24 | « -1 n'est pas valeur propre » non recopié
 COMPLETE | R204 | exemples/V.tex | L18 p.24 | justification de la multiplicité de 4 et de l'existence de la troisième valeur propre | dim E_4 ≥ 2 puis R196 et R193
 COMPLETE | R205 | exemples/V.tex | L18 p.16 | exercice sans corrigé, demandé par la décision | 5, 4 et -1
 COMPLETE | R200 | exemples/V.tex | L18 p.23 | opération sur les lignes non écrite | L3←L3−L1
+COMPLETE | R354 | methodes/V.tex | L25 p.15 | rang 2 : la trace ne suffit pas | relation supplémentaire par la trace de A²
+COMPLETE | R355 | exemples/V.tex | L25 p.15 | hypothèse n au moins 2 oubliée | n au moins 2
 
 ## VI
 
@@ -128,6 +135,7 @@ ERREUR | R252 | exemples/VI.tex | L21 p.12 | ensemble des solutions et X_2 à de
 ERREUR | R255 | exemples/VI.tex | L27 p.3 | x+4y+z=0 | x-4y+z=0 | deuxième équation de AX=-X, recopiée telle quelle
 ERREUR | R256 | exemples/VI.tex | L18 p.25 | dim E_2(A)=dim E_2(A)=dim E_4(A)=1 | dim E_{-2}(A)=dim E_2(A)=dim E_4(A)=1 | recopié tel quel
 ERREUR | R257 | exemples/VI.tex | L22 p.16 | E_1 = {(x,-x+y)} et E_2 = {(0,0_z)} à deux composantes | (x,y,-x+y) et (0,0,z) | versions correctes écrites, d'après x-y+z=0 et X_3=(0,0,1) de la même source
+COMPLETE | R357 | preuves/VI.tex | L25 p.17 | preuve par polynôme annulateur, hors de ce cours | décomposition X=(X-MX/t)+MX/t et cas t=0
 
 ## VII
 

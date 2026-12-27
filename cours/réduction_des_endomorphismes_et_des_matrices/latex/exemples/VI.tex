@@ -159,6 +159,19 @@ d'où le vecteur propre $X_2=\begin{pmatrix}2\\1\end{pmatrix}$. Dans la base $(X
 P=\begin{pmatrix}1&2\\1&1\end{pmatrix}\quad\text{et}\quad P^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}.
 \]
 
+% [R360]
+\exemple{Ordre $3$, valeurs propres $0$, $3$ et $5$}{R360}
+Réduisons la matrice $A=\begin{pmatrix}1&2&0\\2&4&0\\-4&8&3\end{pmatrix}$.
+
+On calcule le polynôme caractéristique en développant le déterminant caractéristique par rapport à la troisième colonne. On obtient
+\[
+\chi_A=X(X-3)(X-5).
+\]
+Les valeurs propres sont donc $0$, $3$ et $5$. Les sous-espaces propres sont dirigés respectivement par $u_0=(6,-3,16)$, $u_3=(0,0,1)$ et $u_5=(1,2,6)$. Les sous-espaces propres étant en somme directe, $\mathcal B=(u_0,u_3,u_5)$ est une base de $\R^3$. Si $P=\begin{pmatrix}6&0&1\\-3&0&2\\16&1&6\end{pmatrix}$, on a
+\[
+P^{-1}AP=D=\begin{pmatrix}0&0&0\\0&3&0\\0&0&5\end{pmatrix}.
+\]
+
 % [R251]
 \exemple{Ordre $2$, par des relations entre les colonnes}{R251}
 Diagonalisons la matrice $A=\begin{pmatrix}1&2\\-1&4\end{pmatrix}$. Son polynôme caractéristique est :
@@ -471,6 +484,31 @@ P=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.
 \textbf{Matrice $B$.} $\chi_B=(X-2)(X-1)^2$ et $\dim E_1(B)=1$, donc $B$ n'est pas diagonalisable.
 
 \textbf{Matrice $C$.} $\chi_C=X(X^2+2)$, donc $C$ est diagonalisable dans $\mathcal M_3(\C)$ mais pas dans $\mathcal M_3(\R)$.
+
+% [R361]
+\exemple{Une matrice d'ordre $4$ à trois paramètres}{R361}
+Soient $a$ et $b$ deux réels distincts. Trouvons l'ensemble $S$ des triplets $(x,y,z)$ de $\R^3$ tels que la matrice
+\[
+A=\begin{pmatrix}a&x&y&z\\0&b&z&-y\\0&0&a&x\\0&0&0&b\end{pmatrix}
+\]
+soit diagonalisable.
+
+Les scalaires $a$ et $b$ sont les deux seules valeurs propres et elles sont toutes les deux d'ordre $2$. La matrice $A$, dont le polynôme caractéristique est clairement scindé, est diagonalisable si et seulement si les sous-espaces propres correspondants sont de dimension $2$ (\ref{e:R221}).
+
+Le seul problème étant de déterminer les dimensions de $\operatorname{Ker}(A-aI_4)$ et $\operatorname{Ker}(A-bI_4)$, on peut étudier le rang des matrices $A-aI_4$ et $A-bI_4$, puis utiliser le théorème du rang.
+\[
+A-aI_4=\begin{pmatrix}0&x&y&z\\0&b-a&z&-y\\0&0&0&x\\0&0&0&b-a\end{pmatrix}
+\]
+est de rang au moins $2$ puisque ses deuxième et dernière colonnes ne sont pas colinéaires. Elle est de rang exactement $2$ si et seulement si la deuxième et la troisième colonnes sont colinéaires, donc si et seulement si $xz-y(b-a)=0$.
+\[
+A-bI_4=\begin{pmatrix}a-b&x&y&z\\0&0&z&-y\\0&0&a-b&x\\0&0&0&0\end{pmatrix}
+\]
+est de rang au moins $2$ puisque ses première et troisième lignes ne sont pas colinéaires. Elle est de rang exactement $2$ si et seulement si la deuxième et la troisième lignes sont colinéaires, donc si et seulement si $xz+y(a-b)=0$.
+
+Finalement, $A$ est diagonalisable si et seulement si $xz-y(b-a)=0$ :
+\[
+S=\{(x,y,z)\in\R^3\mid xz=(b-a)y\}.
+\]
 
 % [R268]
 \exemple{Une matrice triangulaire à paramètres}{R268}

@@ -2,11 +2,9 @@
 
 362 notions, dont 18 hors programme ; 1 figures.
 
-**À régler avant publication :**
-- NOTIONS MANQUANTES : R351 (II.C.2), R352 (III.B.1), R353 (III.B.3), R354 (V.C.1), R355 (V.C.1), R356 (VI.C.2), R357 (VI.C.2), R358 (VI.B.3), R359 (VI.B.2), R360 (VI.D.2), R361 (VI.D.4), R362 (VII.C.1)
-- Parties à relancer : II, III, V, VI, VII
+Contrôle réussi.
 
-## Erreurs de maths corrigées : 29
+## Erreurs de maths corrigées : 31
 
 - R31, L15 p.8 : première ligne des deux matrices par blocs laissée vide hors de la diagonale (donc nulle) → mettre des coefficients quelconques (croix) sur la première ligne à droite de λ1 dans la première matrice, et sur les deux premières lignes à droite du bloc diagonal dans la seconde (seule la stabilité de la droite est supposée, donc u(e_j) peut avoir une composante sur e_1)
 - R123, L24 p.7 : A = (matrice de la forme de A - λI_n) → A - λI_n = (matrice) (la phrase annonce la forme de A - λI_n)
@@ -37,6 +35,8 @@
 - R330, L27 p.7 : y^2 = 2 → t^2 = 2 (la ligne suivante donne t = ±√2)
 - R339, L19 p.14 : λ_1,…,λ_n ∈ K → λ_1,…,λ_p ∈ K (la matrice est de taille p)
 - R346, L19 p.16 : X = (y, y', …, y^{(n-1)}) → X = (x, x', …, x^{(n-1)}) (l'inconnue de l'équation est x)
+- R351, L25 p.15 : k e^{x/x} → k e^{x/λ} (solution de f = λf')
+- R353, L25 p.16 : e_{2p-i} → e_{2p+1-i} (la dernière colonne est la colonne 2p)
 
 ## Erreurs de maths laissées telles quelles : 0
 
@@ -89,7 +89,7 @@
 - R104 — L18 p.12, L23 p.3 — E_λ(A) est l'ensemble des vecteurs propres, ou le noyau de A-λI — L23, le noyau contient aussi le vecteur nul
 - R179 — L19 p.5, L20 p.3 — multiplicité p si P=(X-α)^p Q, avec ou sans Q(α) non nul — L20, avec Q(α) non nul et, pour les dérivées, P^(p)(α) non nul (X² s'écrit aussi (X-0)Q avec Q=X)
 
-## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 92
+## Étapes et hypothèses ajoutées par le rédacteur (à vérifier en premier) : 98
 
 - R4 — corps/I.tex — L15 p.4 — définitions de sous-espace stable et d'endomorphisme induit non énoncées — définition de la stabilité et de u_F avant la propriété
 - R10 — preuves/I.tex — L15 p.4 — aucune justification — u envoie chaque générateur sur un générateur, puis linéarité
@@ -122,6 +122,9 @@
 - R124 — exemples/III.tex — L21 p.6 — déterminant remplacé par des pointillés — développement du déterminant
 - R129 — preuves/III.tex — L24 p.9 — cas général du sous-corps non démontré — même argument de déterminant sur K' et K
 - R134 — preuves/III.tex — L24 p.9 — preuve remplacée par « en adaptant la démonstration » — conjugaison de AX = λX
+- R353 — exemples/III.tex — L25 p.16 — cas b=0 non traité — A=aI, seule valeur propre a
+- R353 — exemples/III.tex — L25 p.16 — valeur a-b obtenue par la seule trace — calcul direct de u(e_i-e_(2p+1-i))
+- R353 — exemples/III.tex — L25 p.16 — absence d'autre valeur propre — base de 2p vecteurs propres et dimensions p
 - R143 — preuves/IV.tex — L18 p.10 — récurrence sans initialisation — cas n = 1 et hypothèse de récurrence précisée (unitaire, coefficient de X^{n-2})
 - R144 — preuves/IV.tex — L18 p.10 — coefficient de X^{n-1} non établi (décision du tableau) — récurrence sur le premier terme du développement
 - R149 — exemples/IV.tex — L20 p.3 — mise en garde sans contre-exemple (décision du tableau) — I_2 et la matrice triangulaire (1,1),(0,1)
@@ -141,6 +144,8 @@
 - R204 — exemples/V.tex — L18 p.24 — justification de la multiplicité de 4 et de l'existence de la troisième valeur propre — dim E_4 ≥ 2 puis R196 et R193
 - R205 — exemples/V.tex — L18 p.16 — exercice sans corrigé, demandé par la décision — 5, 4 et -1
 - R200 — exemples/V.tex — L18 p.23 — opération sur les lignes non écrite — L3←L3−L1
+- R354 — methodes/V.tex — L25 p.15 — rang 2 : la trace ne suffit pas — relation supplémentaire par la trace de A²
+- R355 — exemples/V.tex — L25 p.15 — hypothèse n au moins 2 oubliée — n au moins 2
 - R212 — preuves/VI.tex — L22 p.11 — réciproque démontrée seulement pour K^n et l'endomorphisme canoniquement associé — passage à E quelconque muni de la base B
 - R230 — preuves/VI.tex — L25 p.7 — écriture u = somme des λ p_λ sans preuve — décomposition de x sur les sous-espaces propres
 - R231 — exemples/VI.tex — L25 p.12 — conclusion par le polynôme minimal (exclu) — u symétrie donc diagonalisable, valeurs propres 1 et -1
@@ -156,6 +161,7 @@
 - R252 — exemples/VI.tex — L21 p.13 — X_1 et X_3 donnés par « de même » — résolution de AX = X et AX = 2X
 - R256 — exemples/VI.tex — L18 p.25 — diagonalisation demandée mais non faite — vecteurs propres (1,1,1), (1,1,-1), (1,-1,-1), P et D
 - R267 — exemples/VI.tex — L19 p.8 — A non diagonalisée — vecteurs propres (0,1,1), (1,0,1), (1,1,0), P et D
+- R357 — preuves/VI.tex — L25 p.17 — preuve par polynôme annulateur, hors de ce cours — décomposition X=(X-MX/t)+MX/t et cas t=0
 - R278 — preuves/VII.tex — L24 p.26 — preuve remplacée par « comme pour la diagonalisation » — les deux sens par la matrice de passage
 - R282 — preuves/VII.tex — L24 p.27 — « en adaptant la démonstration » — récurrence avec la première valeur propre de la liste
 - R288 — preuves/VII.tex — L19 p.10 — seul indice : la trigonalisabilité — A^k = P T^k P^-1 et diagonale de T^k

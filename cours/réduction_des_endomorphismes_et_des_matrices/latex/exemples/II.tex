@@ -267,6 +267,28 @@ ou encore
 \R^3=E_{-4}(u)\oplus E_2(u)\oplus E_0(u).
 \]
 
+% [R351]
+\exemple{Un endomorphisme intégrale sans valeur propre}{R351}
+Soit $E$ le $\R$-espace vectoriel $\mathcal C^1([0,1],\R)$. Trouvons l'ensemble des valeurs propres de l'endomorphisme $T$ défini par
+\[
+\forall f\in E,\qquad T(f):x\mapsto\int_0^x f(t)\,\mathrm dt.
+\]
+L'application $T$ est linéaire du fait de la linéarité de l'intégrale et $T(f)$, en tant que primitive de $f$ sur $[0,1]$, est de classe $\mathcal C^1$ sur ce segment : $T$ est bien un endomorphisme de $E$.
+
+Un réel $\lambda$ est une valeur propre de $T$ si et seulement s'il existe une fonction non nulle $f\in E$ telle que $T(f)=\lambda f$. Dans ce cas,
+\[
+\forall x\in[0,1],\qquad T(f)(x)=\lambda f(x),
+\]
+d'où, par dérivation :
+\[
+\forall x\in[0,1],\qquad f(x)=\lambda f'(x).
+\]
+Le réel $\lambda$ ne peut être nul, sinon $f$ serait nulle ; donc $\lambda$ est non nul et $f$ est nécessairement de la forme $x\mapsto k\,e^{\frac{x}{\lambda}}$ \corrsource, avec $k\in\R$.
+
+De plus, on a en $x=0$ : $\lambda f(0)=T(f)(0)=0$, donc $k=0$ et $f$ est nulle.
+
+En conclusion, l'ensemble des valeurs propres de $T$ est vide.
+
 % [R88]
 \exemple{Commutation et sous-espace propre de dimension \texorpdfstring{$1$}{1}}{R88}
 Soient $u$ un endomorphisme d'un $\C$-espace vectoriel $E$, $\lambda$ une valeur propre de $u$ et $v$ un endomorphisme de $E$ commutant avec $u$. On suppose que $\dim E_{\lambda}(u)=1$. Montrer que si $x$ est un vecteur propre de $u$ associé à la valeur propre $\lambda$, alors $x$ est un vecteur propre de $v$.

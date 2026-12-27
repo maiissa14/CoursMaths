@@ -155,6 +155,31 @@ A_\theta=\begin{pmatrix}\cos\theta&-\sin\theta&0\\ \sin\theta&\cos\theta&0\\0&0&
 \]
 la matrice de la rotation de l'espace d'angle $\theta$ et d'axe $(Oz)$. Soit $X_3=\begin{pmatrix}0\\0\\1\end{pmatrix}$. Alors $A_\theta X_3=X_3$. Donc $X_3$ est un vecteur propre de $A_\theta$ et la valeur propre associée est $1$.
 
+% [R353]
+\exemple{Une matrice en croix de taille $2p$}{R353}
+Déterminons les éléments propres de
+\[
+A=\begin{pmatrix}a&0&\cdots&0&b\\0&a&\cdots&b&0\\\vdots&\vdots&\ddots&\vdots&\vdots\\0&b&\cdots&a&0\\b&0&\cdots&0&a\end{pmatrix}\in\mathcal M_{2p}(\K).
+\]
+Supposons $b\neq0$ (si $b=0$, alors $A=aI_{2p}$ : la seule valeur propre est $a$ et $E_a(A)=\K^{2p}$) \etapeajoutee.
+
+Soit $u$ l'endomorphisme de $\K^{2p}$ canoniquement associé à $A$. On constate que, pour tout $i\in\intn{1}{p}$,
+\[
+u(e_i)=ae_i+be_{2p+1-i}\qquad\text{et}\qquad u(e_{2p+1-i})=be_i+ae_{2p+1-i}.
+\]\corrsource
+Pour tout $i\in\intn{1}{p}$, le sous-espace vectoriel $F_i=\operatorname{Vect}(e_i,e_{2p+1-i})$ est stable par $u$. L'endomorphisme $u_i$ induit par $u$ sur $F_i$ est représenté dans la base $(e_i,e_{2p+1-i})$ par la matrice $A_i=\begin{pmatrix}a&b\\b&a\end{pmatrix}$.
+
+Le scalaire $a+b$ est une valeur propre de $u_i$, un vecteur propre associé étant $e_i+e_{2p+1-i}$. En utilisant la trace de $A_i$, on constate que $a-b$ est l'autre valeur propre, un vecteur propre associé étant $e_i-e_{2p+1-i}$ : en effet,
+\[
+u(e_i-e_{2p+1-i})=ae_i+be_{2p+1-i}-be_i-ae_{2p+1-i}=(a-b)(e_i-e_{2p+1-i}).
+\]
+\etapeajoutee
+
+Ce sont aussi des éléments propres de $u$. Les $2p$ vecteurs $e_i+e_{2p+1-i}$ et $e_i-e_{2p+1-i}$, pour $i\in\intn{1}{p}$, forment une base de $\K^{2p}$, car chaque couple est une base de $F_i$ et $\K^{2p}=F_1\oplus\dots\oplus F_p$. Comme $b\neq0$, on a $a+b\neq a-b$ : les sous-espaces propres associés sont en somme directe, chacun de dimension au moins $p$, donc de dimension exactement $p$, et il n'y a pas d'autre valeur propre \etapeajoutee. On peut conclure : $a+b$ et $a-b$ sont les deux seules valeurs propres de $u$, et
+\[
+E_{a+b}(A)=\operatorname{Vect}\bigl((e_i+e_{2p+1-i})_{1\leq i\leq p}\bigr),\qquad E_{a-b}(A)=\operatorname{Vect}\bigl((e_i-e_{2p+1-i})_{1\leq i\leq p}\bigr).
+\]
+
 % [R131]
 \exemple{Rotation d'angle droit : aucune valeur propre réelle}{R131}
 Soit $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in\mathcal M_2(\R)$. Pour $\lambda\in\C$, on a $\det(A-\lambda I_2)=\lambda^2+1$, donc la matrice $A-\lambda I_2$ est non inversible si et seulement si $\lambda=\pm i$. On a donc $\operatorname{Sp}_{\C}(A)=\{i,-i\}$ et $\operatorname{Sp}_{\R}(A)=\varnothing$.

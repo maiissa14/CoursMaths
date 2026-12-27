@@ -108,3 +108,27 @@ Avec $z=2$, on a $E_{-1}(A)=\operatorname{Vect}\begin{pmatrix}-3\\-1\\2\end{pmat
 De tête, déterminer les valeurs propres de $A=\begin{pmatrix}1&0&4\\-1&4&2\\2&0&3\end{pmatrix}$.
 
 \etapeajoutee{} La somme des coefficients de chaque ligne vaut $5$, donc $5$ est valeur propre (voir~\ref{e:R120}). La deuxième colonne est $\begin{pmatrix}0\\4\\0\end{pmatrix}$, donc $4$ est valeur propre. Ces deux valeurs propres réelles sont distinctes : d'après la proposition~\ref{e:R193}, il y en a une troisième $\lambda$, et $\operatorname{tr}A=8=5+4+\lambda$, donc $\lambda=-1$. Ainsi $\operatorname{Sp}(A)=\{-1,4,5\}$.
+
+% [R355]
+\exemple{Les valeurs propres de la matrice $(ij)$}{R355}
+Quelles sont les valeurs propres de la matrice $A=(ij)_{1\leq i,j\leq n}$, où $n\geq2$ \etapeajoutee{} ?
+
+C'est une matrice de rang $1$, sa $j$-ième colonne étant le produit par $j$ du vecteur
+\[
+\begin{pmatrix}1\\2\\\vdots\\n\end{pmatrix}\in\mathcal M_{n,1}(\R).
+\]
+Donc $0$ est une valeur propre de $A$ d'ordre de multiplicité au moins $n-1$, son sous-espace propre associé, c'est-à-dire le noyau de $A$, étant de dimension $n-1$.
+
+Le polynôme caractéristique $\chi_A$ de $A$ est un polynôme de $\R_n[X]$ factorisable par $X^{n-1}$ :
+\[
+\chi_A(X)=X^{n-1}(X-\alpha).
+\]
+Le polynôme $\chi_A$ est scindé, donc $\operatorname{tr}(A)$ est la somme des valeurs propres de $A$, chacune étant comptée autant de fois que son ordre de multiplicité. Or
+\[
+\operatorname{tr}(A)=\sum_{i=1}^n i^2=\frac{n(n+1)(2n+1)}{6}.
+\]
+Donc
+\[
+\operatorname{Sp}(A)=\Bigl\{0,\frac{n(n+1)(2n+1)}{6}\Bigr\},
+\]
+$0$ étant d'ordre $n-1$ et $\dfrac{n(n+1)(2n+1)}{6}$ étant simple.

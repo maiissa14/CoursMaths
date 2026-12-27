@@ -31,6 +31,8 @@
 | 27 | R330 | exemples/VIII.tex | L27 p.7 | y^2 = 2 | t^2 = 2 | la ligne suivante donne t = ±√2 |
 | 28 | R339 | preuves/VIII.tex | L19 p.14 | λ_1,…,λ_n ∈ K | λ_1,…,λ_p ∈ K | la matrice est de taille p |
 | 29 | R346 | corps/VIII.tex | L19 p.16 | X = (y, y', …, y^{(n-1)}) | X = (x, x', …, x^{(n-1)}) | l'inconnue de l'équation est x |
+| 27 | R351 | exemples/II.tex | L25 p.15 | k e^{x/x} | k e^{x/λ} | solution de f = λf' |
+| 28 | R353 | exemples/III.tex | L25 p.16 | e_{2p-i} | e_{2p+1-i} | la dernière colonne est la colonne 2p |
 
 ## Signalées non corrigées
 
